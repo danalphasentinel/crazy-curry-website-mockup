@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crazy Curry · The first and original curry fried chicken</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D0352A;
+    --red-deep: #9E2119;
+    --yellow: #FFCC1F;
+    --night: #140B0D;
+    --night-2: #1F1215;
+    --cream: #FFF6E6;
+    --muted: #D9C4BC;
+    --display: "Fredoka", "Nunito", system-ui, sans-serif;
+    --body: "Nunito", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--night); color: var(--cream);
+    font: 400 1.0625rem/1.6 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--yellow); color: var(--night); }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 6px; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: 0.2em; }
+  .wrap { width: min(1160px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* Mockup notice */
+  .notice {
+    background: var(--yellow); color: var(--night);
+    font: 800 0.8125rem/1 var(--body); text-align: center; padding: 0.55rem 1rem;
+  }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 10; background: rgb(20 11 13 / 0.92); backdrop-filter: blur(10px); border-bottom: 1px solid rgb(255 204 31 / 0.12); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.85rem; }
+  .logo { font: 700 1.6rem/0.9 var(--display); color: var(--yellow); text-decoration: none; letter-spacing: -0.01em; }
+  .logo span { color: var(--red); display: block; }
+  nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; font-weight: 600; }
+  nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--yellow); }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font: 600 1.05rem/1 var(--display); text-decoration: none;
+    padding: 0.95rem 1.5rem; border-radius: 999px; border: 2px solid transparent;
+    transition: transform .2s cubic-bezier(.2,.8,.2,1), background .2s, color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-yellow { background: var(--yellow); color: var(--night); box-shadow: 0 6px 18px rgb(255 204 31 / 0.25); }
+  .btn-yellow:hover { background: #FFD94F; }
+  .btn-line { border-color: rgb(255 246 230 / 0.35); color: var(--cream); }
+  .btn-line:hover { border-color: var(--yellow); color: var(--yellow); }
+  .btn-sm { padding: 0.7rem 1.1rem; font-size: 0.95rem; }
+
+  /* Hero: photo stays untouched, words sit below it */
+  .hero-photo { width: 100%; aspect-ratio: 2.39; object-fit: cover; object-position: 30% 40%; }
+  .hero-copy { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3rem, 7vw, 5.5rem); display: grid; grid-template-columns: 1.4fr 1fr; gap: 2.5rem; align-items: end; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; line-height: 1.02; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
+  h1 { font-size: clamp(2.6rem, 6.4vw, 5.4rem); color: var(--yellow); }
+  h1 em { font-style: normal; color: var(--cream); }
+  .hero-side p { color: var(--muted); margin: 0 0 1.5rem; max-width: 36ch; font-size: 1.15rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+  /* Marquee: the one motion moment */
+  .marquee { background: var(--red); overflow: hidden; border-block: 3px solid var(--yellow); }
+  .marquee-track { display: flex; width: max-content; animation: slide 28s linear infinite; }
+  .marquee span { font: 700 clamp(1.4rem, 3vw, 2.2rem)/1 var(--display); color: var(--yellow); padding: 1rem 1.25rem; white-space: nowrap; }
+  .marquee span:nth-child(even) { color: var(--cream); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+  section { padding-block: clamp(4rem, 9vw, 7rem); }
+  h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); color: var(--yellow); margin-bottom: 1rem; }
+  .lede { color: var(--muted); max-width: 58ch; font-size: 1.15rem; margin: 0; }
+  .todo {
+    display: inline-block; font: 800 0.75rem/1 var(--body); letter-spacing: 0.04em; text-transform: uppercase;
+    color: var(--night); background: var(--yellow); padding: 0.35rem 0.6rem; border-radius: 6px; vertical-align: middle;
+  }
+
+  /* Menu as a printed board, not cards */
+  #menu { background: var(--cream); color: var(--night); }
+  #menu h2 { color: var(--red); }
+  #menu .lede { color: #5A3D36; }
+  .menu-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+  .board { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; }
+  .board h3 { font-size: 1.5rem; color: var(--red-deep); padding-bottom: 0.6rem; border-bottom: 3px solid var(--red); margin: 1.5rem 0 0.5rem; }
+  .row { display: flex; align-items: baseline; gap: 0.75rem; padding: 0.85rem 0; border-bottom: 1px dashed rgb(158 33 25 / 0.3); }
+  .row b { font: 600 1.15rem/1.3 var(--display); }
+  .row i { flex: 1; border-bottom: 2px dotted rgb(20 11 13 / 0.25); transform: translateY(-4px); }
+  .row .price { font: 700 1.1rem/1 var(--display); color: var(--red); font-variant-numeric: tabular-nums; }
+  .row small { display: block; color: #6E5049; font: 400 0.92rem/1.4 var(--body); }
+  .slot b, .slot .price { color: #A88F88; }
+
+  /* Branch */
+  .branch { display: grid; grid-template-columns: minmax(0, 0.9fr) 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .branch figure { margin: 0; }
+  .branch img { border-radius: 16px; box-shadow: 0 24px 50px -12px rgb(0 0 0 / 0.6); }
+  .branch figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 0.75rem; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 0.9rem 1.5rem; margin: 2rem 0; }
+  dt { font: 600 1rem/1.5 var(--display); color: var(--yellow); }
+  dd { margin: 0; }
+
+  /* Revolution */
+  #revolution { background: var(--night-2); text-align: center; }
+  .neon {
+    font: 700 clamp(2.6rem, 8vw, 6rem)/1 var(--display); color: #FFE9E6; margin: 0 0 1.25rem;
+    text-shadow: 0 0 6px #ff5a4a, 0 0 22px var(--red), 0 0 48px var(--red);
+  }
+  .neon + p { color: var(--muted); max-width: 50ch; margin: 0 auto 2rem; font-size: 1.15rem; }
+  #revolution .actions { justify-content: center; }
+
+  footer { padding-block: 3rem; border-top: 1px solid rgb(255 204 31 / 0.12); color: var(--muted); font-size: 0.95rem; }
+  .foot { display: flex; justify-content: space-between; gap: 2rem; flex-wrap: wrap; align-items: center; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .hero-photo { aspect-ratio: 4 / 3; object-position: 22% 40%; }
+    .hero-copy, .branch, .board { grid-template-columns: 1fr; }
+    .board { gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="notice">Design mockup for review · Not live · Menu, prices and branch details still to confirm</div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Crazy Curry home">Crazy<span>Curry</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#branches">Branches</a></li>
+        <li><a href="#revolution">Curry Revolution</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-yellow btn-sm" href="#branches">Find a branch</a>
+  </div>
+</header>
+
+<main id="top">
+  <img class="hero-photo" src="img/hero-inigo.webp" width="2000" height="837"
+       alt="Inigo Pascual in a Join the Curry Revolution shirt under a red Crazy Curry neon sign on a rainy night street">
+
+  <div class="wrap hero-copy">
+    <h1>The first and original <em>curry fried chicken.</em></h1>
+    <div class="hero-side">
+      <p>Crispy fried chicken with a curry kick. Come hungry, leave a little crazy.</p>
+      <div class="actions">
+        <a class="btn btn-yellow" href="#menu">See the menu</a>
+        <a class="btn btn-line" href="#branches">Visit N. Domingo</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>Join the Curry Revolution</span><span>Curry fried chicken</span>
+      <span>Join the Curry Revolution</span><span>Curry fried chicken</span>
+      <span>Join the Curry Revolution</span><span>Curry fried chicken</span>
+      <span>Join the Curry Revolution</span><span>Curry fried chicken</span>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <h2>The menu</h2>
+          <p class="lede">Curry fried chicken, sides and drinks.</p>
+        </div>
+        <span class="todo">Menu to confirm with Crazy Curry</span>
+      </div>
+
+      <div class="board">
+        <div>
+          <h3>Curry fried chicken</h3>
+          <div class="row slot"><div><b>Chicken meal, item 1</b><small>Short description from the client</small></div><i></i><span class="price">₱ —</span></div>
+          <div class="row slot"><div><b>Chicken meal, item 2</b><small>Short description from the client</small></div><i></i><span class="price">₱ —</span></div>
+          <div class="row slot"><div><b>Bucket or sharing size</b><small>Short description from the client</small></div><i></i><span class="price">₱ —</span></div>
+        </div>
+        <div>
+          <h3>Sides and drinks</h3>
+          <div class="row slot"><div><b>Side, item 1</b><small>Short description from the client</small></div><i></i><span class="price">₱ —</span></div>
+          <div class="row slot"><div><b>Side, item 2</b><small>Short description from the client</small></div><i></i><span class="price">₱ —</span></div>
+          <div class="row slot"><div><b>Drink, item 1</b><small>Short description from the client</small></div><i></i><span class="price">₱ —</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="branches">
+    <div class="wrap branch">
+      <figure>
+        <img src="img/n-domingo-opening.webp" width="1080" height="1350" loading="lazy"
+             alt="Crazy Curry poster: Soft opening, N. Domingo branch, September 29, 2025, with a hand holding a fried chicken drumstick">
+        <figcaption>Soft opening poster, September 29, 2025</figcaption>
+      </figure>
+      <div>
+        <h2>N. Domingo branch</h2>
+        <p class="lede">Our N. Domingo branch opened its doors on September 29, 2025. Drop by for a bucket.</p>
+        <dl>
+          <dt>Address</dt><dd><span class="todo">To confirm</span></dd>
+          <dt>Hours</dt><dd><span class="todo">To confirm</span></dd>
+          <dt>Contact</dt><dd><span class="todo">To confirm</span></dd>
+        </dl>
+        <div class="actions">
+          <a class="btn btn-yellow" href="https://www.google.com/maps/search/Crazy+Curry+N.+Domingo" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="revolution">
+    <div class="wrap">
+      <p class="neon">Join the Curry Revolution</p>
+      <p>Crazy Curry x Inigo Pascual. Follow us for new drops, branch openings and deals.</p>
+      <div class="actions">
+        <a class="btn btn-yellow" href="#" aria-disabled="true">Follow on Facebook <span class="todo">Link to confirm</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top">Crazy<span>Curry</span></a>
+    <p>The first and original curry fried chicken. © 2026 Crazy Curry</p>
+  </div>
+</footer>
+
+</body>
+</html>
