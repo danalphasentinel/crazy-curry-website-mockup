@@ -44,7 +44,7 @@
   h1, h2, h3 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .98; letter-spacing: .01em; margin: 0; text-wrap: balance; }
   h2 { font-size: clamp(2.3rem, 5vw, 4rem); color: var(--red); }
   h3 { font-size: 1.35rem; color: var(--red); }
-  .bubble { color: var(--yellow); -webkit-text-stroke: .15em var(--white); paint-order: stroke fill; }
+  .bubble { color: var(--yellow); text-shadow: .05em .06em 0 var(--deep); } /* no white outline: color contrast + hard shadow */
   .pill { display: inline-flex; align-items: center; gap: .5rem; font: 800 .8rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); background: var(--white); padding: .6rem 1rem; border-radius: 999px; }
   .pill-yellow { background: var(--yellow); color: var(--night); }
   .pill-neon { background: var(--neon); color: var(--white); }
@@ -61,8 +61,10 @@
   .btn svg { width: 1.15em; height: 1.15em; }
   .btn-yellow { background: var(--yellow); color: var(--night); box-shadow: 0 8px 20px -8px rgb(169 35 27 / .6); }
   .btn-yellow:hover { background: #FFE04A; }
-  .btn-outline { border-color: var(--white); color: var(--white); }
-  .btn-outline:hover { background: var(--white); color: var(--deep); }
+  .btn-outline { background: var(--night); color: var(--yellow); }
+  .btn-outline:hover { background: var(--deep); color: var(--yellow); }
+  #social .btn-outline { background: var(--red); color: var(--white); }
+  #social .btn-outline:hover { background: var(--neon); }
   .btn-red { background: var(--red); color: var(--white); }
   .btn-red:hover { background: var(--deep); }
   .btn-night { background: var(--night); color: var(--yellow); }
@@ -92,10 +94,10 @@
   .hero .lede { color: #FFE9E3; font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
   .visual { grid-area: visual; position: relative; width: min(520px, 100%); justify-self: center; aspect-ratio: 1; }
-  .visual .chicken { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; border-radius: 50%; border: 12px solid var(--white); box-shadow: 0 30px 60px -20px rgb(90 10 5 / .6); }
+  .visual .chicken { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; border-radius: 50%; box-shadow: 16px 16px 0 var(--deep); }
   .visual .star { position: absolute; width: 34%; top: -6%; right: -8%; rotate: 8deg; animation: spin 24s linear infinite; }
   @keyframes spin { to { rotate: 368deg; } }
-  .visual .rooster { position: absolute; width: 30%; left: -4%; bottom: 2%; border-radius: 50%; border: 12px solid var(--white); box-shadow: 0 14px 30px -10px rgb(0 0 0 / .55); rotate: -8deg; }
+  .visual .rooster { position: absolute; width: 30%; left: -4%; bottom: 2%; border-radius: 50%; box-shadow: 8px 8px 0 var(--yellow); rotate: -8deg; }
 
   /* Collab strip, right under the hero */
   .collab { background: var(--night); color: var(--white); }
@@ -176,6 +178,9 @@
   .branch-list small { display: block; color: var(--muted); font-size: .85rem; margin-top: .15rem; }
   .branch-list a { flex: none; font: 800 .8rem/1 var(--body); color: var(--yellow); text-decoration: none; padding: .6rem .85rem; border-radius: 999px; border: 1.5px solid rgb(250 209 8 / .45); transition: background .2s, color .2s; }
   .branch-list a:hover { background: var(--yellow); color: var(--night); }
+  .branch-list a.bl-name { flex: 1 1 auto; padding: 0; border: 0; border-radius: 6px; font: inherit; color: inherit; }
+  .branch-list a.bl-name:hover { background: none; color: var(--yellow); }
+  .branch-list a.bl-name:hover b::after { content: " →"; }
   .empty { display: none; color: var(--muted); padding: 1rem 0; }
   .empty.show { display: block; }
 
@@ -390,25 +395,25 @@
         <div class="region">
           <h3>Metro Manila <span data-count></span></h3>
           <ul class="branch-list">
-            <li><div><b>R. Papa FEU</b><small>Manila</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+R.+Papa+FEU" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>SM Nagtahan</b><small>Manila</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+SM+Nagtahan" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>Legarda Place</b><small>Manila</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+Legarda+Place" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>Robinsons Manila</b><small>Manila</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+Robinsons+Manila" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>168 Mall</b><small>Manila</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+168+Mall" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>N. Domingo</b><small>112B N. Domingo St., Quezon City</small></div><a href="https://www.google.com/maps/search/112B+N.+Domingo+St+Quezon+City" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>Alimall Cubao</b><small>Quezon City</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+Alimall+Cubao" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>SM City Fairview</b><small>Quezon City</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+SM+City+Fairview" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>Ortigas CBD</b><small>Pasig</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+Ortigas" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>Southgate Mall</b><small>Makati</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+Southgate+Mall+Makati" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>Food Truck, Circuit Mall</b><small>Makati</small></div><a href="https://www.google.com/maps/search/Circuit+Makati" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=r-papa-feu"><b>R. Papa FEU</b><small>Manila</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+R.+Papa+FEU" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=sm-nagtahan"><b>SM Nagtahan</b><small>Manila</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+SM+Nagtahan" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=legarda-place"><b>Legarda Place</b><small>Manila</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+Legarda+Place" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=robinsons-manila"><b>Robinsons Manila</b><small>Manila</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+Robinsons+Manila" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=168-mall"><b>168 Mall</b><small>Manila</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+168+Mall" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=n-domingo"><b>N. Domingo</b><small>112B N. Domingo St., Quezon City</small></a><a href="https://www.google.com/maps/search/112B+N.+Domingo+St+Quezon+City" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=alimall-cubao"><b>Alimall Cubao</b><small>Quezon City</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+Alimall+Cubao" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=sm-fairview"><b>SM City Fairview</b><small>Quezon City</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+SM+City+Fairview" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=ortigas-cbd"><b>Ortigas CBD</b><small>Pasig</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+Ortigas" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=southgate-mall"><b>Southgate Mall</b><small>Makati</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+Southgate+Mall+Makati" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=food-truck-circuit"><b>Food Truck, Circuit Mall</b><small>Makati</small></a><a href="https://www.google.com/maps/search/Circuit+Makati" target="_blank" rel="noopener">Directions</a></li>
           </ul>
         </div>
         <div class="region">
           <h3>Cavite and Laguna <span data-count></span></h3>
           <ul class="branch-list">
-            <li><div><b>SM Center Imus</b><small>Imus, Cavite</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+SM+Center+Imus" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>SM City Rosario</b><small>Rosario, Cavite · 2nd floor</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+SM+City+Rosario" target="_blank" rel="noopener">Directions</a></li>
-            <li><div><b>SM San Pedro</b><small>San Pedro, Laguna</small></div><a href="https://www.google.com/maps/search/Crazy+Curry+SM+San+Pedro" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=sm-imus"><b>SM Center Imus</b><small>Imus, Cavite</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+SM+Center+Imus" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=sm-rosario"><b>SM City Rosario</b><small>Rosario, Cavite · 2nd floor</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+SM+City+Rosario" target="_blank" rel="noopener">Directions</a></li>
+            <li><a class="bl-name" href="branch.html?b=sm-san-pedro"><b>SM San Pedro</b><small>San Pedro, Laguna</small></a><a href="https://www.google.com/maps/search/Crazy+Curry+SM+San+Pedro" target="_blank" rel="noopener">Directions</a></li>
           </ul>
         </div>
         <p class="empty" id="empty">No branch matches that yet. Try a city, like “Makati” or “Cavite”.</p>
