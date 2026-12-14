@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crazy Curry · Intro storyboard (15 fps)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family: "CCB"; src: url(../../fonts/CrazyCurryBounce-Regular.otf) format("opentype"); }
+  :root { --red: #CC3727; --yellow: #FAD108; --deep: #A9231B; --night: #15111A; --cream: #FFF6E3; --ink: #2A1A17; --soft: #6B4A42; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 500 15px/1.5 "Montserrat", Arial, sans-serif; }
+  header { background: var(--red); color: #fff; padding: 2rem clamp(1rem, 4vw, 3rem); }
+  h1 { font: 400 clamp(2rem, 5vw, 3.4rem)/1 "CCB", sans-serif; color: var(--yellow); text-shadow: .05em .06em 0 var(--deep); margin: 0 0 .6rem; text-transform: uppercase; }
+  header p { margin: 0; max-width: 70ch; color: #FFE9E3; }
+  .scenes { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; }
+  .scenes a { font: 800 .78rem/1 "Montserrat"; text-transform: uppercase; letter-spacing: .04em; color: var(--night); background: var(--yellow); padding: .55rem .8rem; border-radius: 999px; text-decoration: none; }
+  .clip { display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-start; padding: 1.5rem clamp(1rem, 4vw, 3rem) 0; }
+  .clip figure { margin: 0; }
+  .clip img { display: block; border-radius: 14px; max-width: 100%; }
+  .clip figcaption { font: 700 .8rem/1.3 "Montserrat"; color: var(--soft); margin-top: .4rem; }
+  main { padding: 1.5rem clamp(1rem, 4vw, 3rem) 4rem; }
+  h2 { font: 400 1.6rem/1 "CCB", sans-serif; color: var(--red); text-transform: uppercase; margin: 2.2rem 0 1rem; scroll-margin-top: 1rem; }
+  h2 small { font: 700 .85rem/1 "Montserrat"; color: var(--soft); text-transform: none; margin-left: .5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .card { margin: 0; background: #fff; border-radius: 14px; overflow: hidden; cursor: zoom-in; transition: transform .2s; }
+  .card:hover { transform: translateY(-3px) rotate(-.5deg); }
+  .card.key { box-shadow: 0 0 0 4px var(--red); }
+  .card img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .meta { padding: .6rem .8rem .8rem; }
+  .meta b { font: 800 .9rem/1 "Montserrat"; color: var(--deep); }
+  .meta span { font-weight: 700; color: var(--soft); margin-left: .4rem; font-size: .82rem; }
+  .meta p { margin: .3rem 0 0; font-size: .85rem; }
+  /* Flipbook viewer */
+  .viewer { position: fixed; inset: 0; background: rgb(21 17 26 / .96); display: none; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; z-index: 10; padding: 1rem; }
+  .viewer.open { display: flex; }
+  .viewer img { max-width: min(1280px, 100%); max-height: 78vh; border-radius: 10px; }
+  .viewer .cap { color: #fff; text-align: center; max-width: 70ch; }
+  .viewer .cap b { color: var(--yellow); font-size: 1.1rem; }
+  .viewer .nav { display: flex; gap: .6rem; }
+  .viewer button { font: 800 .9rem/1 "Montserrat"; background: var(--yellow); color: var(--night); border: 0; border-radius: 999px; padding: .8rem 1.2rem; cursor: pointer; }
+  .viewer button.ghost { background: var(--red); color: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Intro storyboard</h1>
+  <p>Every frame of the Crazy Curry intro at <b>15 fps</b>: 56 frames, 0.00s to 3.67s, desktop 1280×720. Frames with a red ring are the key beats. Click any frame to open the flipbook, then use the <b>← / →</b> keys to step through it (<b>Esc</b> closes it).</p>
+  <nav class="scenes" id="scenes"></nav>
+</header>
+
+<section class="clip">
+  <figure><img src="../intro-desktop-15fps.webp" width="640" alt="Animated intro, desktop, 15 fps"><figcaption>Animated WebP · desktop · 15 fps (loops)</figcaption></figure>
+  <figure><img src="../intro-phone-15fps.webp" width="190" alt="Animated intro, phone, 15 fps"><figcaption>Phone · 15 fps</figcaption></figure>
+</section>
+
+<main id="main"></main>
+
+<div class="viewer" id="viewer" role="dialog" aria-label="Frame viewer">
+  <img id="vImg" alt="">
+  <div class="cap" id="vCap"></div>
+  <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button><button class="ghost" id="close">Close</button></div>
+</div>
+
+<script>
+  // Notes checked against the rendered frames
+  const SCENES = [
+    { id: 'popin', name: 'Pop-in', from: 1, to: 5 },
+    { id: 'title', name: 'Title', from: 6, to: 16 },
+    { id: 'chomp', name: 'CHOMP!', from: 17, to: 25 },
+    { id: 'sarap', name: 'SARAP!', from: 26, to: 33 },
+    { id: 'squash', name: 'Squash', from: 34, to: 37 },
+    { id: 'reveal', name: 'Reveal', from: 38, to: 44 },
+    { id: 'end', name: 'Homepage', from: 45, to: 56 }
+  ];
+  const NOTES = {
+    1: 'Empty yellow sunburst. Rays slowly turning. Skip button bottom-right',
+    2: 'Chicken pops in, small and tilted',
+    3: 'Chicken growing fast',
+    4: 'Chicken at full size',
+    5: 'Chicken overshoots (bounce), tilt straightening',
+    6: '"C" drops in from above',
+    7: '"C R A" falling into place',
+    8: '"CRAZ" with "Z" still falling',
+    9: '"CRAZY" in, "C" of CURRY falling',
+    10: '"CRAZY CU"',
+    11: '"CRAZY CUR" + "R" falling',
+    12: '"CRAZY CURR" + "Y" falling',
+    13: 'Last "Y" landing with a bounce',
+    14: 'Title in. Tagline pill starts fading up',
+    15: 'Tagline sliding up',
+    16: 'Title and tagline settled',
+    17: 'CHOMP! Bite 1 cut top-right. First crumb flies. Shake + flinch',
+    18: 'CHOMP! sticker pops in (overshoot). Shake',
+    19: 'Sticker full size. Crumbs flying out',
+    20: 'Shake fading. Sticker wobbling',
+    21: 'Shake ends. Hold on bite 1',
+    22: 'Hold. Crumbs falling to the right',
+    23: 'Hold. Crumbs falling',
+    24: 'Hold. Crumbs falling and shrinking',
+    25: 'Hold (anticipation)',
+    26: 'SARAP! Bite 2 cut on the left. Shake + flinch',
+    27: 'SARAP! sticker pops in. Crumbs burst left',
+    28: 'Sticker full size. Shake',
+    29: 'Shake fading. Crumbs spreading',
+    30: 'Hold: two bites, two stickers wobbling',
+    31: 'Hold. Bite 1 crumbs leaving the frame',
+    32: 'Hold. Bite 2 crumbs falling',
+    33: 'Hold',
+    34: 'Squash begins: chicken puffs up',
+    35: 'Chicken puffing',
+    36: 'Chicken at peak puff',
+    37: 'Big bite starts. Skip button fading out',
+    38: 'Tiny scalloped hole in the chicken',
+    39: 'Hole growing inside the chicken',
+    40: 'Red bite hole clearly visible inside the chicken',
+    41: 'Hole bigger than the chicken. Red homepage shows through',
+    42: 'Hole tears past the title: "JOIN THE … REVOLUTION!" peeking through',
+    43: 'Hole covers most of the screen. Yellow only in the scalloped corners',
+    44: 'Homepage fully revealed',
+    45: 'Homepage', 46: 'Homepage', 47: 'Homepage', 48: 'Homepage', 49: 'Homepage', 50: 'Homepage',
+    51: 'Homepage (live: intro removes itself at 3.35s)', 52: 'Homepage', 53: 'Homepage', 54: 'Homepage', 55: 'Homepage', 56: 'Homepage (end)'
+  };
+  const KEY = [1, 5, 6, 13, 16, 17, 18, 26, 27, 30, 36, 40, 42, 43, 44];
+  const pad = n => String(n).padStart(2, '0');
+  const time = n => ((n - 1) / 15).toFixed(2) + 's';
+
+  document.getElementById('scenes').innerHTML = SCENES.map(s => `<a href="#${s.id}">${s.name} · #${s.from}–${s.to}</a>`).join('');
+  document.getElementById('main').innerHTML = SCENES.map(s => {
+    let cards = '';
+    for (let n = s.from; n <= s.to; n++) cards += `
+      <figure class="card${KEY.includes(n) ? ' key' : ''}" data-n="${n}" tabindex="0">
+        <img src="frame-${pad(n)}.webp" loading="lazy" alt="Frame ${n}">
+        <figcaption class="meta"><b>#${n}</b><span>${time(n)}</span><p>${NOTES[n]}</p></figcaption>
+      </figure>`;
+    return `<h2 id="${s.id}">${s.name}<small>frames ${s.from}–${s.to} · ${time(s.from)}–${time(s.to)}</small></h2><div class="grid">${cards}</div>`;
+  }).join('');
+
+  // Flipbook
+  const viewer = document.getElementById('viewer'), vImg = document.getElementById('vImg'), vCap = document.getElementById('vCap');
+  let cur = 1;
+  const show = n => { cur = Math.min(56, Math.max(1, n)); vImg.src = `frame-${pad(cur)}.webp`; vCap.innerHTML = `<b>#${cur} · ${time(cur)}</b><br>${NOTES[cur]}`; viewer.classList.add('open'); };
+  document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('click', () => show(+c.dataset.n));
+    c.addEventListener('keydown', e => { if (e.key === 'Enter') show(+c.dataset.n); });
+  });
+  document.getElementById('prev').onclick = () => show(cur - 1);
+  document.getElementById('next').onclick = () => show(cur + 1);
+  document.getElementById('close').onclick = () => viewer.classList.remove('open');
+  addEventListener('keydown', e => {
+    if (!viewer.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') show(cur + 1);
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'Escape') viewer.classList.remove('open');
+  });
+</script>
+</body>
+</html>
