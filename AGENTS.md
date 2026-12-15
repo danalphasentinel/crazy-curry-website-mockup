@@ -114,6 +114,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
 
+- 2026-12-15 · Mack + Codex · Tilted and reduced the drumstick, moved the bite to the left edge and added red flashes, crumbs and recorded audio. Chrome checked at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6) with ?intro&sound.
 - 2026-12-15 · Mack + Codex · Verified localhost:3000 shows the new intro once even in tabs that saw the old version. Confirmed replay with ?intro. Dan to review feat/single-bite-intro in PR #6.
 - 2026-12-15 · Mack + Codex · Replaced the homepage and preview intro with one cartoon drumstick bite and two comic flashes. Checked at 390 and 1280 px. Dan to review feat/single-bite-intro via intro-preview.html. Older video clips show the previous intro.
 - 2026-12-15 · Dan + Claude · Handoff brief added. Live: home page with intro, Pick a branch, 14 branch pages (PR #2). **Next: Mack → Job 1 (hero proposal), then Job 2 (About Us).**

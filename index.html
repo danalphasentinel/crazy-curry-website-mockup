@@ -274,7 +274,7 @@
 <script>
   try {
     const replay = new URLSearchParams(location.search).has('intro');
-    if (!replay && sessionStorage.getItem('cc-intro-seen') === 'single-bite') document.documentElement.classList.add('no-intro');
+    if (!replay && sessionStorage.getItem('cc-intro-seen') === 'crunch-v2') document.documentElement.classList.add('no-intro');
     else document.documentElement.classList.add('intro-on');
   } catch (e) { document.documentElement.classList.add('intro-on'); }
 </script>
@@ -285,17 +285,18 @@
   <svg viewBox="0 0 600 600" aria-hidden="true">
     <defs>
       <clipPath id="bitten">
-        <path d="M0 0H314V55 Q275 101 330 124 Q302 182 370 185 Q373 240 442 220 H600V600H0Z"/>
+        <path d="M0 0H600V600H0V246H172 Q223 260 219 219 Q260 225 251 186 Q290 177 266 150 Q291 126 250 106 L195 80H0Z"/>
       </clipPath>
       <path id="flash" d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/>
     </defs>
     <g id="drumstick">
       <image href="img/intro-drumstick.webp" x="159.5" y="50" width="281" height="500"/>
     </g>
-    <g id="crunch" fill="#FAD108" stroke="#FFFFFF" stroke-width="4" visibility="hidden">
-      <use href="#flash" transform="translate(373 74) rotate(-5)"/>
-      <use href="#flash" transform="translate(184 420) rotate(180)"/>
+    <g id="crunch" fill="#CC3727" stroke="#FFFFFF" stroke-width="4" visibility="hidden">
+      <use href="#flash" transform="translate(214 94) rotate(90) scale(.82)"/>
+      <use href="#flash" transform="translate(410 440) rotate(-90) scale(.82)"/>
     </g>
+    <g id="crumbs" fill="#FAD108" stroke="#A9231B" stroke-width="2" stroke-linejoin="round"></g>
   </svg>
   <button class="skip" type="button">Skip intro →</button>
 </div>
@@ -601,24 +602,49 @@
   const root = document.documentElement;
   const intro = document.getElementById('intro');
   const recording = window !== parent && new URLSearchParams(location.search).has('record');
+  let crunch;
   const done = () => {
+    crunch?.pause();
     intro.remove();
     root.classList.remove('intro-on');
   };
   if (root.classList.contains('no-intro')) return done();
   if (!recording) {
-    try { sessionStorage.setItem('cc-intro-seen', 'single-bite'); } catch (e) {}
+    try { sessionStorage.setItem('cc-intro-seen', 'crunch-v2'); } catch (e) {}
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
+    crunch = new Audio('audio/crunch.wav');
+    crunch.preload = 'auto';
+    intro.append(crunch);
   }
   intro.querySelector('.skip').addEventListener('click', done);
   const chicken = document.getElementById('drumstick');
   const flash = document.getElementById('crunch');
+  const biteTime = .56;
+  const crumbs = document.getElementById('crumbs');
+  // Launch velocity and size for each flake in SVG coordinates.
+  const flakes = [[-160,-120,1],[-82,-186,.65],[-204,-32,.8],[-109,-58,1.25],
+    [-65,-115,.85],[-180,30,.55],[-126,61,.9],[-22,-173,.52]].map(([dx,dy,size]) => {
+    const chip = document.createElementNS(crumbs.namespaceURI, 'path');
+    chip.setAttribute('d', 'M-6 -3 L0 -7 7 -2 4 5 -3 6Z');
+    crumbs.append(chip);
+    return { chip, dx, dy, size };
+  });
   const progress = t => Math.max(0, Math.min(1, t));
   function render(t) {
-    const bite = t - .56;
+    const bite = t - biteTime;
     const pop = 1 - progress(t / .32);
     const recoil = Math.sin(Math.PI * progress(bite / .19));
-    chicken.style.transform = 'scale(' + (1 - pop ** 3 - .09 * recoil) + ')';
+    chicken.style.transform = 'translateX(10px) rotate(24deg) scale(' + .9 * (1 - pop ** 3 - .09 * recoil) + ')';
+    const flight = progress(bite / .54);
+    crumbs.style.visibility = flight > 0 && flight < 1 ? 'visible' : 'hidden';
+    crumbs.style.opacity = 1 - flight ** 3;
+    if (flight > 0 && flight < 1) {
+      for (const { chip, dx, dy, size } of flakes) {
+        const x = 302 + dx * flight;
+        const y = 178 + dy * flight + 180 * flight ** 2;
+        chip.setAttribute('transform', 'translate(' + x + ' ' + y + ') rotate(' + dx * flight * 3 + ') scale(' + size + ')');
+      }
+    }
     chicken.style.clipPath = bite >= 0 ? 'url(#bitten)' : 'none';
     flash.style.visibility = bite >= 0 ? 'visible' : 'hidden';
     flash.style.transform = 'scale(' + (.8 + .25 * progress(bite / .12)) + ')';
@@ -636,12 +662,30 @@
       window.introReady = true;
       return render(0);
     }
-    let start;
+    let start, sounded = false;
+    // Optional tap-to-play preview for browsers that block audible autoplay.
+    if (new URLSearchParams(location.search).has('sound')) {
+      const play = document.createElement('button');
+      play.className = 'skip';
+      play.style.cssText = 'inset:0; margin:auto; width:max-content; height:max-content';
+      play.textContent = 'Play with sound';
+      intro.append(play);
+      play.onclick = () => {
+        play.remove();
+        requestAnimationFrame(tick);
+      };
+      return;
+    }
+
     function tick(now) {
       if (!intro.isConnected) return;
       start ??= now;
       const t = (now - start) / 1000;
       render(t);
+      if (!sounded && t >= biteTime && t < biteTime + .14) {
+        sounded = true;
+        crunch.play().catch(() => {}); // Silent fallback if autoplay is blocked.
+      }
       if (t < 1.38) requestAnimationFrame(tick);
       else done();
     }
