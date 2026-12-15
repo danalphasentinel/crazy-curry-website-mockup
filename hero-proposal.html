@@ -96,15 +96,15 @@
   .hero-photo .rooster { position: absolute; width: 32%; left: -7%; bottom: 0; border-radius: 50%; rotate: -12deg; box-shadow: .3rem .3rem var(--deep); }
   .hero-actions { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
   .hero-actions .btn { padding-inline: .85em; font-size: clamp(.8rem, 3.6vw, 1rem); }
-  .hero-actions .btn:hover { transform: none; }
-  .hero-actions .roll { overflow: hidden; line-height: 1.5; margin-block: -.25em; white-space: nowrap; }
+  .btn:has(.roll):hover { transform: none; }
+  .btn .roll { overflow: hidden; line-height: 1.5; margin-block: -.25em; white-space: nowrap; }
   @media (prefers-reduced-motion: no-preference) {
     /* A sharp shadow repeats the label one line below without duplicating accessible text. */
-    .hero-actions .roll span { display: block; text-shadow: 0 1.5em 0 currentColor; transition: transform 500ms cubic-bezier(.65, 0, .35, 1); }
-    .hero-actions .btn:focus-visible .roll span { transform: translateY(-100%); }
+    .btn .roll span { display: block; text-shadow: 0 1.5em 0 currentColor; transition: transform 500ms cubic-bezier(.65, 0, .35, 1); }
+    .btn:focus-visible .roll span { transform: translateY(-100%); }
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .hero-actions .btn:hover .roll span { transform: translateY(-100%); }
+    .btn:hover .roll span { transform: translateY(-100%); }
   }
   @media (min-width: 901px) {
     .hero { --rx: 75%; --ry: 50%; }
@@ -317,7 +317,7 @@
         <span><span class="pill pill-neon">Brand Ambassador</span></span>
         <h2 class="collab-name bubble">Inigo Pascual</h2>
         <p>Our Join the Curry Revolution campaign with Inigo Pascual.</p>
-        <span><a class="btn btn-yellow btn-sm" href="#social">See the collab</a></span>
+        <span><a class="btn btn-yellow btn-sm" href="#social"><span class="roll"><span>See the collab</span></span></a></span>
       </div>
       <figure class="collab-photo">
         <img src="img/hero-inigo.webp" width="2000" height="837" loading="lazy" alt="Inigo Pascual in a Join the Curry Revolution shirt under a red Crazy Curry neon sign">
