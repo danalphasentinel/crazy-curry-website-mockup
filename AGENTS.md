@@ -113,6 +113,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 ## 8. Handoff log (newest first)
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
+- 2026-12-15 · Mack + Codex · Aligned the ambassador photo’s desktop right edge with the cards below. Verified at 901–1903 px and kept the phone spacing. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Saved the hero review checkpoint at 163e6b7 with laptop and phone comparisons in progress/2026-12-15. Updated feat/hero-proposal PR #4 for Dan to review.
 - 2026-12-15 · Mack + Codex · Added a dark gold shadow to the red hero letters using turmeric and ink. Checked phone and laptop previews. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Restored the original left-aligned desktop headline and centered mobile layout from 116e921, keeping the red flash and lowered buttons. Dan to review feat/hero-proposal (PR #4).
