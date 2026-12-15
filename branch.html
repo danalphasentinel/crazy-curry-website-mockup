@@ -20,6 +20,11 @@
     --body: "Montserrat", Arial, sans-serif;
     --ease: cubic-bezier(.2, .8, .2, 1);
     --boing: cubic-bezier(.34, 1.56, .64, 1);
+    --spring: var(--boing);
+  }
+  /* Real spring curve (overshoots, settles) where the browser supports linear() */
+  @supports (transition-timing-function: linear(0, 1)) {
+    :root { --spring: linear(0, 0.029, 0.104, 0.21, 0.334, 0.464, 0.593, 0.713, 0.819, 0.91, 0.984, 1.041, 1.082, 1.108, 1.122, 1.126, 1.122, 1.113, 1.099, 1.084, 1.067, 1.051, 1.036, 1.022, 1.011, 1.002, 0.995, 0.99, 0.986, 0.985, 0.984, 0.985, 0.986, 0.988, 0.99, 0.992, 0.994, 0.996, 0.997, 0.999, 1); }
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -70,6 +75,22 @@
   .sticker.burst { width: clamp(90px, 14vw, 150px); aspect-ratio: 1; top: -5%; right: -3%; color: var(--deep); background: url(img/star.svg) center / contain no-repeat; padding: 1.4rem; rotate: 12deg; animation: spin 26s linear infinite; }
   .sticker.tag { left: -2%; bottom: 8%; background: var(--night); color: var(--yellow); padding: .7rem 1.1rem; border-radius: 12px; rotate: -8deg; box-shadow: 4px 4px 0 var(--yellow); }
   @keyframes spin { to { rotate: 372deg; } }
+  /* Section 1 gallery: narrow panels, the hovered/focused one widens to 5x on a spring */
+  .gallery { display: flex; gap: clamp(.4rem, 1vw, .7rem); height: clamp(320px, 48vw, 520px); }
+  .panel { position: relative; flex: 1 1 0; min-width: 0; padding: 0; border: 0; cursor: pointer; overflow: hidden; border-radius: 28px; background: var(--deep); box-shadow: 6px 6px 0 var(--deep); transition: flex-grow .8s var(--spring), box-shadow .3s; }
+  .panel.on { flex-grow: 5; box-shadow: 10px 10px 0 var(--deep); }
+  .panel img { width: 100%; height: 100%; object-fit: cover; scale: 1.08; filter: saturate(.85) brightness(.8); transition: scale .8s var(--spring), filter .4s; }
+  .panel.on img { scale: 1; filter: none; }
+  .panel b { position: absolute; left: 1rem; top: 1rem; font: 400 clamp(1rem, 1.8vw, 1.4rem)/1 var(--head); text-transform: uppercase; white-space: nowrap; color: var(--yellow); background: var(--night); padding: .55rem .85rem; border-radius: 12px; rotate: -3deg; opacity: 0; translate: 0 10px; transition: opacity .3s, translate .5s var(--spring); }
+  .panel.on b { opacity: 1; translate: 0 0; transition-delay: .2s; }
+  .panel:focus-visible { outline-offset: 4px; }
+  .photo-wrap.has-gallery { width: 100%; }
+  .has-gallery .sticker.burst { top: -8%; right: -1%; }
+  @media (max-width: 700px) {
+    .gallery { flex-direction: column; height: 560px; }
+    .panel { border-radius: 20px; }
+  }
+
   .s1 h1 { margin-top: clamp(1.8rem, 4vw, 2.6rem); text-align: center; font-size: clamp(3rem, 10vw, 7.5rem); color: var(--yellow); text-shadow: .05em .06em 0 var(--deep); }
   .s1 h1 span { display: inline-block; rotate: var(--r, 0deg); translate: 0 var(--y, 0); transition: rotate .3s var(--boing), translate .3s var(--boing); }
   .s1 h1:hover span { rotate: calc(var(--r, 0deg) * -1.6); }
@@ -84,6 +105,12 @@
   .s2 .eyebrow { font: 800 .85rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--deep); }
   .s2 h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); color: var(--red); margin: 1rem auto 1.4rem; max-width: 18ch; }
   .s2 .story { max-width: 58ch; margin: 0 auto; color: var(--ink-soft); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
+  /* Section 2 story lines: each fades up 16px over 700ms, once, when the list scrolls in */
+  .lines { list-style: none; padding: 0; margin: 0 auto; max-width: 54ch; display: grid; gap: .9rem; text-align: left; }
+  .lines li { display: flex; align-items: flex-start; gap: .85rem; font-size: clamp(1.02rem, 1.4vw, 1.15rem); line-height: 1.5; color: var(--ink); opacity: 0; translate: 0 16px; transition: opacity .7s var(--ease), translate .7s var(--ease); transition-delay: calc(var(--i) * 120ms); }
+  .lines.in li { opacity: 1; translate: 0 0; }
+  .lines svg { width: 34px; height: 34px; padding: 7px; border-radius: 50%; background: var(--red); color: var(--yellow); flex: none; }
+  .lines .todo { margin-left: .4rem; }
   .s2 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
   .doodle { position: absolute; pointer-events: none; opacity: .9; }
   .doodle.d1 { width: 70px; left: 6%; top: 16%; rotate: -14deg; }
@@ -103,9 +130,11 @@
   .perks li:nth-child(3) { rotate: -2deg; }
   .perks svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--red); color: var(--yellow); flex: none; }
   .cta .go { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-  .cta .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; }
-  .cta .btn-red:hover { animation: wiggle .5s var(--ease); }
-  @keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
+  /* Section 3 button: red outline that blooms into a solid gradient from the center (~620ms), text turns white */
+  .btn-bloom { position: relative; isolation: isolate; overflow: hidden; background: transparent; color: var(--red); box-shadow: inset 0 0 0 3px var(--red); font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; transition: color .62s var(--ease), transform .25s var(--boing); }
+  .btn-bloom::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle at center, var(--neon) 0%, var(--red) 55%, var(--deep) 100%); clip-path: circle(0% at 50% 50%); transition: clip-path .62s var(--ease); }
+  .btn-bloom:hover, .btn-bloom:focus-visible { color: var(--white); transform: translateY(-3px); }
+  .btn-bloom:hover::before, .btn-bloom:focus-visible::before { clip-path: circle(75% at 50% 50%); }
   .cta .alt { font: 700 .95rem/1 var(--body); color: var(--deep); }
   .cta .s-a, .cta .s-b { position: absolute; z-index: 2; font: 700 clamp(.9rem, 1.5vw, 1.15rem)/1 var(--head); text-transform: uppercase; padding: .65rem 1rem; border-radius: 12px; }
   .cta .s-a { top: -1.1rem; left: 6%; background: var(--red); color: var(--yellow); rotate: -9deg; }
@@ -181,6 +210,9 @@
     html { scroll-behavior: auto; }
     .sticker.burst, .fomo span { animation: none; }
     .pop { opacity: 1; transform: none; transition: none; }
+    .lines li { opacity: 1; translate: none; transition: none; }
+    .panel, .panel img, .panel b { transition: none; }
+    .btn-bloom, .btn-bloom::before { transition: none; }
   }
 </style>
 </head>
@@ -239,6 +271,8 @@
     support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l3 3 7-7"/><path d="M21 12a9 9 0 1 1-6-8.5"/></svg>',
     heart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 4.4 2.6h1.4c.8-1.4 2.3-2.6 4.4-2.6 3.7 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -275,7 +309,7 @@
             <p class="sub">${esc(f.subline)}</p>
             <ul class="perks">${f.perks.map(p => `<li>${ICONS[p.icon] || ''}${esc(p.text)}</li>`).join('')}</ul>
             <div class="go">
-              <a class="btn btn-red" href="${esc(fill(f.button.href))}">${ICONS.mail} ${esc(f.button.label)}</a>
+              <a class="btn btn-bloom" href="${esc(fill(f.button.href))}">${ICONS.mail} ${esc(f.button.label)}</a>
               <a class="alt" href="${esc(f.secondary.href)}" target="_blank" rel="noopener">${esc(f.secondary.label)} →</a>
             </div>
             <span class="s-b" aria-hidden="true">Slots are limited</span>
@@ -335,6 +369,7 @@
     q.addEventListener('input', filter); filter();
   } else {
     const where = b.address || b.city;
+    const gallery = (b.photos || []).length > 1;
     document.title = `Crazy Curry ${b.name} · ${b.city}`;
 
     page.innerHTML = `
@@ -342,9 +377,14 @@
       <section class="s1 rays">
         <div class="wrap">
           <a class="back" href="branch.html">← All branches</a>
-          <div class="photo-wrap pop">
+          <div class="photo-wrap pop${gallery ? ' has-gallery' : ''}">
             <span class="sticker burst" aria-hidden="true">Now<br>open!</span>
-            ${b.photo
+            ${gallery
+              ? `<div class="gallery" role="group" aria-label="Opening day photos">${b.photos.map((p, i) => `
+                  <button type="button" class="panel${i === 0 ? ' on' : ''}" aria-pressed="${i === 0}" aria-label="${esc(p.label)}: ${esc(p.alt)}">
+                    <img src="${esc(p.src)}" alt=""${i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}><b aria-hidden="true">${esc(p.label)}</b>
+                  </button>`).join('')}</div>`
+              : b.photo
               ? `<div class="photo"><img src="${esc(b.photo)}" alt="Grand opening of Crazy Curry ${esc(b.name)}" fetchpriority="high"></div>`
               : `<div class="photo placeholder"><img src="img/rooster.webp" alt=""><p>Opening photo coming soon</p></div>`}
             <span class="sticker tag" aria-hidden="true">#ChickItOut</span>
@@ -361,9 +401,11 @@
         <div class="wrap pop">
           <p class="eyebrow">📍 Find us at</p>
           <h2>${esc(where)}</h2>
-          <p class="story">${b.story
+          ${b.lines ? `<ul class="lines">${b.lines.map((l, i) => `
+            <li style="--i:${i}">${ICONS[l.icon] || ICONS.star}<span>${esc(l.text)}${l.todo ? ` <span class="todo">${esc(l.todo)}</span>` : ''}</span></li>`).join('')}</ul>`
+          : `<p class="story">${b.story
             ? esc(b.story)
-            : `Crazy Curry ${esc(b.name)} brings the first and original curry fried chicken to ${esc(b.city)}. Crispy outside, juicy inside and full of bold curry flavor. Come hungry, leave a little bit crazy. <span class="todo">Branch story: to write</span>`}</p>
+            : `Crazy Curry ${esc(b.name)} brings the first and original curry fried chicken to ${esc(b.city)}. Crispy outside, juicy inside and full of bold curry flavor. Come hungry, leave a little bit crazy. <span class="todo">Branch story: to write</span>`}</p>`}
           <div class="actions">
             <a class="btn btn-red" href="https://www.google.com/maps/search/${encodeURIComponent(b.map)}" target="_blank" rel="noopener">${ICONS.pin} Get directions</a>
           </div>
@@ -373,13 +415,18 @@
       <!-- SECTION 3: franchise CTA -->
       ${cta(b.eyebrow, b.name)}`;
     document.getElementById('others').innerHTML = others(b);
+
+    // Gallery: hover, keyboard focus or tap opens a panel (stays open until another is picked)
+    const panels = [...document.querySelectorAll('.panel')];
+    const open = p => panels.forEach(x => { x.classList.toggle('on', x === p); x.setAttribute('aria-pressed', x === p); });
+    panels.forEach(p => ['pointerenter', 'focus', 'click'].forEach(ev => p.addEventListener(ev, () => open(p))));
   }
 
   // Pop sections in as they scroll into view
   const io = new IntersectionObserver(es => es.forEach(e => {
     if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
   }), { threshold: .15 });
-  document.querySelectorAll('.pop').forEach(el => io.observe(el));
+  document.querySelectorAll('.pop, .lines').forEach(el => io.observe(el));
 </script>
 </body>
 </html>

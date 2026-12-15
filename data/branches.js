@@ -11,6 +11,8 @@
     map        Google Maps search text for the Directions button
     photo      opening photo (null = playful placeholder until Dan picks one)
     story      short story of the branch and its location (null = placeholder)
+    photos     optional: 2+ photos = hover gallery in section 1 ({ src, label, alt })
+    lines      optional: 4-5 short story lines, revealed one by one ({ icon, text, todo })
     eyebrow    optional: overrides the franchise CTA's FOMO line for this branch
 */
 window.BRANCHES = [
@@ -19,7 +21,21 @@ window.BRANCHES = [
   { slug: "legarda-place", name: "Legarda Place", city: "Manila", region: "Metro Manila", map: "Crazy Curry Legarda Place" },
   { slug: "robinsons-manila", name: "Robinsons Manila", city: "Manila", region: "Metro Manila", map: "Crazy Curry Robinsons Manila" },
   { slug: "168-mall", name: "168 Mall", city: "Manila", region: "Metro Manila", map: "Crazy Curry 168 Mall" },
-  { slug: "n-domingo", name: "N. Domingo", city: "Quezon City", address: "112B N. Domingo St., Quezon City", region: "Metro Manila", map: "112B N. Domingo St Quezon City", photo: "img/n-domingo-opening.webp" },
+  { slug: "n-domingo", name: "N. Domingo", city: "Quezon City", address: "112B N. Domingo St., Quezon City", region: "Metro Manila", map: "112B N. Domingo St Quezon City", photo: "img/n-domingo-opening.webp",
+    photos: [
+      { src: "img/branches/n-domingo/street-party.webp", label: "Street party", alt: "Crew and dancers running out of the new N. Domingo branch on opening day" },
+      { src: "img/branches/n-domingo/crew.webp", label: "The crew", alt: "Six crew members in #ChickItOut caps and red aprons inside the branch" },
+      { src: "img/branches/n-domingo/first-guests.webp", label: "First guests", alt: "Guests sharing curry fried chicken under the Chick It Out neon sign" },
+      { src: "img/branches/n-domingo/full-house.webp", label: "Full house", alt: "A packed dining room on opening day" },
+      { src: "img/branches/n-domingo/bucket-spread.webp", label: "The bucket", alt: "A bucket of curry fried chicken with spaghetti, rice and chicken skin" }
+    ],
+    lines: [
+      { icon: "chicken", text: "It started in late 2023 as a small weekend market stall, testing one bold idea: curry fried chicken." },
+      { icon: "heart", text: "The response was overwhelming, and by late 2024 the first stores opened." },
+      { icon: "star", text: "N. Domingo opened with a street party: dancers, balloons and the crew in #ChickItOut caps." },
+      { icon: "pin", text: "Look for the big yellow Crazy Curry sign on N. Domingo St., Quezon City." },
+      { icon: "clock", text: "Opening date and hours", todo: "To confirm" }
+    ] },
   { slug: "alimall-cubao", name: "Alimall Cubao", city: "Quezon City", region: "Metro Manila", map: "Crazy Curry Alimall Cubao" },
   { slug: "sm-fairview", name: "SM City Fairview", city: "Quezon City", region: "Metro Manila", map: "Crazy Curry SM City Fairview" },
   { slug: "ortigas-cbd", name: "Ortigas CBD", city: "Pasig", region: "Metro Manila", map: "Crazy Curry Ortigas" },
