@@ -113,7 +113,8 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 ## 8. Handoff log (newest first)
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
-- 2026-12-15 ? Mack + Codex ? Balanced desktop headline and button spacing on feat/hero-proposal (PR #4). Rechecked phone and laptop layouts. Ready for Dan?s review.
+- 2026-12-15 · Mack + Codex · Added a 500 ms label roll to both hero buttons (feat/hero-proposal, PR #4). Verified hover, keyboard focus and reduced motion. Ready for review.
+- 2026-12-15 · Mack + Codex · Balanced desktop headline and button spacing on feat/hero-proposal (PR #4). Rechecked phone and laptop layouts. Ready for review.
 
 - 2026-12-15 · Dan + Claude · Handoff brief added. Live: home page with intro, Pick a branch, 14 branch pages (PR #2). **Next: Mack → Job 1 (hero proposal), then Job 2 (About Us).**
 
