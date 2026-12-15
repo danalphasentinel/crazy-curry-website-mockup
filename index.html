@@ -271,7 +271,14 @@
 </style>
 <script>
   try {
-    const replay = new URLSearchParams(location.search).has('intro');
+    const url = new URL(location.href);
+    const fromHome = url.searchParams.has('home');
+    const replay = fromHome || url.searchParams.has('intro');
+    // Consume the Home click so a refresh keeps the usual once-per-visit behavior.
+    if (fromHome) {
+      url.searchParams.delete('home');
+      history.replaceState(history.state, '', url);
+    }
     if (!replay && sessionStorage.getItem('cc-intro-seen') === 'crunch-v3') document.documentElement.classList.add('no-intro');
     else document.documentElement.classList.add('intro-on');
   } catch (e) { document.documentElement.classList.add('intro-on'); }
@@ -302,7 +309,7 @@
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#top" aria-label="Crazy Curry home">
+    <a class="logo" href="index.html?home" aria-label="Crazy Curry home">
       <img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo">
     </a>
     <nav aria-label="Main">
@@ -535,7 +542,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="#top"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
+        <a class="logo" href="index.html?home" aria-label="Crazy Curry home"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
         <p>The first and original curry fried chicken.<br>112B N. Domingo St., Quezon City</p>
       </div>
       <div>
