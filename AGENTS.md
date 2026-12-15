@@ -113,7 +113,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 ## 8. Handoff log (newest first)
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
-- 2026-12-15 · Mack + Codex · Fanned the headline out from the chicken photo and added red shout marks (feat/hero-proposal, PR #4). Checked 320, 390, 901 and 1280 px. Ready for review.
+- 2026-12-15 · Mack + Codex · Undid the shout treatment and restored the previous headline and screenshots (feat/hero-proposal, PR #4). Ready for review.
 - 2026-12-15 · Mack + Codex · Reused the 500 ms hero label roll on See the collab (feat/hero-proposal, PR #4). Ready for review.
 - 2026-12-15 · Mack + Codex · Matched the ambassador photo right gutter to the vertical frame (feat/hero-proposal, PR #4). Ready for review.
 - 2026-12-15 · Mack + Codex · Inset the ambassador copy and added matching dark space above and below the photo (feat/hero-proposal, PR #4). Checked phone and laptop layouts. Ready for review.
