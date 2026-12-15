@@ -10,7 +10,7 @@
 
 ## Mack: quick start
 
-1. `git clone https://github.com/danalphasentinel/crazy-curry-website-mockup.git` then `cd crazy-curry-website-mockup`
+1. Get the latest: `git checkout main` then `git pull` (new computer: `git clone https://github.com/danalphasentinel/crazy-curry-website-mockup.git`)
 2. Open the folder in Claude Code or Codex and paste:
    ```
    Read AGENTS.md (the Handoff brief) and continue today's work. Start with the hero proposal, then the About Us page. Make one branch per task, and log what you did in the Handoff log before you stop.

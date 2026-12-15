@@ -15,11 +15,12 @@
 
 ## 2. Mack: what to do (step by step)
 
-1. **Get the code** (~2 min):
+1. **Get the latest** (~1 min). You already have the repo, so just pull:
    ```
-   git clone https://github.com/danalphasentinel/crazy-curry-website-mockup.git
-   cd crazy-curry-website-mockup
+   git checkout main
+   git pull
    ```
+   (New computer? Clone it instead: `git clone https://github.com/danalphasentinel/crazy-curry-website-mockup.git`)
 2. **Start your AI** (~1 min). Open the folder in Claude Code or Codex and paste:
    ```
    Read AGENTS.md (the Handoff brief) and continue today's work. Start with the hero proposal, then the About Us page. Make one branch per task, and log what you did in the Handoff log before you stop.
