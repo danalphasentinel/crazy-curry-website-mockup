@@ -127,9 +127,8 @@
   }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
   /* Meeting preview (15 Dec check-in): hero fills the window, only the crunch moves */
-  .hero { min-height: calc(100svh - 6.5rem); display: flex; align-items: center; }
-  .hero > .hero-grid { width: 100%; }
-  .hero-photo { width: min(82vw, 440px, 46svh); }
+  .hero { min-height: calc(100svh - 6.5rem); display: grid; align-content: center; }
+  .hero-photo { width: min(78vw, 440px, 44svh); }
   .hero-photo .crunch { transform-origin: 50% 50%; }
   @media (prefers-reduced-motion: no-preference) {
     .hero-photo .crunch { animation: crunch-pop 1.8s ease-in-out infinite; }
