@@ -129,11 +129,43 @@
   .socials svg { width: 20px; height: 20px; }
 
   /* Not-found state */
-  .missing { text-align: center; padding-block: 6rem; }
-  .missing h1 { font-size: clamp(2.4rem, 7vw, 5rem); color: var(--red); margin-bottom: 1rem; }
-  .missing .others { border: 0; }
-  .missing .others h3 { color: var(--deep); }
-  .missing .others a { background: var(--red); }
+  /* ---------- BRANCH DIRECTORY (branch.html with no ?b=) ---------- */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .dir-hero { text-align: center; --rx: 50%; --ry: 60%; }
+  .dir-hero h1 { margin-top: 1.2rem; }
+  .dir-hero .lede { max-width: 46ch; margin: 1rem auto 0; color: #FFE9E3; font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+  .dir-hero .pill svg { width: 1.2em; height: 1.2em; }
+  .lost { display: inline-block; margin-bottom: 1.2rem; background: var(--night); color: var(--yellow); font: 800 .9rem/1.3 var(--body); padding: .6rem 1rem; border-radius: 12px; rotate: -1.5deg; }
+  .find { display: block; max-width: 520px; margin: 1.8rem auto 0; }
+  .find input { width: 100%; font: 700 1rem/1 var(--body); color: var(--night); background: var(--yellow); border: 0; border-radius: 999px; padding: 1.05rem 1.4rem; box-shadow: 6px 6px 0 var(--deep); }
+  .find input::placeholder { color: rgb(21 17 26 / .6); }
+  .dir { background: var(--cream); padding-block: clamp(3rem, 7vw, 5rem); }
+  .region + .region { margin-top: 3.5rem; }
+  .region h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--red); margin-bottom: 1.6rem; }
+  .region .count { display: inline-block; vertical-align: middle; font: 800 .8rem/1 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--night); background: var(--yellow); padding: .5rem .8rem; border-radius: 999px; rotate: 3deg; margin-left: .5rem; }
+  .bgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.6rem 1.3rem; }
+  .bcard { display: flex; flex-direction: column; gap: .35rem; height: 100%; text-decoration: none; background: var(--white); border-radius: 22px; padding: .8rem .8rem 1.1rem; rotate: var(--tilt); box-shadow: 7px 7px 0 var(--red); transition: rotate .3s var(--boing), translate .3s var(--boing), box-shadow .3s; }
+  .bcard:hover, .bcard:focus-visible { rotate: 0deg; translate: 0 -4px; box-shadow: 10px 12px 0 var(--deep); }
+  .bphoto { display: block; position: relative; aspect-ratio: 4/3; border-radius: 40% 60% 45% 55% / 18% 22% 16% 20%; overflow: hidden; background: var(--yellow); margin-bottom: .5rem; }
+  .bphoto img { width: 100%; height: 100%; object-fit: cover; }
+  .bphoto.ph { display: grid; place-items: center; }
+  .bphoto.ph img { width: 48%; height: auto; border-radius: 50%; rotate: 8deg; }
+  .bphoto em { position: absolute; left: 0; right: 0; bottom: 9%; text-align: center; font: 800 .68rem/1 var(--body); font-style: normal; letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
+  .bcard b { font: 400 1.45rem/1 var(--head); text-transform: uppercase; color: var(--red); padding-inline: .2rem; }
+  .bcard small { display: flex; gap: .3rem; align-items: flex-start; font: 600 .85rem/1.35 var(--body); color: var(--ink-soft); padding-inline: .2rem; }
+  .bcard small svg { width: 1em; height: 1em; flex: none; margin-top: .15em; }
+  .bcard .see { margin-top: auto; padding: .7rem .2rem 0; font: 800 .85rem/1 var(--body); color: var(--deep); }
+  .bcard:hover .see { color: var(--red); }
+  @media (max-width: 600px) {
+    .bgrid { grid-template-columns: 1fr 1fr; gap: 1.1rem .8rem; }
+    .bcard { border-radius: 16px; padding: .55rem .55rem .8rem; box-shadow: 5px 5px 0 var(--red); }
+    .bcard b { font-size: 1.05rem; }
+    .bcard small { font-size: .74rem; }
+    .bcard .see { font-size: .76rem; }
+    .bphoto em { font-size: .55rem; }
+    .region .count { display: table; margin: .6rem 0 0; }
+  }
+  .none { text-align: center; font-weight: 700; color: var(--ink-soft); }
 
   /* Scroll pop-in */
   .pop { opacity: 0; transform: translateY(40px) scale(.94); transition: opacity .6s var(--ease), transform .7s var(--boing); }
@@ -163,7 +195,7 @@
     <nav class="main" aria-label="Main">
       <ul>
         <li><a href="index.html#food">Menu</a></li>
-        <li><a href="index.html#branches" aria-current="page">Branches</a></li>
+        <li><a href="branch.html" aria-current="page">Branches</a></li>
         <li><a href="index.html#franchise">Franchise</a></li>
         <li><a href="index.html#story">About</a></li>
         <li><a href="index.html#careers">Careers</a></li>
@@ -183,7 +215,7 @@
       <nav aria-label="Footer">
         <ul>
           <li><a href="index.html#food">Menu</a></li>
-          <li><a href="index.html#branches">Branches</a></li>
+          <li><a href="branch.html">Branches</a></li>
           <li><a href="index.html#franchise">Franchise</a></li>
           <li><a href="index.html#story">About</a></li>
           <li><a href="index.html#careers">Careers</a></li>
@@ -228,13 +260,80 @@
     <h3>${current ? 'More Crazy Curry branches' : 'Pick a branch'}</h3>
     <ul>${list.map(x => `<li><a href="branch.html?b=${x.slug}"${current && x.slug === current.slug ? ' aria-current="page"' : ''}>${esc(x.name)}</a></li>`).join('')}</ul>`;
 
+  // Franchise CTA: shared by the branch pages and the branch directory
+  const f = window.FRANCHISE_CTA;
+  const cta = (eyebrow, from) => {
+    const fill = s => s.replace('{count}', list.length).replace('{branch}', encodeURIComponent(from));
+    return `
+      <section class="s3 rays" id="franchise">
+        <div class="wrap">
+          <p class="fomo pop"><span>${esc(fill(eyebrow || f.eyebrow))}</span></p>
+          <div class="cta pop">
+            <span class="s-a" aria-hidden="true">Be your own boss!</span>
+            <img class="chili" src="img/star.svg" alt="">
+            <h2>${esc(f.header)}</h2>
+            <p class="sub">${esc(f.subline)}</p>
+            <ul class="perks">${f.perks.map(p => `<li>${ICONS[p.icon] || ''}${esc(p.text)}</li>`).join('')}</ul>
+            <div class="go">
+              <a class="btn btn-red" href="${esc(fill(f.button.href))}">${ICONS.mail} ${esc(f.button.label)}</a>
+              <a class="alt" href="${esc(f.secondary.href)}" target="_blank" rel="noopener">${esc(f.secondary.label)} →</a>
+            </div>
+            <span class="s-b" aria-hidden="true">Slots are limited</span>
+          </div>
+        </div>
+      </section>`;
+  };
+
   if (!b) {
-    document.title = 'Crazy Curry · Branches';
-    page.innerHTML = `<section class="missing"><div class="wrap"><h1>Which branch?</h1><p>We couldn't find that one. Pick a branch below.</p><div class="others">${others(null)}</div></div></section>`;
+    // BRANCH DIRECTORY: branch.html with no (or an unknown) ?b=
+    document.title = 'Crazy Curry · All branches';
+    const regions = [...new Set(list.map(x => x.region))];
+    const card = (x, i) => `
+      <li><a class="bcard" href="branch.html?b=${x.slug}" style="--tilt:${[-1.6, 1.2, -.8, 1.8][i % 4]}deg" data-search="${esc((x.name + ' ' + x.city + ' ' + (x.address || '')).toLowerCase())}">
+        <span class="bphoto${x.photo ? '' : ' ph'}">${x.photo
+          ? `<img src="${esc(x.photo)}" alt="" loading="lazy">`
+          : `<img src="img/rooster.webp" alt="" loading="lazy"><em>Photo soon</em>`}</span>
+        <b>${esc(x.name)}</b>
+        <small>${ICONS.pin} ${esc(x.address || x.city)}</small>
+        <span class="see">See branch →</span>
+      </a></li>`;
+    page.innerHTML = `
+      <section class="s1 rays dir-hero">
+        <div class="wrap">
+          ${slug ? `<p class="lost">We couldn't find that branch. Here are all of them!</p>` : ''}
+          <span class="pill">${ICONS.pin} ${list.length} branches and counting</span>
+          <h1 aria-label="Pick a branch">${wobble('Pick a branch')}</h1>
+          <p class="lede">Same bold curry flavor at every one. Find the Crazy Curry nearest you.</p>
+          <label class="find"><span class="sr">Search branches</span>
+            <input id="q" type="search" placeholder="Search a mall or city, like “Makati”" autocomplete="off">
+          </label>
+        </div>
+      </section>
+      <section class="dir">
+        <div class="wrap">
+          ${regions.map(r => `
+            <div class="region">
+              <h2>${esc(r)} <span class="count"></span></h2>
+              <ul class="bgrid">${list.filter(x => x.region === r).map(card).join('')}</ul>
+            </div>`).join('')}
+          <p class="none" id="none" hidden>No branch matches that yet. Try a city, like “Manila” or “Cavite”.</p>
+        </div>
+      </section>
+      ${cta(null, 'Branches')}`;
     document.getElementById('others').remove();
+
+    const q = document.getElementById('q');
+    const filter = () => {
+      const t = q.value.trim().toLowerCase(); let total = 0;
+      document.querySelectorAll('.region').forEach(r => {
+        let n = 0;
+        r.querySelectorAll('.bcard').forEach(c => { const hit = !t || c.dataset.search.includes(t); c.parentElement.hidden = !hit; if (hit) n++; });
+        r.hidden = !n; r.querySelector('.count').textContent = `${n} ${n === 1 ? 'branch' : 'branches'}`; total += n;
+      });
+      document.getElementById('none').hidden = total > 0;
+    };
+    q.addEventListener('input', filter); filter();
   } else {
-    const f = window.FRANCHISE_CTA;
-    const fill = s => s.replace('{count}', list.length).replace('{branch}', encodeURIComponent(b.name));
     const where = b.address || b.city;
     document.title = `Crazy Curry ${b.name} · ${b.city}`;
 
@@ -242,7 +341,7 @@
       <!-- SECTION 1: opening photo + BRANCH NAME -->
       <section class="s1 rays">
         <div class="wrap">
-          <a class="back" href="index.html#branches">← All branches</a>
+          <a class="back" href="branch.html">← All branches</a>
           <div class="photo-wrap pop">
             <span class="sticker burst" aria-hidden="true">Now<br>open!</span>
             ${b.photo
@@ -272,23 +371,7 @@
       </section>
 
       <!-- SECTION 3: franchise CTA -->
-      <section class="s3 rays" id="franchise">
-        <div class="wrap">
-          <p class="fomo pop"><span>${esc(fill(b.eyebrow || f.eyebrow))}</span></p>
-          <div class="cta pop">
-            <span class="s-a" aria-hidden="true">Be your own boss!</span>
-            <img class="chili" src="img/star.svg" alt="">
-            <h2>${esc(f.header)}</h2>
-            <p class="sub">${esc(f.subline)}</p>
-            <ul class="perks">${f.perks.map(p => `<li>${ICONS[p.icon] || ''}${esc(p.text)}</li>`).join('')}</ul>
-            <div class="go">
-              <a class="btn btn-red" href="${esc(fill(f.button.href))}">${ICONS.mail} ${esc(f.button.label)}</a>
-              <a class="alt" href="${esc(f.secondary.href)}" target="_blank" rel="noopener">${esc(f.secondary.label)} →</a>
-            </div>
-            <span class="s-b" aria-hidden="true">Slots are limited</span>
-          </div>
-        </div>
-      </section>`;
+      ${cta(b.eyebrow, b.name)}`;
     document.getElementById('others').innerHTML = others(b);
   }
 
