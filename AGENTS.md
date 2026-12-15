@@ -115,6 +115,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
 
+- 2026-12-15 · Dan + Claude · Branch page motion demo on N. Domingo (photo row, story lines, bloom button) · branch `feat/branch-page-motion`, local, not pushed · next: Dan reviews, opening date/hours to confirm.
 - 2026-12-15 · Dan + Claude · Handoff brief added. Live: home page with intro, Pick a branch, 14 branch pages (PR #2). **Next: Mack → Job 1 (hero proposal), then Job 2 (About Us).**
 
 ### Open questions

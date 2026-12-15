@@ -4,6 +4,27 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-15 · 17:30 · Branch page demo: photos that grow, story lines, blooming button (branch feat/branch-page-motion)
+
+> **Quick update from Dan 💬**
+>
+> The N. Domingo branch page got three new moves 🎬
+> The opening photos sit side by side, and the one you point at grows big.
+> The short story now shows line by line as you scroll down.
+> The franchise button fills with red from the middle when you point at it.
+> ⏭️ Next: opening date and hours for N. Domingo are still "to confirm" 🔴
+
+| Time | What happened | How long | Why |
+| --- | --- | --- | --- |
+| 17:30 | Built Dan's wireframe motions on branch.html: photo row (5x grow, spring), 5-line story reveal, outline button bloom | | Dan's three section prompts |
+
+- 🟢 Done · **AI/team** · Section 1: 5 opening photos, the hovered or tapped one widens to 5 times the others with a springy bounce. Stacks on phones. [branch.html?b=n-domingo](branch.html) · photos in [img/branches/n-domingo/](img/branches/n-domingo/)
+- 🟢 Done · **AI/team** · Section 2: 5 short lines (how it started, the opening party, where to find it), each fading up once when scrolled into view. Only facts we already have. [data/branches.js](data/branches.js)
+- 🟢 Done · **AI/team** · Section 3: "Franchise with us" is now a red outline button that blooms into a red gradient in about 0.6 s, text turns white.
+- 🔴 Blocked · **You** · N. Domingo opening date and hours (shown as "To confirm").
+- Before/after: [S1 before](progress/2026-12-15/branch-motion-before-s1.webp) → [S1 after](progress/2026-12-15/branch-motion-after-s1.webp) · [S2 before](progress/2026-12-15/branch-motion-before-s2.webp) → [S2 after](progress/2026-12-15/branch-motion-after-s2.webp) · [S3 before](progress/2026-12-15/branch-motion-before-s3.webp) → [S3 after](progress/2026-12-15/branch-motion-after-s3.webp) · [phone](progress/2026-12-15/branch-motion-after-phone.webp)
+- Plan (on Dan's PC): `Crazy Curry/plans/2026-12-15-crazy-curry-branch-page-motion.md`
+
 ## 2026-12-15 · 16:00 · Check-in fixes on the home page (branch feat/hero-update)
 
 > **Quick update from Dan 💬**
