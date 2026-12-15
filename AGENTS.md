@@ -32,7 +32,8 @@
    - open a pull request into `main`
    - send Dan the PR link and one screenshot
    - don't merge it yourself
-5. **Stuck, or a fact is missing?** Write it under **Open questions** in the Handoff log, and put a visible "to confirm" on the page. Never make things up.
+5. **Log your work:** type `save progress`. Claude adds a dated entry to the top of [PROGRESS.md](PROGRESS.md) (the shared log Dan uses too) and commits it on your branch.
+6. **Stuck, or a fact is missing?** Write it under **Open questions** in the Handoff log, and put a visible "to confirm" on the page. Never make things up.
 
 ## 3. What's done 🟢
 
