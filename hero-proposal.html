@@ -88,8 +88,11 @@
   /* Hero */
   .hero { background: var(--yellow); --ray: rgb(255 255 255 / .2); --rx: 50%; --ry: 63%; }
   .hero-grid { display: grid; align-items: center; text-align: center; padding-block: 2rem; gap: 1.6rem; }
-  .hero h1 { font-size: min(14vw, 5.5rem); color: var(--red); line-height: .94; transform: rotate(-3deg); }
-  .hero h1 span { display: block; font: 800 .29em/1.4 var(--body); color: var(--ink); letter-spacing: .045em; margin-bottom: .5em; }
+  .hero h1 {
+    font-size: min(14vw, 5.5rem); color: var(--red); line-height: .94; transform: rotate(-3deg);
+    text-shadow: .045em .06em 0 color-mix(in srgb, var(--yellow) 65%, var(--ink));
+  }
+  .hero h1 span { display: block; font: 800 .29em/1.4 var(--body); color: var(--ink); letter-spacing: .045em; margin-bottom: .5em; text-shadow: none; }
   .hero h1 strong { display: block; font-size: 1.32em; font-weight: inherit; }
   .hero-photo { width: min(75vw, 360px, 36svh); justify-self: center; position: relative; }
   .hero-photo .chicken { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50% 50% 12% 50%; box-shadow: .55rem .55rem var(--red); transform: rotate(5deg); }
