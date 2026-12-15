@@ -18,12 +18,12 @@ Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude C
 | --- | --- | --- | --- |
 | 16:00 | Stopped the star spin, made the chicken move gently, enlarged the hero image, added the Inigo "to confirm" label | | Automations LCS asked for less motion and more room |
 
-- 🟢 Done · **AI/team** · Home page: only the chicken moves, bigger image, Inigo video label. Reduced-motion users see no movement. [index.html](index.html) · [plan](plans/2026-12-15-checkin-hero-and-fixes.md)
+- 🟢 Done · **AI/team** · Home page: only the chicken moves, bigger image, Inigo video label. Reduced-motion users see no movement. [index.html](index.html) · plan (on Dan's PC: `Crazy Curry/plans/2026-12-15-checkin-hero-and-fixes.md`)
 - 🔴 Blocked · **You** · Inigo campaign video link. Clickable photo waits for it.
-- 🔴 Blocked · **You** · Branch opening photos. [BLOCKERS](../../BLOCKERS.md) lists them.
+- 🔴 Blocked · **You** · Branch opening photos. Listed in BLOCKERS.md (on Dan's PC).
 - Not built: "Crazy Thank You" (unclear what it means) and the Messenger/email auto-reply (the client sets that up in Meta Business Suite).
 
-Skipped: no before/after screenshots this time (the change was not previewed in a browser yet). Not pushed: this is on branch `feat/hero-update` only.
+Skipped: no before/after screenshots this time (the change was not previewed in a browser yet). Pushed to branch `feat/hero-update` on GitHub (not merged): https://github.com/danalphasentinel/crazy-curry-website-mockup/tree/feat/hero-update
 
 ## 2026-12-15 · 15:14 · One shared progress log for Dan and Mack
 
