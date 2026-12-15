@@ -93,10 +93,11 @@
   .hero h1 { font-size: clamp(3rem, 7.4vw, 6.4rem); margin: 1.4rem 0 1.4rem; line-height: .95; }
   .hero .lede { color: #FFE9E3; font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
-  .visual { grid-area: visual; position: relative; width: min(520px, 100%); justify-self: center; aspect-ratio: 1; }
+  .visual { grid-area: visual; position: relative; width: min(600px, 100%); justify-self: center; aspect-ratio: 1; }
   .visual .chicken { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; border-radius: 50%; box-shadow: 16px 16px 0 var(--deep); }
-  .visual .star { position: absolute; width: 34%; top: -6%; right: -8%; rotate: 8deg; animation: spin 24s linear infinite; }
-  @keyframes spin { to { rotate: 368deg; } }
+  .visual .star { position: absolute; width: 34%; top: -6%; right: -8%; rotate: 8deg; }
+  .visual .chicken { animation: crunch 3.2s ease-in-out infinite; }
+  @keyframes crunch { 0%, 100% { transform: scale(1) rotate(0deg); } 50% { transform: scale(1.03) rotate(-1.5deg); } }
   .visual .rooster { position: absolute; width: 30%; left: -4%; bottom: 2%; border-radius: 50%; box-shadow: 8px 8px 0 var(--yellow); rotate: -8deg; }
 
   /* Collab strip, right under the hero */
@@ -121,7 +122,7 @@
   .marquee span { font: 700 clamp(1.5rem, 3vw, 2.3rem)/1 var(--head); text-transform: uppercase; color: var(--red); padding: 1rem 1.4rem; white-space: nowrap; }
   .marquee span:nth-child(even) { color: var(--deep); }
   @keyframes slide { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .marquee-track, .visual .star { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track, .visual .chicken { animation: none; } html { scroll-behavior: auto; } }
 
   section { padding-block: clamp(4.5rem, 9vw, 7rem); }
 
@@ -242,7 +243,7 @@
     .hero-grid { grid-template-columns: 1fr; grid-template-areas: "copy" "visual" "actions"; text-align: center; padding-block: 1.75rem 2.5rem; }
     .hero h1 { margin: 1rem 0 .4rem; }
     .hero .lede { display: none; }
-    .visual { width: min(270px, 72%); margin-top: 1.25rem; }
+    .visual { width: min(320px, 86%); margin-top: 1.25rem; }
     .actions { justify-content: center; flex-direction: column; margin-top: 1.5rem; }
     .collab-grid { grid-template-columns: 1fr; }
     .collab-copy { padding: 2rem 0; }
@@ -377,6 +378,7 @@
         <span><span class="pill pill-neon">Brand Ambassador</span></span>
         <h2 class="collab-name bubble">Inigo Pascual</h2>
         <p>Our Join the Curry Revolution campaign with Inigo Pascual.</p>
+        <span class="todo">Campaign video link: to confirm</span>
         <span><a class="btn btn-yellow btn-sm" href="#social">See the collab</a></span>
       </div>
       <figure class="collab-photo">

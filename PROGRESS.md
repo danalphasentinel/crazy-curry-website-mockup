@@ -4,6 +4,27 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-15 · 16:00 · Check-in fixes on the home page (branch feat/hero-update)
+
+> **Quick update from Dan 💬**
+>
+> I took the fixes from our check-in and put them on a branch, not on the live version 🛠️
+> Only the chicken moves now. The spinning star is still ✅ but it's no longer spinning.
+> The chicken is a bit bigger, so the Inigo strip shows sooner.
+> The Inigo video link is still missing, so it says "to confirm" for now 🔴
+> ⏭️ Next: review the branch, then the photos and the video link.
+
+| Time | What happened | How long | Why |
+| --- | --- | --- | --- |
+| 16:00 | Stopped the star spin, made the chicken move gently, enlarged the hero image, added the Inigo "to confirm" label | | Automations LCS asked for less motion and more room |
+
+- 🟢 Done · **AI/team** · Home page: only the chicken moves, bigger image, Inigo video label. Reduced-motion users see no movement. [index.html](index.html) · [plan](plans/2026-12-15-checkin-hero-and-fixes.md)
+- 🔴 Blocked · **You** · Inigo campaign video link. Clickable photo waits for it.
+- 🔴 Blocked · **You** · Branch opening photos. [BLOCKERS](../../BLOCKERS.md) lists them.
+- Not built: "Crazy Thank You" (unclear what it means) and the Messenger/email auto-reply (the client sets that up in Meta Business Suite).
+
+Skipped: no before/after screenshots this time (the change was not previewed in a browser yet). Not pushed: this is on branch `feat/hero-update` only.
+
 ## 2026-12-15 · 15:14 · One shared progress log for Dan and Mack
 
 > **Quick update from Dan 💬**
