@@ -4,6 +4,60 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-15 · 15:32 · Meeting preview: Mack's new hero on the home page
+
+> **Quick update from Dan 💬**
+>
+> Mack's new hero is now on the home page, in a local preview for the meeting ✅
+> His new loading screen plays first: one bite, crumbs flying 🍗
+> The hero fills the whole window, and only the red crunch burst moves.
+> Inigo's photo says "video link to confirm" until we get the video.
+> 😅 My first try changed the old hero by mistake. This version uses Mack's.
+> Nothing is online yet. It runs on my PC only.
+> ⏭️ Next: show it in the meeting, then decide if it goes live.
+
+| Time | What happened | How long | Why |
+| --- | --- | --- | --- |
+| 15:29 | Combined Mack's two branches (new hero + single-bite intro) in a local copy | ~1 min | His hero was only on a proposal page, never on the home page |
+| 15:29 | Put the new hero on the home page, full window, crunch-only motion, Inigo label | | Items Automations LCS raised in the 15 Dec check-in |
+| 15:31 | Fixed the hero width and took laptop screenshots | ~2 min | Check it before the meeting |
+| 15:32 | Saved this entry | | Dan said "save progress" |
+
+What changed:
+
+- 🟢 Done · **AI/team** · Home page uses Mack's yellow hero ("Curry fried chicken", chicken photo, rooster, crunch burst). [index.html](index.html)
+- 🟢 Done · **AI/team** · Hero fills the first screen; only the crunch burst animates (off when the device asks for less motion).
+- 🟢 Done · **AI/team** · Mack's single-bite loading screen plays before the home page. Add `?intro` to replay.
+- 🟡 Working · **AI/team** · Inigo photo: "Campaign video link: to confirm".
+- *Correction:* the earlier branch `feat/hero-update` changed the old red hero. It is replaced by this preview and should not be merged.
+
+**Waiting on:**
+
+- 🔴 Blocked · **You** · Inigo "Thank" campaign video link.
+- 🔴 Blocked · **You** · Branch opening photos with branch names.
+- 🔴 Blocked · **You** · What "Crazy Thank You" means.
+- 🔴 Blocked · **You** · Check the phone view (the screenshot tool could not show phone width correctly).
+
+**Next:**
+
+1. Present the preview in the meeting.
+2. If approved: open a pull request from `preview/meeting-new-hero` into `main` (Mack's two branches included).
+3. Close `feat/hero-update`.
+
+**Before → after** (laptop, 1280 px):
+
+| Before (current site) | After (meeting preview) |
+| --- | --- |
+| ![](progress/2026-12-15/meeting-current-1280.webp) | ![](progress/2026-12-15/meeting-new-hero-1280.webp) |
+
+**Where to see it:**
+
+- Local preview (only while the preview is running): http://localhost:5160/index.html · current site: http://localhost:5161/index.html
+- Live URL: unchanged, https://crazy-curry-website-mockup.vercel.app
+- Commits (local branch `preview/meeting-new-hero`, not pushed): ce927d2, 971c99e. Before: main 6819da3.
+
+Skipped: phone screenshots (tool cut both versions the same way). No push.
+
 ## 2026-12-15 · 15:14 · One shared progress log for Dan and Mack
 
 > **Quick update from Dan 💬**
