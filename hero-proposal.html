@@ -94,6 +94,7 @@
   .hero-photo { width: min(75vw, 360px, 36svh); justify-self: center; position: relative; }
   .hero-photo .chicken { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50% 50% 12% 50%; box-shadow: .55rem .55rem var(--red); transform: rotate(5deg); }
   .hero-photo .rooster { position: absolute; width: 32%; left: -7%; bottom: 0; border-radius: 50%; rotate: -12deg; box-shadow: .3rem .3rem var(--deep); }
+  .hero-photo .crunch { position: absolute; width: 25%; top: -9%; right: -2%; fill: var(--red); stroke: var(--white); stroke-width: 4; pointer-events: none; }
   .hero-actions { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
   .hero-actions .btn { padding-inline: .85em; font-size: clamp(.8rem, 3.6vw, 1rem); }
   .btn:has(.roll):hover { transform: none; }
@@ -302,6 +303,9 @@
       <div class="hero-photo">
         <img class="chicken" src="img/chicken-circle.webp" width="900" height="900" fetchpriority="high" alt="Crispy curry fried chicken lifted from a Crazy Curry bucket">
         <img class="rooster" src="img/rooster.webp" width="400" height="400" alt="">
+        <svg class="crunch" viewBox="-7 -9 158 166" aria-hidden="true">
+          <path d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/>
+        </svg>
       </div>
       <div class="hero-actions">
         <a class="btn btn-red" href="branch.html"><span class="roll"><span>Find a branch</span></span></a>
