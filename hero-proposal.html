@@ -108,13 +108,18 @@
     .btn:hover .roll span { transform: translateY(-100%); }
   }
   @media (min-width: 901px) {
-    .hero { --rx: 75%; --ry: 50%; }
+    .hero { --rx: 75%; --ry: 50%; container-type: inline-size; }
     .hero-grid { grid-template-columns: 1.1fr 1fr; padding-block: 4rem; text-align: left; gap: clamp(1.5rem, 2.5vw, 2rem) 1rem; padding-inline: 2%; }
     .hero h1 { font-size: min(8.2vw, 6.5rem); align-self: end; transform: skewY(-3deg); line-height: .92; }
     .hero h1 span { margin-bottom: .4em; }
     .hero h1 strong { line-height: .84; }
     .hero-photo { grid-area: 1 / 2 / 3 / 3; width: 88%; }
-    .hero-actions { align-self: start; justify-content: start; gap: 1rem; }
+    .hero-actions {
+      /* Match the wrapper gutter plus grid padding, capped for wide screens. */
+      --inset: min(4.125rem, max(1.25rem, 50cqw - 600px) + 2cqw);
+      align-self: end; justify-content: start; gap: 1rem;
+      position: relative; top: calc(4rem - var(--inset));
+    }
     .hero-actions .btn { padding-inline: 1.35em; }
   }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
