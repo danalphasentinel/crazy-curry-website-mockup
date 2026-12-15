@@ -1,0 +1,121 @@
+# Crazy Curry website · Handoff brief
+
+⚪ Planned · 🟡 Working · 🟢 Done · 🔴 Blocked
+
+> **For AI assistants (Claude, Codex):** this is the single source of truth for this repo. Read all of it before you change anything. Do today's jobs in order, follow the rules, and add a line to the **Handoff log** at the bottom before you stop.
+
+## 1. Start here (1 minute)
+
+- **What this is:** a website mockup for **Crazy Curry**, "the first and original curry fried chicken in the Philippines". It's built by Lunarcore Studios (Dan, lead) with Mack (design and build).
+- **Live preview:** https://crazy-curry-website-mockup.vercel.app. It's a design preview, not the client's real site.
+- **Repo:** https://github.com/danalphasentinel/crazy-curry-website-mockup. `main` is what's live.
+- **This week's game plan (board):** https://crazy-curry-weekly-board.vercel.app
+- **This brief in a browser:** https://crazy-curry-website-mockup.vercel.app/handoff.html
+- **Who decides:** Dan reviews every change and merges it. Nobody merges their own pull request.
+
+## 2. Mack: what to do (step by step)
+
+1. **Get the latest** (~1 min). You already have the repo, so just pull:
+   ```
+   git checkout main
+   git pull
+   ```
+   (New computer? Clone it instead: `git clone https://github.com/danalphasentinel/crazy-curry-website-mockup.git`)
+2. **Start your AI** (~1 min). Open the folder in Claude Code or Codex and paste:
+   ```
+   Read AGENTS.md (the Handoff brief) and continue today's work. Start with the hero proposal, then the About Us page. Make one branch per task, and log what you did in the Handoff log before you stop.
+   ```
+3. **Preview while you work:** run `npx serve .`, then open http://localhost:3000/index.html.
+   Note: `serve` hides `.html` endings and can drop `?b=` from branch links. To test branch cards, open `branch.html?b=n-domingo` directly or check the live Vercel preview.
+4. **Hand it back** (~2 min per task):
+   - push your branch (`feat/hero-proposal`, `feat/about-page`)
+   - open a pull request into `main`
+   - send Dan the PR link and one screenshot
+   - don't merge it yourself
+5. **Stuck, or a fact is missing?** Write it under **Open questions** in the Handoff log, and put a visible "to confirm" on the page. Never make things up.
+
+## 3. What's done 🟢
+
+| Page | File | Notes |
+| --- | --- | --- |
+| Home page + chicken-bite intro | `index.html` | Intro plays once per visit (sessionStorage `cc-intro-seen`). Add `?intro` to replay it. |
+| Pick a branch (all branches) | `branch.html` (no `?b=`) | Search, cards grouped by region, franchise button. |
+| 14 branch pages | `branch.html?b=<slug>` | All read from **`data/branches.js`**. Edit the data there, not in the HTML. |
+| Intro on its own (for review) | `intro-preview.html` | Clips and storyboard are in `previews/`. |
+| Older options (reference only) | `v1.html`, `v2.html`, `v3-komikax.html`, `heroes.html`, `gradient-a-sunset.html`, `gradient-b-neon.html`, `story-headlines.html` | Don't link these from the live pages. |
+
+Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Franchise, About (`#story` on home for now), Careers.
+
+## 4. Today's jobs 🟡
+
+### Job 1 · Proposed new hero section → `hero-proposal.html`
+**Goal:** a new version of the home page's first screen (big headline, food photo, two buttons), for Dan to compare with the current one.
+
+1. Create a branch `feat/hero-proposal`.
+2. Copy `index.html` to `hero-proposal.html`. In the copy:
+   - Delete the intro, so the page opens straight on the hero. That means four parts: the `<div id="intro">…</div>` block, the small intro `<script>` in `<head>` (the one that sets `intro-on` / `no-intro`), the big intro `<script>` near the end, and the `#intro` / `html.intro-on` / `html.no-intro` CSS.
+   - Redesign **only** the hero (`<div class="hero rays">` … its closing `</div>`). Leave every other section as it is.
+3. Add a small bar at the very top: "Proposal · compare with the current hero → `index.html`".
+4. The game plan says: use the gallery reference Dan shared in two ways, as copied code and as a prompt, and keep the version you prefer. **The reference isn't in this repo.** Ask Dan for it first. If he hasn't sent it yet, build one proposal from the brand rules and note "reference still needed" in the PR.
+5. **Don't edit `index.html`.** The live home page only changes after Dan picks the proposal.
+
+**Done when:**
+- it looks right on a phone (390 px wide) and on a laptop (1280 px)
+- both buttons work: "Find a branch" → `branch.html`, and "Franchise with us"
+- it uses only the brand rules below
+- the PR includes a before/after screenshot
+
+### Job 2 · About Us page → `about.html`
+**Goal:** a full About page. The home page keeps its short "Our story" section.
+
+1. Create a branch `feat/about-page`.
+2. Copy the `<header>` and `<footer>` from `branch.html`, which already use `index.html#…` links. Copy the page shell, `<head>` and base CSS too.
+3. Build the page from the **real facts we have** (from the `#story` section of `index.html`):
+   - Late 2023: a small weekend market stall to test a bold new concept, and the response was overwhelming.
+   - Late 2024: the first permanent stores, built on tested recipes and quality ingredients.
+   - Today: "14 branches across Metro Manila and beyond, plus a food truck" (that's the home page wording). **To confirm:** `data/branches.js` lists 14 entries, and one of them is the food truck, so the true count may be 13 + 1. Keep "To confirm" next to the number until Dan answers. The goal is to be the world's leading curry fried chicken brand.
+   - "We took our time. We studied our products, our operations and the market, so we could build a brand that lasts, not just sell a franchise."
+   - Brand ambassador campaign: "Join the Curry Revolution" with Inigo Pascual (`img/hero-inigo.webp`).
+   - Photos you can use: `img/crew-opening.webp`, `img/n-domingo-opening.webp`, `img/bucket.webp`, `img/rooster.webp`.
+4. Anything else (founders' names, mission wording, awards, numbers): show a visible "To confirm" placeholder. **Don't invent it.**
+5. End with the franchise call to action. It isn't plain HTML: `branch.html` builds it with JavaScript from `window.FRANCHISE_CTA` in `data/branches.js`. Either load `<script src="data/branches.js"></script>` and reuse that render code from `branch.html`, or copy its finished HTML as static markup.
+6. Don't change the "About" menu link yet. Dan switches it to `about.html` after approval.
+
+**Done when:**
+- it works on phone and laptop
+- every link works
+- there are no invented facts
+- the PR has a screenshot
+
+## 5. Rules (don't break these)
+
+- **Colors:** the brand is Curry Red `#CC3727`, Turmeric `#FAD108` and White `#FFFFFF`. You may also use the dark and neutral variables already in the pages' CSS (`--ink`, `--deep`, `--night`, `--muted`, cream and the rest). Don't add new colors. All of them are still *draft* until official brand files arrive.
+- **Fonts:** headlines in **Crazy Curry Bounce** (`fonts/CrazyCurryBounce-Regular.otf`, CSS name `CCB`), body in Montserrat. Chewy is only a backup if CCB fails to load. Great Vibes is only for the Inigo Pascual signature line. Still *to confirm*.
+- **No white text outlines or outline rings.** Use color contrast instead (Dan's feedback). The red stamp in `#story` is the only outline allowed.
+- **Never invent** facts, prices, opening hours, reviews or numbers. Use "To confirm".
+- **Plain static HTML.** No framework, no build step. CSS goes inline in each page's `<style>`, like the existing pages. Links point to real files (`branch.html`, not `/branch`).
+- **Phone first.** Most visitors are on phones.
+- **One task = one branch = one pull request.** Keep each change small.
+
+## 6. How it goes live
+
+1. You push your branch and open a PR. Dan reviews and merges it into `main`.
+2. Vercel auto-deploy on push **isn't connected yet**. After a merge, Dan (or his Claude) redeploys. Once it's connected, every PR also gets its own preview link.
+
+## 7. Waiting on the client 🔴 (don't fill these in yourself)
+
+- The real menu: item names, descriptions, prices (PHP)
+- Opening hours for all 14 branches
+- Branch opening photos and short stories (cards show "Photo soon" for now)
+- Confirmation that TikTok is @crazycurryph
+- The original rooster mascot and vector logo files
+
+## 8. Handoff log (newest first)
+
+Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
+
+- 2026-12-15 · Dan + Claude · Handoff brief added. Live: home page with intro, Pick a branch, 14 branch pages (PR #2). **Next: Mack → Job 1 (hero proposal), then Job 2 (About Us).**
+
+### Open questions
+- Hero gallery reference: Dan to send it (needed for Job 1).
+- Branch count: 14 including the food truck, or 14 + a food truck? (needed for About Us)

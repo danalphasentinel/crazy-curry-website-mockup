@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Crazy Curry · Handoff brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Renders AGENTS.md so the brief has one source. Edit AGENTS.md, not this page. */
+  @font-face { font-family: "CCB"; src: url(fonts/CrazyCurryBounce-Regular.otf) format("opentype"); font-display: swap; }
+  :root { --red: #CC3727; --yellow: #FAD108; --ink: #15111A; --cream: #FFF6E3; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 500 16px/1.6 "Montserrat", Arial, sans-serif; }
+  header { background: var(--red); padding: 18px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header img { height: 34px; width: auto; background: #fff; border-radius: 999px; padding: 6px 14px; }
+  header a.live { margin-left: auto; background: var(--yellow); color: var(--ink); font-weight: 800; text-decoration: none; padding: .6rem 1rem; border-radius: 999px; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 20px 80px; }
+  h1, h2, h3 { font-family: "CCB", "Chewy", sans-serif; font-weight: 400; line-height: 1.1; }
+  h1 { color: var(--red); font-size: clamp(2.2rem, 7vw, 3.6rem); margin: .4em 0 .3em; }
+  h2 { color: var(--red); font-size: clamp(1.6rem, 5vw, 2.2rem); margin: 1.6em 0 .4em; border-top: 4px solid var(--yellow); padding-top: .6em; }
+  h3 { font-size: 1.35rem; margin: 1.2em 0 .3em; }
+  a { color: var(--red); font-weight: 700; }
+  blockquote { margin: 1em 0; background: var(--yellow); border-radius: 14px; padding: .8em 1.1em; }
+  blockquote p { margin: 0; }
+  code { background: #fff; border-radius: 6px; padding: .1em .35em; font-size: .92em; }
+  pre { background: var(--ink); color: var(--yellow); border-radius: 14px; padding: 1em 5.5em 1em 1.1em; overflow-x: auto; position: relative; white-space: pre-wrap; }
+  pre code { background: none; color: inherit; padding: 0; }
+  pre button { position: absolute; top: 8px; right: 8px; font: 800 .75rem "Montserrat", sans-serif; background: var(--yellow); color: var(--ink); border: 0; border-radius: 999px; padding: .35rem .7rem; cursor: pointer; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; display: block; overflow-x: auto; }
+  th, td { text-align: left; padding: .6em .8em; border-bottom: 1px solid #f0e2c4; vertical-align: top; }
+  th { background: var(--ink); color: var(--yellow); }
+  li { margin: .25em 0; }
+  .err { background: #fff; border-left: 6px solid var(--red); padding: 1em; }
+</style>
+</head>
+<body>
+<header>
+  <img src="img/logo-oneline.png" alt="#ChickItOut Crazy Curry logo">
+  <a class="live" href="index.html">Open the live preview →</a>
+</header>
+<main id="brief"><p>Loading the Handoff brief…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/marked@15/marked.min.js"></script>
+<script>
+  fetch('AGENTS.md?v=' + Date.now())
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(md => {
+      const main = document.getElementById('brief');
+      main.innerHTML = marked.parse(md);
+      main.querySelectorAll('pre').forEach(pre => {
+        const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Copy';
+        b.onclick = () => navigator.clipboard.writeText(pre.innerText.replace(/Copy$/, '').trim()).then(() => { b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy', 1500); });
+        pre.appendChild(b);
+      });
+    })
+    .catch(() => { document.getElementById('brief').innerHTML = '<p class="err">Could not load the brief. Open <a href="https://github.com/danalphasentinel/crazy-curry-website-mockup/blob/main/AGENTS.md">AGENTS.md on GitHub</a>.</p>'; });
+</script>
+</body>
+</html>
