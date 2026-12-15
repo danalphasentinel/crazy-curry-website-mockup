@@ -114,6 +114,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
 
+- 2026-12-15 · Mack + Codex · Added slow clockwise rotation to the intro rays. Verified full coverage at 390 and 1280 px and automatic completion. Dan to review feat/single-bite-intro (PR #6).
 - 2026-12-15 · Mack + Codex · Removed Skip intro, verified automatic completion on localhost and refreshed phone and laptop screenshots. Dan to review feat/single-bite-intro (PR #6).
 - 2026-12-15 · Mack + Codex · Removed the play prompt, reduced the chicken size and flipped the vibrating flashes to the upper right and lower left. Checked 390 and 1280 px and audio with autoplay allowed and blocked. Dan to review feat/single-bite-intro (PR #6) via ?intro.
 - 2026-12-15 · Mack + Codex · Tilted and reduced the drumstick, moved the bite to the left edge and added red flashes, crumbs and recorded audio. Chrome checked at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6) with ?intro&sound.
