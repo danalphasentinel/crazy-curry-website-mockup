@@ -4,6 +4,48 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-15 · 15:14 · One shared progress log for Dan and Mack
+
+> **Quick update from Dan 💬**
+>
+> Mack and I now write our updates in the same progress log ✅
+> It's on GitHub, so we both see every update.
+> The newest update is always at the top now 🔝
+> Mack just types "save progress" and his Claude does the rest.
+> His updates land here when I merge his pull requests.
+> 😅 The old log had a few broken characters. They're fixed.
+> ⏭️ Next: send Mack the setup message.
+
+| Time | What happened | How long | Why |
+| --- | --- | --- | --- |
+| 12:57 | Moved the log into the website repo, newest first, and added the shared save-progress skill (commit e553ba0) | | So Mack's saves go into the same file as Dan's |
+| ~13:00 | Pushed to GitHub `main` and checked it online | ~3 min | Dan said "push it" |
+| 15:14 | Saved this entry | | Dan said "save progress" |
+
+What changed:
+
+- 🟢 Done · **AI/team** · This log moved here from Dan's PC, with the newest entry on top. [PROGRESS.md](PROGRESS.md)
+- 🟢 Done · **AI/team** · Mack's copy of the "save progress" skill, loaded by Claude Code on pull. [SKILL.md](.claude/skills/save-progress/SKILL.md)
+- 🟢 Done · **AI/team** · The Handoff brief now tells Mack to type "save progress". [AGENTS.md](AGENTS.md)
+- 🟢 Done · **AI/team** · The log and screenshots are kept off the public Vercel site. [.vercelignore](.vercelignore)
+- Plan (on Dan's PC: `Crazy Curry/plans/2026-12-15-shared-save-progress.md`)
+
+**Waiting on:**
+
+- 🔴 Blocked · **You** · Send Mack the setup message (pull, reopen Claude Code, type "save progress").
+
+**Next:**
+
+1. Mack pulls and tries "save progress" on his next task.
+2. Mack builds the hero proposal (Job 1 in AGENTS.md).
+
+**Where to see it:**
+
+- On GitHub: https://github.com/danalphasentinel/crazy-curry-website-mockup/blob/main/PROGRESS.md
+- Before: [d36705a](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/d36705a) · After: [e553ba0](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/e553ba0)
+
+Skipped: no screenshots, because no page on the website changed.
+
 ## 2026-12-15 · Handoff brief for Mack
 
 > **Quick update from Dan 💬**
