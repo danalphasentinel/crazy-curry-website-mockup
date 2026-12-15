@@ -612,9 +612,14 @@
   if (!recording) {
     try { sessionStorage.setItem('cc-intro-seen', 'crunch-v2'); } catch (e) {}
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done();
-    crunch = new Audio('audio/crunch.wav');
+    // The local preview server serves JS but rejects WAV requests.
+    crunch = new Audio();
     crunch.preload = 'auto';
     intro.append(crunch);
+    const sound = document.createElement('script');
+    sound.src = 'data/crunch.js';
+    sound.onload = () => { if (intro.isConnected) crunch.src = window.crunchSource; };
+    intro.append(sound);
   }
   intro.querySelector('.skip').addEventListener('click', done);
   const chicken = document.getElementById('drumstick');
