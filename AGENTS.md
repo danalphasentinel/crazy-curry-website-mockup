@@ -39,7 +39,7 @@
 
 | Page | File | Notes |
 | --- | --- | --- |
-| Home page + chicken-bite intro | `index.html` | Intro plays once per visit (sessionStorage `cc-intro-seen`). Add `?intro` to replay it. |
+| Home page + chicken-bite intro | `index.html` | Intro plays once per visit (sessionStorage `cc-intro-seen`) and on every Home logo click. Add `?intro` to replay it. |
 | Pick a branch (all branches) | `branch.html` (no `?b=`) | Search, cards grouped by region, franchise button. |
 | 14 branch pages | `branch.html?b=<slug>` | All read from **`data/branches.js`**. Edit the data there, not in the HTML. |
 | Intro on its own (for review) | `intro-preview.html` | Clips and storyboard are in `previews/`. |
@@ -115,6 +115,18 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
 
+- 2026-12-15 · Mack + Codex · Filled both flashes with Turmeric and restored white outlines. Verified at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Changed both intro flash outlines to Turmeric. Verified at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Changed the intro to Curry Red with 8% white rays and checked playback at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Verified the Home replay commit on feat/single-bite-intro and updated PR #6 with review instructions and screenshots. Dan to review. GitHub lists danalphasentinel as the PR author.
+- 2026-12-15 · Mack + Codex · Made Home logos replay the intro on every click. Verified repeated clicks, refresh and reduced motion at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Increased the crumb burst from 8 to 13 and spread it to both sides of the bite. Checked at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Added slow clockwise rotation to the intro rays. Verified full coverage at 390 and 1280 px and automatic completion. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Removed Skip intro, verified automatic completion on localhost and refreshed phone and laptop screenshots. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Removed the play prompt, reduced the chicken size and flipped the vibrating flashes to the upper right and lower left. Checked 390 and 1280 px and audio with autoplay allowed and blocked. Dan to review feat/single-bite-intro (PR #6) via ?intro.
+- 2026-12-15 · Mack + Codex · Tilted and reduced the drumstick, moved the bite to the left edge and added red flashes, crumbs and recorded audio. Chrome checked at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6) with ?intro&sound.
+- 2026-12-15 · Mack + Codex · Verified localhost:3000 shows the new intro once even in tabs that saw the old version. Confirmed replay with ?intro. Dan to review feat/single-bite-intro in PR #6.
+- 2026-12-15 · Mack + Codex · Replaced the homepage and preview intro with one cartoon drumstick bite and two comic flashes. Checked at 390 and 1280 px. Dan to review feat/single-bite-intro via intro-preview.html. Older video clips show the previous intro.
 - 2026-12-15 · Dan + Claude · Handoff brief added. Live: home page with intro, Pick a branch, 14 branch pages (PR #2). **Next: Mack → Job 1 (hero proposal), then Job 2 (About Us).**
 
 ### Open questions
