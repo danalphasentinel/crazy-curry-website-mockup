@@ -115,7 +115,12 @@
   @media (min-width: 901px) {
     .hero { --rx: 75%; --ry: 50%; container-type: inline-size; }
     .hero-grid { grid-template-columns: 1.1fr 1fr; padding-block: 4rem; text-align: left; gap: clamp(1.5rem, 2.5vw, 2rem) 1rem; padding-inline: 2%; }
-    .hero h1 { font-size: min(8.2vw, 6.5rem); align-self: end; line-height: .92; }
+    .hero h1 {
+      font-size: min(8.2vw, 6.5rem); align-self: end; line-height: .92;
+      /* Anchor the narrow end beside the photo. The far left is about 1.7x taller. */
+      transform-origin: right center;
+      transform: translate(1.5%, -2%) perspective(3.6em) rotateY(25deg) scale(.665, .745);
+    }
     .hero h1 span { margin-bottom: .4em; }
     .hero h1 strong { line-height: .84; }
     .hero-photo { grid-area: 1 / 2 / 3 / 3; width: 88%; }

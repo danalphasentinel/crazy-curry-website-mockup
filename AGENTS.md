@@ -113,6 +113,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 ## 8. Handoff log (newest first)
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
+- 2026-12-15 · Mack + Codex · Matched the stronger desktop headline taper to Mack’s red guides and kept the gentler mobile taper. Checked at 1246 px and refreshed the laptop screenshot. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Right-aligned the hero headline and tapered the lettering toward the photo. Checked 320–1440 px and refreshed phone and laptop screenshots. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Lowered both hero buttons to match the left inset at laptop widths. Checked 390–1440 px. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Added the red intro flash above the hero photo’s upper-right edge and refreshed 390 and 1280 px screenshots. Dan to review feat/hero-proposal (PR #4).
