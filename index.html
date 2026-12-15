@@ -266,8 +266,6 @@
   #intro svg { width: min(98vw, 80vh, 640px); height: auto; overflow: visible; }
   #drumstick { transform: scale(0); transform-origin: 300px 300px; }
   #crunch { transform-origin: 300px 300px; }
-  #intro .skip { position: absolute; right: 18px; bottom: 18px; font: 800 .9rem/1 "Montserrat", Arial, sans-serif; color: #FAD108; background: #15111A; border: 0; border-radius: 999px; padding: .8rem 1.2rem; cursor: pointer; transition: transform .25s cubic-bezier(.34,1.56,.64,1), opacity .3s; }
-  #intro .skip:hover { transform: rotate(-4deg) scale(1.05); }
   html.intro-on { overflow: hidden; }
   html.no-intro #intro { display: none; }
 </style>
@@ -298,7 +296,6 @@
     </g>
     <g id="crumbs" fill="#FAD108" stroke="#A9231B" stroke-width="2" stroke-linejoin="round"></g>
   </svg>
-  <button class="skip" type="button">Skip intro →</button>
 </div>
 
 <div class="notice">Design mockup <b>v3</b> · built on branding draft v0.6 · Not live · Compare: <a href="v2.html">v2</a> · <a href="heroes.html">hero options</a></div>
@@ -621,7 +618,6 @@
     sound.onload = () => { if (intro.isConnected) crunch.src = window.crunchSource; };
     intro.append(sound);
   }
-  intro.querySelector('.skip').addEventListener('click', done);
   const chicken = document.getElementById('drumstick');
   const flash = document.getElementById('crunch');
   const biteTime = .56;
