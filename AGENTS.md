@@ -113,6 +113,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 ## 8. Handoff log (newest first)
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
+- 2026-12-15 · Mack + Codex · Restored the original left-aligned desktop headline and centered mobile layout from 116e921, keeping the red flash and lowered buttons. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Verified localhost serves the restored hero from acff847 at 1246 px. No design changes needed. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Restored the gentler right-aligned headline and laptop screenshot from acff847. Dan to review feat/hero-proposal (PR #4).
 - 2026-12-15 · Mack + Codex · Matched the stronger desktop headline taper to Mack’s red guides and kept the gentler mobile taper. Checked at 1246 px and refreshed the laptop screenshot. Dan to review feat/hero-proposal (PR #4).
