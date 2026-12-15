@@ -86,23 +86,60 @@
   nav a:hover { color: var(--yellow); }
 
   /* Hero */
-  .hero { background: var(--red); color: var(--white); --rx: 70%; --ry: 45%; }
-  .hero-grid { display: grid; grid-template-columns: 1.1fr 1fr; grid-template-areas: "copy visual" "actions visual"; column-gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 7vw, 5.5rem); }
-  .hero-copy { grid-area: copy; align-self: end; }
-  .hero-actions { grid-area: actions; align-self: start; }
-  .hero h1 { font-size: clamp(3rem, 7.4vw, 6.4rem); margin: 1.4rem 0 1.4rem; line-height: .95; }
-  .hero .lede { color: #FFE9E3; font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
+  .hero { background: var(--yellow); --ray: rgb(255 255 255 / .2); --rx: 50%; --ry: 63%; }
+  .hero-grid { display: grid; align-items: center; text-align: center; padding-block: 2rem; gap: 1.6rem; }
+  .hero h1 {
+    font-size: min(14vw, 5.5rem); color: var(--red); line-height: .94; transform: rotate(-3deg);
+    text-shadow: .045em .06em 0 color-mix(in srgb, var(--yellow) 65%, var(--ink));
+  }
+  .hero h1 span { display: block; font: 800 .29em/1.4 var(--body); color: var(--ink); letter-spacing: .045em; margin-bottom: .5em; text-shadow: none; }
+  .hero h1 strong { display: block; font-size: 1.32em; font-weight: inherit; }
+  .hero-photo { width: min(75vw, 360px, 36svh); justify-self: center; position: relative; }
+  .hero-photo .chicken { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50% 50% 12% 50%; box-shadow: .55rem .55rem var(--red); transform: rotate(5deg); }
+  .hero-photo .rooster { position: absolute; width: 32%; left: -7%; bottom: 0; border-radius: 50%; rotate: -12deg; box-shadow: .3rem .3rem var(--deep); }
+  .hero-photo .crunch { position: absolute; width: 25%; top: -9%; right: -2%; fill: var(--red); stroke: var(--white); stroke-width: 4; pointer-events: none; }
+  .hero-actions { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; }
+  .hero-actions .btn { padding-inline: .85em; font-size: clamp(.8rem, 3.6vw, 1rem); }
+  .btn:has(.roll):hover { transform: none; }
+  .btn .roll { overflow: hidden; line-height: 1.5; margin-block: -.25em; white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* A sharp shadow repeats the label one line below without duplicating accessible text. */
+    .btn .roll span { display: block; text-shadow: 0 1.5em 0 currentColor; transition: transform 500ms cubic-bezier(.65, 0, .35, 1); }
+    .btn:focus-visible .roll span { transform: translateY(-100%); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover .roll span { transform: translateY(-100%); }
+  }
+  @media (min-width: 901px) {
+    .hero { --rx: 75%; --ry: 50%; container-type: inline-size; }
+    .hero-grid { grid-template-columns: 1.1fr 1fr; padding-block: 4rem; text-align: left; gap: clamp(1.5rem, 2.5vw, 2rem) 1rem; padding-inline: 2%; }
+    .hero h1 { font-size: min(8.2vw, 6.5rem); align-self: end; transform: skewY(-3deg); line-height: .92; }
+    .hero h1 span { margin-bottom: .4em; }
+    .hero h1 strong { line-height: .84; }
+    .hero-photo { grid-area: 1 / 2 / 3 / 3; width: 88%; }
+    .hero-actions {
+      /* Match the wrapper gutter plus grid padding, capped for wide screens. */
+      --inset: min(4.125rem, max(1.25rem, 50cqw - 600px) + 2cqw);
+      align-self: end; justify-content: start; gap: 1rem;
+      position: relative; top: calc(4rem - var(--inset));
+    }
+    .hero-actions .btn { padding-inline: 1.35em; }
+  }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
-  .visual { grid-area: visual; position: relative; width: min(520px, 100%); justify-self: center; aspect-ratio: 1; }
-  .visual .chicken { width: 100%; height: 100%; object-fit: cover; object-position: center 10%; border-radius: 50%; box-shadow: 16px 16px 0 var(--deep); }
-  .visual .star { position: absolute; width: 34%; top: -6%; right: -8%; rotate: 8deg; animation: spin 24s linear infinite; }
-  @keyframes spin { to { rotate: 368deg; } }
-  .visual .rooster { position: absolute; width: 30%; left: -4%; bottom: 2%; border-radius: 50%; box-shadow: 8px 8px 0 var(--yellow); rotate: -8deg; }
-
+  /* Meeting preview (15 Dec check-in): hero fills the window, only the crunch moves */
+  .hero { min-height: calc(100svh - 6.5rem); display: flex; align-items: center; }
+  .hero > .hero-grid { width: 100%; }
+  .hero-photo { width: min(82vw, 440px, 46svh); }
+  .hero-photo .crunch { transform-origin: 50% 50%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-photo .crunch { animation: crunch-pop 1.8s ease-in-out infinite; }
+  }
+  @keyframes crunch-pop { 0%, 100% { transform: scale(1) rotate(0deg); } 30% { transform: scale(1.18) rotate(-10deg); } 60% { transform: scale(.94) rotate(6deg); } }
+  @media (min-width: 901px) { .hero-photo { width: 100%; } }
   /* Collab strip, right under the hero */
-  .collab { background: var(--night); color: var(--white); }
-  .collab-grid { display: grid; grid-template-columns: minmax(280px, .8fr) 1.6fr; align-items: stretch; }
-  .collab-copy { padding: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3rem) 0; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
+  .collab { --frame: clamp(2rem, 3.25vw, 3rem); padding-block: var(--frame); background: var(--night); color: var(--white); }
+  .collab-grid { display: grid; padding-inline-start: 2%; grid-template-columns: minmax(280px, .8fr) 1.6fr; align-items: stretch; }
+  .collab-copy { padding: 1rem clamp(1.25rem, 3vw, 2.5rem) 1rem 0; display: flex; flex-direction: column; justify-content: center; gap: 1rem; }
   .collab-name { font-size: clamp(2.4rem, 4.5vw, 3.8rem); line-height: 1; }
   .collab p { color: var(--muted); font-size: 1rem; }
   .collab-photo { margin: 0; }
@@ -121,7 +158,7 @@
   .marquee span { font: 700 clamp(1.5rem, 3vw, 2.3rem)/1 var(--head); text-transform: uppercase; color: var(--red); padding: 1rem 1.4rem; white-space: nowrap; }
   .marquee span:nth-child(even) { color: var(--deep); }
   @keyframes slide { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .marquee-track, .visual .star { animation: none; } html { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } html { scroll-behavior: auto; } }
 
   section { padding-block: clamp(4.5rem, 9vw, 7rem); }
 
@@ -239,14 +276,9 @@
     nav ul, .bar > .btn { display: none; }
     .logo img { height: 36px; }
     header .logo img { height: 24px; }
-    .hero-grid { grid-template-columns: 1fr; grid-template-areas: "copy" "visual" "actions"; text-align: center; padding-block: 1.75rem 2.5rem; }
-    .hero h1 { margin: 1rem 0 .4rem; }
-    .hero .lede { display: none; }
-    .visual { width: min(270px, 72%); margin-top: 1.25rem; }
     .actions { justify-content: center; flex-direction: column; margin-top: 1.5rem; }
-    .collab-grid { grid-template-columns: 1fr; }
-    .collab-copy { padding: 2rem 0; }
-    .collab-photo { margin-inline: -1.25rem; }
+    .collab-grid { width: 100%; grid-template-columns: 1fr; gap: 1.5rem; padding-inline: var(--frame); }
+    .collab-copy { padding: 0; }
     .cards, .food-grid, .fr-intro, .careers, .foot, .timeline, .reasons, .steps { grid-template-columns: 1fr; }
     .timeline::before { top: 0; bottom: 0; left: 11px; right: auto; width: 3px; height: auto; }
     .timeline li { padding: 0 0 0 3rem; }
@@ -305,7 +337,7 @@
   </svg>
 </div>
 
-<div class="notice">Design mockup <b>v3</b> · built on branding draft v0.6 · Not live · Compare: <a href="v2.html">v2</a> · <a href="heroes.html">hero options</a></div>
+<div class="notice">Meeting preview · new hero (Mack) + single-bite intro · Not live · Compare: <a href="v2.html">v2</a> · <a href="heroes.html">hero options</a></div>
 
 <header>
   <div class="wrap bar">
@@ -329,21 +361,17 @@
   <!-- HERO: chicken, color, a button -->
   <div class="hero rays">
     <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <span class="pill">The first and original curry fried chicken</span>
-        <h1 class="bubble">Join the Curry Revolution!</h1>
-        <p class="lede">Proudly Filipino, homegrown and a little bit crazy.</p>
-      </div>
-      <div class="visual">
-        <img class="chicken" src="img/chicken-circle.webp" width="900" height="900" fetchpriority="high" alt="A hand lifting crispy curry fried chicken from a Crazy Curry bucket">
-        <img class="star" src="img/star.svg" width="100" height="100" alt="">
-        <img class="rooster" src="img/rooster.webp" width="400" height="400" alt="The Crazy Curry rooster mascot in sunglasses holding a sauce bottle">
+      <h1><span>The first and original</span>Curry fried<strong>chicken</strong></h1>
+      <div class="hero-photo">
+        <img class="chicken" src="img/chicken-circle.webp" width="900" height="900" fetchpriority="high" alt="Crispy curry fried chicken lifted from a Crazy Curry bucket">
+        <img class="rooster" src="img/rooster.webp" width="400" height="400" alt="">
+        <svg class="crunch" viewBox="-7 -9 158 166" aria-hidden="true">
+          <path d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/>
+        </svg>
       </div>
       <div class="hero-actions">
-        <div class="actions">
-          <a class="btn btn-yellow" href="branch.html">Find a branch</a>
-          <a class="btn btn-outline" href="#franchise">Franchise with us</a>
-        </div>
+        <a class="btn btn-red" href="branch.html"><span class="roll"><span>Find a branch</span></span></a>
+        <a class="btn btn-night" href="#franchise"><span class="roll"><span>Franchise with us</span></span></a>
       </div>
     </div>
   </div>
@@ -355,7 +383,8 @@
         <span><span class="pill pill-neon">Brand Ambassador</span></span>
         <h2 class="collab-name bubble">Inigo Pascual</h2>
         <p>Our Join the Curry Revolution campaign with Inigo Pascual.</p>
-        <span><a class="btn btn-yellow btn-sm" href="#social">See the collab</a></span>
+        <span><span class="todo">Campaign video link: to confirm</span></span>
+        <span><a class="btn btn-yellow btn-sm" href="#social"><span class="roll"><span>See the collab</span></span></a></span>
       </div>
       <figure class="collab-photo">
         <img src="img/hero-inigo.webp" width="2000" height="837" loading="lazy" alt="Inigo Pascual in a Join the Curry Revolution shirt under a red Crazy Curry neon sign">
