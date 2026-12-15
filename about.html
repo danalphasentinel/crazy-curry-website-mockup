@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About us · Crazy Curry</title>
+<meta name="description" content="How Crazy Curry grew from a weekend market stall to curry fried chicken stores across Metro Manila and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/CrazyCurryBounce-Regular.otf" as="font" type="font/otf" crossorigin>
+<style>
+  /* Same brand system as index.html (branding draft v0.6) */
+  @font-face { font-family: "CCB"; src: url(fonts/CrazyCurryBounce-Regular.otf) format("opentype"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --red: #CC3727; --yellow: #FAD108; --white: #FFFFFF; --deep: #A9231B; --night: #15111A;
+    --neon: #FF2E4D; --cream: #FFF6E3; --ink: #2A1A17; --ink-soft: #6B4A42; --muted: #D9CCD0;
+    --head: "CCB", "Chewy", system-ui, sans-serif;
+    --body: "Montserrat", Arial, sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --boing: cubic-bezier(.34, 1.56, .64, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 500 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  ::selection { background: var(--yellow); color: var(--night); }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 8px; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: .2em; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .95; margin: 0; text-wrap: balance; }
+  .todo { display: inline-block; font: 800 .7rem/1 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--night); background: var(--yellow); padding: .4rem .6rem; border-radius: 6px; vertical-align: middle; }
+  .pill { display: inline-flex; align-items: center; gap: .5rem; font: 800 .8rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); background: var(--white); padding: .6rem 1rem; border-radius: 999px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer; transition: transform .25s var(--boing), background .2s; }
+  .btn:hover { transform: translateY(-3px) rotate(-2deg); }
+  .btn svg { width: 1.15em; height: 1.15em; flex: none; }
+  .btn-yellow { background: var(--yellow); color: var(--night); }
+  .btn-red { background: var(--red); color: var(--white); box-shadow: 5px 5px 0 var(--deep); }
+  .btn-sm { padding: .75rem 1.2rem; font-size: .92rem; }
+
+  /* Sunburst rays */
+  .rays { position: relative; isolation: isolate; overflow: clip; }
+  .rays::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: var(--rx, 50%); top: var(--ry, 50%); width: 6000px; height: 6000px; translate: -50% -50%; background: var(--ray, rgb(255 255 255 / .08)); -webkit-mask: url(img/rays.svg) center / 100% 100% no-repeat; mask: url(img/rays.svg) center / 100% 100% no-repeat; }
+
+  /* ---------- NAVBAR (top) ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: var(--red); box-shadow: 0 6px 18px -12px rgb(0 0 0 / .5); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .65rem; }
+  .logo { display: inline-flex; background: var(--white); border-radius: 999px; padding: .55rem 1.2rem; transition: transform .3s var(--boing); }
+  .logo:hover { transform: rotate(-4deg) scale(1.05); }
+  .logo img { height: 30px; width: auto; }
+  nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; font: 700 .95rem/1 var(--body); }
+  nav a { text-decoration: none; color: var(--white); transition: color .2s; }
+  nav a:hover, nav a[aria-current] { color: var(--yellow); }
+
+  /* Our story */
+  .origin { background: var(--red); color: var(--white); --rx: 76%; --ry: 48%; }
+  .spread { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .origin h1 { font-size: clamp(2.6rem, 11.7vw, 5.5rem); margin-top: 1rem; }
+  .origin h1 span { color: var(--yellow); }
+  .origin img { border-radius: 2rem; rotate: 2deg; box-shadow: .55rem .65rem var(--yellow); width: 96%; justify-self: center; }
+  .history { padding-block: clamp(3rem, 6vw, 5rem); }
+  .history ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  .history h2 { font-size: 2.5rem; color: var(--red); margin-bottom: .75rem; }
+  .history a { display: inline-block; font-weight: 800; color: var(--deep); margin-top: .75rem; }
+  .history blockquote { margin: 3rem auto 0; text-align: center; font-weight: 700; max-width: 44ch; font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.4; }
+  .history blockquote strong { display: block; font: 700 clamp(2rem, 5vw, 4rem)/1 var(--head); color: var(--red); margin-bottom: 1rem; text-transform: uppercase; }
+  .campaign { background: var(--yellow); }
+  .campaign h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin-top: .65rem; color: var(--red); }
+  .campaign img { width: 100%; border-radius: 1.5rem; }
+  @media (min-width: 901px) {
+    .spread { grid-template-columns: 1fr 1.2fr; gap: 4rem; }
+    .origin h1 { font-size: min(6.3vw, 5rem); }
+    .history ol { grid-template-columns: repeat(3,1fr); }
+  }
+  /* ---------- SECTION 3: franchise CTA ---------- */
+  .s3 { background: var(--night); color: var(--white); padding-block: clamp(4rem, 9vw, 6.5rem); --ray: rgb(250 209 8 / .06); }
+  .cta { position: relative; margin: 1.8rem auto 0; max-width: 900px; background: var(--yellow); color: var(--night); border-radius: 48px; padding: clamp(2.2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); text-align: center; rotate: -1deg; box-shadow: 12px 12px 0 var(--red); }
+  .cta h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); color: var(--red); }
+  .cta .sub { margin: 1rem auto 0; max-width: 44ch; font-weight: 600; color: var(--ink); }
+  .perks { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: .7rem; }
+  .perks li { display: inline-flex; align-items: center; gap: .55rem; background: var(--white); color: var(--deep); font: 800 .9rem/1 var(--body); padding: .7rem 1.1rem .7rem .7rem; border-radius: 999px; }
+  .perks li:nth-child(2) { rotate: 2deg; }
+  .perks li:nth-child(3) { rotate: -2deg; }
+  .perks svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--red); color: var(--yellow); flex: none; }
+  .cta .go { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .cta .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; }
+  .cta .btn-red:hover { animation: wiggle .5s var(--ease); }
+  @keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
+  .cta .alt { font: 700 .95rem/1 var(--body); color: var(--deep); }
+  .cta .s-a, .cta .s-b { position: absolute; z-index: 2; font: 700 clamp(.9rem, 1.5vw, 1.15rem)/1 var(--head); text-transform: uppercase; padding: .65rem 1rem; border-radius: 12px; }
+  .cta .s-a { top: -1.1rem; left: 6%; background: var(--red); color: var(--yellow); rotate: -9deg; }
+  .cta .s-b { right: 4%; bottom: -1.1rem; background: var(--night); color: var(--yellow); rotate: 6deg; }
+  .cta .chili { position: absolute; width: clamp(60px, 9vw, 96px); right: -2.2rem; top: -2.4rem; rotate: 18deg; }
+
+  /* ---------- NAVBAR (bottom) / footer ---------- */
+  footer { background: var(--red); color: #FFE9E3; padding-block: 3rem 2rem; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
+  .foot nav ul { flex-wrap: wrap; gap: 1.2rem 1.8rem; }
+  .others { margin-top: 2.5rem; padding-top: 1.8rem; border-top: 2px solid rgb(255 255 255 / .18); }
+  .others h3 { font-size: 1.3rem; color: var(--yellow); margin-bottom: 1rem; }
+  .others ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .others a { display: inline-block; text-decoration: none; font: 700 .85rem/1 var(--body); background: var(--deep); color: var(--white); padding: .6rem .9rem; border-radius: 999px; transition: background .2s, color .2s, transform .25s var(--boing); }
+  .others a:hover { background: var(--yellow); color: var(--night); transform: rotate(-3deg); }
+  .others a[aria-current] { background: var(--yellow); color: var(--night); }
+  .legal { margin-top: 2rem; font-size: .85rem; opacity: .85; }
+  .socials { display: flex; gap: .5rem; }
+  .socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--yellow); color: var(--night); transition: transform .25s var(--boing); }
+  .socials a:hover { transform: rotate(-10deg) scale(1.1); }
+  .socials svg { width: 20px; height: 20px; }
+
+  @media (max-width: 900px) {
+    nav.main, .bar > .btn { display: none; }
+    .cta { border-radius: 32px; rotate: 0deg; }
+    .cta .chili { right: -.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Crazy Curry home">
+      <img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo">
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="index.html#food">Menu</a></li>
+        <li><a href="branch.html">Branches</a></li>
+        <li><a href="index.html#franchise">Franchise</a></li>
+        <li><a href="index.html#story">About</a></li>
+        <li><a href="index.html#careers">Careers</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-yellow btn-sm" href="#franchise">Franchise with us</a>
+  </div>
+</header>
+
+<main id="page">
+  <section class="origin rays">
+    <div class="wrap spread">
+      <div>
+        <span class="pill">Our story</span>
+        <h1>It started<br>at a <span>weekend market</span></h1>
+      </div>
+      <img src="img/crew-opening.webp" width="1600" height="1142" alt="The Crazy Curry team waving outside a newly opened branch">
+    </div>
+  </section>
+  <section class="wrap history" aria-label="How Crazy Curry grew">
+    <ol>
+      <li>
+        <h2>Late 2023</h2>
+        <p>We set up a small weekend market stall to see what people thought of curry fried chicken. The response was overwhelming.</p>
+      </li>
+      <li>
+        <h2>Late 2024</h2>
+        <p>We opened our first permanent stores with recipes we’d tested and quality ingredients.</p>
+      </li>
+      <li>
+        <h2>Today</h2>
+        <p>14 branches <span class="todo">To confirm</span> across Metro Manila and beyond, plus a food truck. Our goal is to become the world’s leading curry fried chicken brand.</p>
+        <a href="branch.html">Find a branch →</a>
+      </li>
+    </ol>
+    <blockquote><strong>We took our time.</strong> We studied our products, our operations and the market, so we could build a brand that lasts, not just sell a franchise.</blockquote>
+  </section>
+  <section class="campaign">
+    <div class="wrap spread">
+      <div>
+        <p><b>Brand ambassador · Inigo Pascual</b></p>
+        <h2>Join the Curry Revolution</h2>
+      </div>
+      <img src="img/hero-inigo.webp" width="2000" height="837" loading="lazy" alt="Inigo Pascual under a red Crazy Curry neon sign">
+    </div>
+  </section>
+</main>
+
+<!-- NAVBAR (bottom) -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="index.html" aria-label="Crazy Curry home"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="index.html#food">Menu</a></li>
+          <li><a href="branch.html">Branches</a></li>
+          <li><a href="index.html#franchise">Franchise</a></li>
+          <li><a href="index.html#story">About</a></li>
+          <li><a href="index.html#careers">Careers</a></li>
+        </ul>
+      </nav>
+      <div class="socials">
+        <a href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
+        <a href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.3 1.8 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.2A6.3 6.3 0 1 1 10.2 9v3.4a3 3 0 1 0 2.9 3V3h3.4z"/></svg></a>
+      </div>
+    </div>
+    <div class="others" id="others"></div>
+    <p class="legal">© 2026 Crazy Curry. The first and original curry fried chicken. Proudly Filipino.</p>
+  </div>
+</footer>
+
+<script src="data/branches.js"></script>
+<script>
+  const ICONS = {
+    chicken: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5a5 5 0 0 1 4 8.2c-1.4 1.7-3.7 2-5.6 1.4L9.6 17.4a2 2 0 1 1-2.6 2.6 2 2 0 1 1-2.6-2.6 2 2 0 1 1 2.6-2.6l4.3-4.3c-.6-1.9-.3-4.2 1.4-5.6a5 5 0 0 1 2.8-1.4z"/></svg>',
+    support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l3 3 7-7"/><path d="M21 12a9 9 0 1 1-6-8.5"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 4.4 2.6h1.4c.8-1.4 2.3-2.6 4.4-2.6 3.7 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
+    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+  };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const list = window.BRANCHES || [];
+  document.getElementById('others').innerHTML = `
+    <h3>Pick a branch</h3>
+    <ul>${list.map(x => `<li><a href="branch.html?b=${encodeURIComponent(x.slug)}">${esc(x.name)}</a></li>`).join('')}</ul>`;
+
+  // Use the shared franchise copy without repeating the unconfirmed branch total.
+  const f = window.FRANCHISE_CTA;
+  const fill = s => s.replace('{branch}', 'About');
+  document.getElementById('page').insertAdjacentHTML('beforeend', `
+      <section class="s3 rays" id="franchise">
+        <div class="wrap">
+          <div class="cta">
+            <span class="s-a" aria-hidden="true">Be your own boss!</span>
+            <img class="chili" src="img/star.svg" alt="">
+            <h2>${esc(f.header)}</h2>
+            <p class="sub">${esc(f.subline)}</p>
+            <ul class="perks">${f.perks.map(p => `<li>${ICONS[p.icon] || ''}${esc(p.text)}</li>`).join('')}</ul>
+            <div class="go">
+              <a class="btn btn-red" href="${esc(fill(f.button.href))}">${ICONS.mail} ${esc(f.button.label)}</a>
+              <a class="alt" href="${esc(f.secondary.href)}" target="_blank" rel="noopener">${esc(f.secondary.label)} →</a>
+            </div>
+          </div>
+        </div>
+      </section>`);
+</script>
+</body>
+</html>

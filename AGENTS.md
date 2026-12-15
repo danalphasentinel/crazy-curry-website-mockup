@@ -114,6 +114,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
 
+- 2026-12-15 · Mack + Codex · Built the brand-based hero (feat/hero-proposal, PR #4) and About Us (feat/about-page). Checked both at 390 and 1280 px. Dan to review both proposals, share the gallery reference and confirm whether the 14 includes the truck. Homepage and navigation unchanged.
 - 2026-12-15 · Dan + Claude · Handoff brief added. Live: home page with intro, Pick a branch, 14 branch pages (PR #2). **Next: Mack → Job 1 (hero proposal), then Job 2 (About Us).**
 
 ### Open questions
