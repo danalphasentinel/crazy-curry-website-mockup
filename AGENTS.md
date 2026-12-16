@@ -153,6 +153,15 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by 5px. No branch/PR yet.
 - 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by another 5px. No branch/PR yet.
 - 2026-12-16 · Mack + Codex · Added the shared save-progress workflow files and documented how contributors should save, commit and share project progress. Progress files are local until Mack approves the documentation commit and push.
+- 2026-12-16 · Mack + Codex · Changed Hero Section Option 2’s franchise section from red to a yellow ray background and adjusted its text contrast for readability. Not pushed yet; next: review the yellow franchise treatment.
+- 2026-12-16 · Mack + Codex · Changed the franchise territory pill to Curry Red and the four process cards to Turmeric Yellow with Curry Red edging and shadows so they pop from the ray background. Not pushed yet; next: review the card contrast.
+- 2026-12-16 · Mack + Codex · Created a transparent chicken-and-bucket cutout, removed the hand and surrounding food, and placed it into the Hero Section Option 2 hero image area. Not pushed yet; next: review the cutout placement.
+- 2026-12-16 · Mack + Codex · Enlarged the Hero Section Option 2 chicken-and-bucket cutout slightly and tilted it farther clockwise. Not pushed yet; next: review the scale and tilt.
+- 2026-12-16 · Mack + Codex · Removed the rooster element marked with an X from the Hero Section Option 2 hero composition. Not pushed yet; next: review the simplified hero image.
+- 2026-12-16 · Mack + Codex · Moved the animated crunch effect slightly down and left into the circled upper-right position; chicken-and-bucket cutout unchanged. Not pushed yet; next: review the crunch placement.
+- 2026-12-16 · Mack + Codex · Recentered the continuous ray origin behind the bucket and split the cutout into a stationary bucket layer plus a looping tossed-chicken layer. Not pushed yet; next: review the toss motion and ray origin.
+- 2026-12-16 · Mack + Codex · Removed the tossed-chicken animation and restored the single stationary chicken-and-bucket cutout; ray origin remains behind the bucket. Not pushed yet; next: review the stationary hero composition.
+- 2026-12-16 · Mack + Codex · Applied the “See the collab” rolling-label animation to all buttons while preserving their existing colors, icons and destinations. Not pushed yet; next: review button hover and focus states.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).
