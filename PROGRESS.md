@@ -4,6 +4,55 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-16 · 16:55 · Hero Option 2 Live
+
+> **Quick update from Dan 💬**
+>
+> The new Crazy Curry home page is up on our preview link ✅
+> It opens with a quick chicken bite, then a bright yellow page with big red letters: "Curry fried chicken" 🍗
+> Inigo's part is on the same yellow now.
+> Press "See the collab" for Inigo's video. Press "See our journey" for our story.
+> We checked it on laptop and phone sizes. Both videos play.
+> 😅 The two videos were very big, so the page uses small copies that load faster.
+> 😅 The story video says 15 branches but the page says 14. I need to confirm which is right.
+> Mack made more hero changes after this went up. Those are not on the link yet.
+> ⏭️ Next: look at Mack's newer version and choose.
+
+**See it:** https://crazy-curry-website-mockup.vercel.app (our preview link, not the client's own website)
+
+| Time | What happened | How long | Why |
+| --- | --- | --- | --- |
+| 10:24 | Mack put Hero Section Option 2 on GitHub | | So it could be reviewed |
+| ~11:00 | Brought Mack's work onto Dan's PC and tested both video buttons | | To review it before changing the link |
+| 11:13 | Built it into the home page with small video copies | | The originals are 273 MB and 265 MB, too big for a web page |
+| 11:14 | Merged into `main` | | Dan asked for it to go live |
+| ~11:20 | Put it online and tested it on laptop and phone sizes | | Proof that it works online |
+| 12:24 | Mack pushed a newer hero version | | Not on the link yet |
+| 16:53 | Made and tested a saved copy of the page | | So this version can still be opened later |
+
+- 🟢 Done · **AI/team** · The home page is [index.html](index.html). Merged in [PR #7](https://github.com/danalphasentinel/crazy-curry-website-mockup/pull/7), which also brought in the shorter intro from [PR #6](https://github.com/danalphasentinel/crazy-curry-website-mockup/pull/6).
+- 🟢 Done · **AI/team** · Saved copy and one-file email version (on Dan's PC: `Crazy Curry/outputs-links/snapshots/2026-12-16-hero-option-2-live/`). The email version is a frozen view: its buttons and videos do not work.
+- 🟡 Working · **Mack** · Newer hero version on [feat/hero-option-2-review](https://github.com/danalphasentinel/crazy-curry-website-mockup/tree/feat/hero-option-2-review) ([44a8266](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/44a8266)): chicken-and-bucket cutout, no rooster, yellow franchise section. Not merged, not live.
+- 🟡 Working · **AI/team** · The branch page demo is on GitHub at [feat/branch-page-motion](https://github.com/danalphasentinel/crazy-curry-website-mockup/tree/feat/branch-page-motion). Not merged.
+- Plan (on Dan's PC: `Crazy Curry/plans/2026-12-16-hero-option-2-live.md`) · Tech details: [TECH-NOTES](progress/TECH-NOTES.md)
+
+**Waiting on (Dan):** 14 or 15 branches · whether Mack's newer hero replaces this one · whether [PR #4](https://github.com/danalphasentinel/crazy-curry-website-mockup/pull/4) can be closed · review of About Us, [PR #5](https://github.com/danalphasentinel/crazy-curry-website-mockup/pull/5).
+
+**Next**
+1. Dan compares Mack's newer hero with the live page.
+2. Dan confirms the branch count, then the page or the video gets fixed.
+3. Dan reviews About Us.
+
+**Before → after**
+
+| | Before | After |
+| --- | --- | --- |
+| Laptop | ![Red hero on a laptop](progress/2026-12-16/index-before-laptop-top.webp) | ![Yellow hero on a laptop](progress/2026-12-16/index-after-laptop-top.webp) |
+| Inigo section | ![Dark Inigo section](progress/2026-12-16/index-before-ambassador.webp) | ![Yellow Inigo section](progress/2026-12-16/index-after-ambassador.webp) |
+| Phone | ![Red hero on a phone](progress/2026-12-16/index-before-phone-top.webp) | ![Yellow hero on a phone](progress/2026-12-16/index-after-phone-top.webp) |
+
+Before: [e553ba0](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/e553ba0) · After: [55314ca](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/55314ca)
+
 ## 2026-12-16 · 11:20 · Hero Option 2 becomes the home page
 
 > **Quick update from Dan 💬**
