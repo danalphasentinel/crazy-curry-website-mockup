@@ -117,6 +117,11 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-15 · Mack + Codex · Filled both flashes with Turmeric and restored white outlines. Verified at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
 - 2026-12-15 · Mack + Codex · Changed both intro flash outlines to Turmeric. Verified at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
 - 2026-12-15 · Mack + Codex · Changed the intro to Curry Red with 8% white rays and checked playback at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
+- 2026-12-15 · Mack + Codex · Exported Hero Section Option 2.html locally from PR #4 (4549c57) and PR #6 (f2d30a0). Verified offline intro and Home replay at 390 and 1280 px. Separate preview for review, no merge.
+- 2026-12-15 · Mack + Codex · Exported the PR #6 homepage as Hero Section Option 1.html. Separate local preview; index.html unchanged.
+- 2026-12-15 · Mack + Codex · Checked both local review files: Hero Section Option 1.html represents PR #6 and Hero Section Option 2.html represents PR #4; all referenced local images and the CCB font are present. index.html unchanged.
+- 2026-12-15 · Mack + Codex · Made PR #6 Hero Section Option 1.html self-contained for all local images, SVGs and CCB font; PR #4 Option 2.html was already self-contained. Nine lower-page gallery images remain remote Squarespace assets because offline download was unavailable. index.html unchanged.
+- 2026-12-15 · Mack + Codex · Created an execution plan from the Dec 15 check-in transcript: finalize the Crazy Curry hero and franchise paths, establish the QPro social template workflow, and formalize the AI-video approval process. Next: confirm owners, assets and links.
 - 2026-12-15 · Mack + Codex · Verified the Home replay commit on feat/single-bite-intro and updated PR #6 with review instructions and screenshots. Dan to review. GitHub lists danalphasentinel as the PR author.
 - 2026-12-15 · Mack + Codex · Made Home logos replay the intro on every click. Verified repeated clicks, refresh and reduced motion at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
 - 2026-12-15 · Mack + Codex · Increased the crumb burst from 8 to 13 and spread it to both sides of the bite. Checked at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
@@ -127,6 +132,26 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-15 · Mack + Codex · Verified localhost:3000 shows the new intro once even in tabs that saw the old version. Confirmed replay with ?intro. Dan to review feat/single-bite-intro in PR #6.
 - 2026-12-15 · Mack + Codex · Replaced the homepage and preview intro with one cartoon drumstick bite and two comic flashes. Checked at 390 and 1280 px. Dan to review feat/single-bite-intro via intro-preview.html. Older video clips show the previous intro.
 - 2026-12-15 · Dan + Claude · Handoff brief added. Live: home page with intro, Pick a branch, 14 branch pages (PR #2). **Next: Mack → Job 1 (hero proposal), then Job 2 (About Us).**
+- 2026-12-16 · Mack + Codex · Updated Hero Section Option 2 so the existing crunch bolt uses the intro’s quick recoil/vibration movement; verified the `hero-crunch` animation loads locally. No branch/PR yet; next: review the motion at phone and laptop widths.
+- 2026-12-16 · Mack + Codex · Changed the Hero Section Option 2 crunch bolt to a continuous gentle left-to-right tilt with slight drift; verified the animation remains infinite. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Sped up the continuous Hero Section Option 2 crunch-bolt tilt from 2.2s to 1.7s while keeping the same movement. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Re-phased the Hero Section Option 2 crunch-bolt cycle to match the intro movement: neutral → right tilt → neutral → left tilt. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Removed the easing pause and sped the Hero Section Option 2 crunch-bolt cycle to 1.5s linear for steadier movement. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Added the local Inigo Reveal MP4 to Hero Section Option 2; “See the collab” now opens and autoplays it in a closable modal. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Added a local-preview fallback message and explicit media reload before autoplay for the Inigo Reveal video; file:// previews still require localhost serving for MP4 playback. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Added “See our journey” to the story timeline, connected it to the local Milestone Video MP4, added a canplay autoplay retry, and balanced the button-to-timeline spacing. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Matched the “See our journey” button to the larger hero button size. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Extended the dark ambassador background vertically with additional bottom padding before the next section. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Undid the dark ambassador extension and extended the yellow hero background downward with additional bottom padding. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Extended the yellow background through the ambassador section to the bottom arrow boundary and adjusted its text contrast. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Continued the hero’s yellow sunburst background through the ambassador section with matching ray intensity and positioning. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Unified the hero and ambassador sections under one shared ray background so the sunburst continues from the top to the bottom without a seam. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Restored the original hero ray origin while keeping the shared background continuous through the ambassador section at responsive sizes. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Repositioned the continuous ray origin behind the bucket area, shifted right and slightly upward to match the preferred original placement. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Changed the Brand Ambassador label to black with white text and changed “See the collab” to Curry Red. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Added balanced spacing above “See our journey” to match the visual space below it before the timeline. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by 5px. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by another 5px. No branch/PR yet.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).
