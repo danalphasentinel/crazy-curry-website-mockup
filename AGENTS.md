@@ -152,7 +152,16 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-16 · Mack + Codex · Added balanced spacing above “See our journey” to match the visual space below it before the timeline. No branch/PR yet.
 - 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by 5px. No branch/PR yet.
 - 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by another 5px. No branch/PR yet.
+- 2026-12-16 · Mack + Codex · Added the shared save-progress workflow files and documented how contributors should save, commit and share project progress. Progress files are local until Mack approves the documentation commit and push.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).
 - Branch count: 14 including the food truck, or 14 + a food truck? (needed for About Us)
+
+## 9. Progress workflow
+
+- The installed `save-progress` skill runs when a contributor explicitly asks to “save progress”; it does not run automatically on every commit or push.
+- A save-progress run updates `PROGRESS.md`, `progress/TECH-NOTES.md`, `INDEX.md`, `NEXT.md` and relevant plan files, with screenshots and frozen preview links when applicable.
+- Progress files must be committed and pushed for other repository contributors to read them.
+- Never silently push progress changes. Ask Mack before pushing.
+- Before starting a new build or version, ask Dan to confirm its title unless the title was already supplied.
