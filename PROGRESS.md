@@ -1,5 +1,58 @@
 # Crazy Curry · progress
 
+⚪ Planned · 🟡 Working · 🟢 Done · 🔴 Blocked
+
+## 2026-12-17 · 15:10 · Newer Hero Build
+
+> **Quick update from Dan 💬**
+>
+> The newer Crazy Curry first screen is on my computer now 🍗
+> Mack made it: a big bucket of chicken on bright yellow.
+> I asked for the big words to fit on two lines. Now they do: "Curry Fried" and "Chicken" ✅
+> It works on laptop and phone sizes.
+> The buttons moved up a little, so there is no big empty space.
+> 😅 On very tiny phones the page slides sideways a bit. It did that before this change too.
+> 😅 The page says 14 branches but the story video says 15. I still need to confirm.
+> This version is not online yet.
+> ⏭️ Next: keep building on this version.
+
+**Open it (on Dan's PC)**
+- 🖥️ Saved preview: [START-PREVIEW.cmd](../../outputs-links/snapshots/2026-12-17-newer-hero-build/START-PREVIEW.cmd)
+  `C:\Users\User\Desktop\LCS\Crazy Curry\outputs-links\snapshots\2026-12-17-newer-hero-build\START-PREVIEW.cmd`
+- ✉️ Gmail HTML, frozen view: [newer-hero-build-email.html](../../outputs-links/snapshots/2026-12-17-newer-hero-build/newer-hero-build-email.html)
+  `C:\Users\User\Desktop\LCS\Crazy Curry\outputs-links\snapshots\2026-12-17-newer-hero-build\newer-hero-build-email.html`
+- 🌐 Public link: not online, waiting for Dan's OK
+
+| Time | What happened | How long | Why |
+|---|---|---|---|
+| 14:32 | Brought Mack's newer hero onto Dan's PC | | It was only on GitHub |
+| 14:33 | Compared it with the live page | | To see what is different |
+| 14:40 | Put the headline on two lines | ~1 min | Dan asked for two lines only |
+| 14:41 | Moved the buttons up and measured 11 screen widths | | The shorter headline left a gap |
+| 15:09 | Took before and after pictures and made the saved copy | | So this version can be opened later |
+
+- 🟢 Done · **AI/team** · Two-line headline in [Hero Section Option 2.html](<Hero Section Option 2.html>), titled "Newer Hero Build".
+- 🟡 Working · **AI/team** · Building on the branch `feat/newer-hero-build`. Not pushed, not merged, not live.
+- Plan (on Dan's PC: `Crazy Curry/plans/2026-12-17-hero-headline-two-lines.md`) · [Tech notes](progress/TECH-NOTES.md)
+
+**Waiting on (Dan):** 14 or 15 branches · whether this version goes live.
+
+**Next**
+1. Dan gives the next change.
+2. Before going live: remove the "Proposal" bar, use the small video copies, fix the sideways slide on tiny phones.
+3. Dan decides if it goes live.
+
+**Before → after**
+
+| | Before | After |
+|---|---|---|
+| Laptop | ![Headline on three lines, laptop](progress/2026-12-17/hero-before-laptop-top.webp) | ![Headline on two lines, laptop](progress/2026-12-17/hero-after-laptop-top.webp) |
+| Phone | ![Hero before, phone](progress/2026-12-17/hero-before-phone-top.webp) | ![Hero after, phone](progress/2026-12-17/hero-after-phone-top.webp) |
+
+Before: [44a8266](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/44a8266) · After: the newest commit on `feat/newer-hero-build` (link works after the push)
+
+---
+
 ## Open it
 
 - 🖥️ Local review: [Hero Section Option 2.html](<Hero Section Option 2.html>) — open locally while reviewing the build.

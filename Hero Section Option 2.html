@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Hero Section Option 2</title>
+<title>Newer Hero Build</title>
 <meta name="description" content="Crazy Curry, the first and original curry fried chicken. Find one of our 14 branches, or franchise with us.">
 <style>
 /* Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
@@ -208,11 +208,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   .hero { background: transparent; }
   .hero-grid { display: grid; align-items: center; text-align: center; padding: 2rem 0 5rem; gap: 1.6rem; }
   .hero h1 {
-    font-size: min(14vw, 5.5rem); color: var(--red); line-height: .94; transform: rotate(-3deg);
+    font-size: min(13vw, 5.5rem); white-space: nowrap; color: var(--red); line-height: .94; transform: rotate(-3deg);
     text-shadow: .045em .06em 0 color-mix(in srgb, var(--yellow) 65%, var(--ink));
   }
   .hero h1 span { display: block; font: 800 .29em/1.4 var(--body); color: var(--ink); letter-spacing: .045em; margin-bottom: .5em; text-shadow: none; }
-  .hero h1 strong { display: block; font-size: 1.32em; font-weight: inherit; }
+  .hero h1 strong { display: block; font-size: 1.5em; font-weight: inherit; }
   .hero-photo { width: min(82vw, 400px, 40svh); justify-self: center; position: relative; }
   .hero-photo .chicken { display: none; }
   .hero-photo .chicken-cutout { width: 100%; aspect-ratio: 1; object-fit: contain; filter: drop-shadow(.55rem .55rem 0 var(--red)); transform: rotate(8deg) scale(1.08); }
@@ -246,14 +246,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   @media (min-width: 901px) {
     .hero { --rx: 67%; --ry: 55%; container-type: inline-size; }
     .hero-grid { grid-template-columns: 1.1fr 1fr; padding-block: 4rem; text-align: left; gap: clamp(1.5rem, 2.5vw, 2rem) 1rem; padding-inline: 2%; }
-    .hero h1 { font-size: min(8.2vw, 6.5rem); align-self: end; transform: skewY(-3deg); line-height: .92; }
+    .hero h1 { font-size: min(7.2vw, 5.8rem); align-self: end; transform: skewY(-3deg); line-height: .92; }
     .hero h1 span { margin-bottom: .4em; }
     .hero h1 strong { line-height: .84; }
     .hero-photo { grid-area: 1 / 2 / 3 / 3; width: 96%; }
     .hero-actions {
       /* Match the wrapper gutter plus grid padding, capped for wide screens. */
       --inset: min(4.125rem, max(1.25rem, 50cqw - 600px) + 2cqw);
-      align-self: end; justify-content: start; gap: 1rem;
+      align-self: start; justify-content: start; gap: 1rem;
       position: relative; top: calc(4rem - var(--inset));
     }
     .hero-actions .btn { padding-inline: 1.35em; }

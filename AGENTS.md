@@ -162,6 +162,7 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-16 · Mack + Codex · Recentered the continuous ray origin behind the bucket and split the cutout into a stationary bucket layer plus a looping tossed-chicken layer. Not pushed yet; next: review the toss motion and ray origin.
 - 2026-12-16 · Mack + Codex · Removed the tossed-chicken animation and restored the single stationary chicken-and-bucket cutout; ray origin remains behind the bucket. Not pushed yet; next: review the stationary hero composition.
 - 2026-12-16 · Mack + Codex · Applied the “See the collab” rolling-label animation to all buttons while preserving their existing colors, icons and destinations. Not pushed yet; next: review button hover and focus states.
+- 2026-12-17 · Dan + Claude · Newer Hero Build: hero headline on two lines, buttons closer to it on laptop. Branch `feat/newer-hero-build`, not pushed yet; next: Dan's next change.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).
