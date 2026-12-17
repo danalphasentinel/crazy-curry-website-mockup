@@ -120,3 +120,5 @@ Add one line at the end of every session: date · who · what changed · branch/
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).
 - Branch count: 14 including the food truck, or 14 + a food truck? (needed for About Us)
+
+- 2026-12-17 · Mack + Codex · Restored `Hero Section Option 2.html`, its bucket cutout, and both referenced MP4 videos from `feat/hero-option-2-review`; also restored `.gitattributes` so the local LFS videos hydrate correctly. Next: review the local hero option.
