@@ -122,3 +122,11 @@ Add one line at the end of every session: date · who · what changed · branch/
 - Branch count: 14 including the food truck, or 14 + a food truck? (needed for About Us)
 
 - 2026-12-17 · Mack + Codex · Restored `Hero Section Option 2.html`, its bucket cutout, and both referenced MP4 videos from `feat/hero-option-2-review`; also restored `.gitattributes` so the local LFS videos hydrate correctly. Next: review the local hero option.
+- 2026-12-17 · Mack + Codex · Matched `about.html` to Hero Section Option 2’s yellow ray treatment with Curry Red headings, shadows and CTA accents; content and links unchanged. Next: review About at phone and laptop widths.
+- 2026-12-17 · Mack + Codex · Replaced About’s three-column history styling with the requested red-line/yellow-dot responsive timeline from the reference image; facts and links unchanged. Next: review the timeline at phone and laptop widths.
+- 2026-12-17 · Mack + Codex · Removed the visible “To confirm” label from About’s 14-branch timeline copy as requested; no other page content changed.
+- 2026-12-17 · Mack + Codex · Replaced About’s opening photo with the autoplaying Crazy Curry Milestone Video and restored the yellow sunburst rays with their origin positioned behind the video; timeline and copy unchanged.
+- 2026-12-17 · Mack + Codex · Enlarged the About milestone video without tilt and made the timeline section’s white background full-bleed; content and rays unchanged.
+- 2026-12-17 · Mack + Codex · Replaced the Edge-sensitive SVG ray mask on About with a CSS repeating-conic-gradient so the rays render consistently in Microsoft Edge and other browsers.
+- 2026-12-17 · Mack + Codex · Removed the About page’s franchise CTA section shown in the reference image; the new social/footer format remains in About only.
+- 2026-12-17 · Mack + Codex · Removed the About page’s Inigo Pascual campaign section shown in the reference image; hero, timeline, social CTA and footer remain.
