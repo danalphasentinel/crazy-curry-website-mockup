@@ -1,5 +1,15 @@
 # Crazy Curry · technical progress notes
 
+## 2026-12-17 · HOMEPAGE latest build 12-17
+
+- Branch `feat/newer-hero-build`, on top of `55040d2`. Files: `Hero Section Option 2.html`, `branch.html`, `about.html`, `data/branches.js`, `img/branches/`, `media/web/`.
+- `about.html` comes from `origin/feat/about-page` (`0d783a4`, PR #5). Changed here: links to this build, top franchise button, small video copy. The older home and branch pages on that branch were not used.
+- `media/web/*.mp4` (11 MB + 18.8 MB) are normal git files, not LFS. The full-size originals in `media/` stay in LFS.
+- Branch page: `.open/.stage/.photo/.plate`, sticky stage with `--p`/`--z` from a rAF scroll handler; phones get full width with no pinning. Optional `focus` in `branches.js` sets the photo position.
+- Deploy: `index.html` is the home page, so links to `Hero%20Section%20Option%202.html` become `index.html`. Vercel project `homepage-latest-build-12-17`, team `jle5`, noindex header. Live files matched the deploy folder byte for byte at save time (home, branch, about, branches.js).
+- Tests (Chrome on this PC only): 14 branch pages at 8 sizes, name never touches the photo; About at 1280/768/390/360; both videos play; no page errors. Not tested on a real phone or Safari.
+- Frozen email file: the tall scroll section is shortened and page links go to the live site. On a phone-width window the Inigo picture does not show in it.
+
 ## 2026-12-17 · Newer Hero Build
 
 - Branch `feat/newer-hero-build` from `44a8266`. File: `Hero Section Option 2.html` (CSS only, plus `<title>`).

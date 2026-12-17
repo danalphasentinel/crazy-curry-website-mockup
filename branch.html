@@ -20,6 +20,7 @@
     --body: "Montserrat", Arial, sans-serif;
     --ease: cubic-bezier(.2, .8, .2, 1);
     --boing: cubic-bezier(.34, 1.56, .64, 1);
+    --roll: cubic-bezier(.32, .72, 0, 1);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -35,8 +36,19 @@
   .pill { display: inline-flex; align-items: center; gap: .5rem; font: 800 .8rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); background: var(--white); padding: .6rem 1rem; border-radius: 999px; }
 
   /* Buttons */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer; transition: transform .25s var(--boing), background .2s; }
-  .btn:hover { transform: translateY(-3px) rotate(-2deg); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer; transition: background 500ms var(--roll), color 500ms var(--roll); }
+  .btn .roll { overflow: hidden; line-height: 1.5; margin-block: -.25em; white-space: nowrap; }
+  .btn .roll span { display: block; }
+  .btn-yellow:is(:hover, :focus-visible) { background: #FFE04A; }
+  .btn-red:is(:hover, :focus-visible) { background: var(--deep); }
+  @media (prefers-reduced-motion: no-preference) {
+    /* A sharp shadow repeats the label one line below, so screen readers still hear it once */
+    .btn .roll span { text-shadow: 0 1.5em 0 currentColor; transition: transform 500ms var(--roll); }
+    .btn:focus-visible .roll span { transform: translateY(-100%); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover .roll span { transform: translateY(-100%); }
+  }
   .btn svg { width: 1.15em; height: 1.15em; flex: none; }
   .btn-yellow { background: var(--yellow); color: var(--night); }
   .btn-red { background: var(--red); color: var(--white); box-shadow: 5px 5px 0 var(--deep); }
@@ -58,70 +70,69 @@
 
   /* ---------- SECTION 1: opening photo + branch name ---------- */
   .s1 { background: var(--red); color: var(--white); --rx: 50%; --ry: 40%; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem); }
-  .s1 .back { display: inline-flex; align-items: center; gap: .4rem; font: 700 .9rem/1 var(--body); color: #FFE9E3; text-decoration: none; margin-bottom: 1.5rem; }
-  .s1 .back:hover { color: var(--yellow); }
-  .photo-wrap { position: relative; width: min(980px, 100%); margin-inline: auto; }
-  .photo { aspect-ratio: 16/9; border-radius: 42% 58% 46% 54% / 12% 16% 10% 14%; overflow: hidden; rotate: -1.5deg; box-shadow: 14px 14px 0 var(--deep); background: var(--yellow); }
-  .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .photo.placeholder { position: relative; display: grid; place-items: center; background: var(--yellow) radial-gradient(circle at 30% 30%, #FFE04A 0 20%, transparent 21%) ; }
-  .photo.placeholder img { width: 34%; height: auto; border-radius: 50%; rotate: 6deg; }
-  .photo.placeholder p { position: absolute; top: 9%; left: 7%; max-width: 40%; font: 800 .85rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
+  .open { --p: 0; --z: calc(1 - .34 * var(--p)); --ry: 45svh; padding: 0; height: 180svh; }
+  .stage { position: sticky; top: var(--bar, 68px); height: calc(100svh - var(--bar, 68px)); overflow: clip; }
+  .photo { position: absolute; inset: 0; overflow: hidden; background: var(--yellow); transform-origin: 50% 30%; transform: scale(var(--z)); border-radius: calc(24px * var(--p) / var(--z)); box-shadow: 0 calc(26px * var(--p)) calc(50px * var(--p)) -18px rgb(60 8 4 / .75); will-change: transform; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--focus, 12%); }
+  .photo.placeholder { display: grid; place-items: center; }
+  .photo.placeholder img { width: 24%; height: auto; border-radius: 50%; rotate: 6deg; }
+  .photo.placeholder p { position: absolute; top: 18%; left: 0; right: 0; text-align: center; font: 800 .85rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); }
+  .back { position: absolute; z-index: 3; top: 1.25rem; left: 1.25rem; font: 700 .9rem/1 var(--body); color: var(--deep); background: var(--white); text-decoration: none; padding: .8rem 1.1rem; border-radius: 999px; transition: background .2s; }
+  .back:hover { background: var(--yellow); }
+  /* The name hangs just below the photo's bottom edge and rises with it, so it never covers the picture */
+  .plate { position: absolute; z-index: 2; left: 0; right: 0; top: calc((.3 + .7 * var(--z)) * 100% + 2svh); display: grid; justify-items: center; }
+  .s1 .plate h1 { margin: 0; white-space: nowrap; font-size: min(7.5rem, 12svh, 92vw / (var(--n) * .7)); text-shadow: .05em .06em 0 var(--deep); }
   .sticker { position: absolute; z-index: 2; display: grid; place-items: center; text-align: center; font: 700 clamp(.95rem, 1.8vw, 1.3rem)/1 var(--head); text-transform: uppercase; }
-  .sticker.burst { width: clamp(90px, 14vw, 150px); aspect-ratio: 1; top: -5%; right: -3%; color: var(--deep); background: url(img/star.svg) center / contain no-repeat; padding: 1.4rem; rotate: 12deg; animation: spin 26s linear infinite; }
-  .sticker.tag { left: -2%; bottom: 8%; background: var(--night); color: var(--yellow); padding: .7rem 1.1rem; border-radius: 12px; rotate: -8deg; box-shadow: 4px 4px 0 var(--yellow); }
+  .sticker.burst { width: clamp(90px, 14vw, 150px); aspect-ratio: 1; top: 3%; right: 12%; color: var(--deep); background: url(img/star.svg) center / contain no-repeat; padding: 1.4rem; rotate: 12deg; animation: spin 26s linear infinite; }
+  .open .sticker { opacity: clamp(0, (var(--p) - .7) * 5, 1); scale: clamp(.6, .6 + (var(--p) - .7) * 2, 1); }
+  .sticker.tag { left: 14%; top: 56%; background: var(--night); color: var(--yellow); padding: .7rem 1.1rem; border-radius: 12px; rotate: -8deg; box-shadow: 4px 4px 0 var(--yellow); }
   @keyframes spin { to { rotate: 372deg; } }
   .s1 h1 { margin-top: clamp(1.8rem, 4vw, 2.6rem); text-align: center; font-size: clamp(3rem, 10vw, 7.5rem); color: var(--yellow); text-shadow: .05em .06em 0 var(--deep); }
   .s1 h1 span { display: inline-block; rotate: var(--r, 0deg); translate: 0 var(--y, 0); transition: rotate .3s var(--boing), translate .3s var(--boing); }
   .s1 h1:hover span { rotate: calc(var(--r, 0deg) * -1.6); }
   .s1 h1 .word { white-space: nowrap; rotate: 0deg; translate: none; }
   .s1 h1:hover .word { rotate: 0deg; }
-  .s1 .city { display: flex; justify-content: center; margin-top: 1rem; }
-  .s1 .city .pill { white-space: nowrap; font-size: .9rem; }
-  .s1 .city svg { width: 1.2em; height: 1.2em; flex: none; }
+  .s1 .city { display: flex; justify-content: center; margin-top: .6rem; }
 
-  /* ---------- SECTION 2: location + story ---------- */
-  .s2 { background: var(--cream); padding-block: clamp(4rem, 9vw, 6.5rem); text-align: center; position: relative; overflow: clip; }
-  .s2 .eyebrow { font: 800 .85rem/1 var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--deep); }
-  .s2 h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); color: var(--red); margin: 1rem auto 1.4rem; max-width: 18ch; }
-  .s2 .story { max-width: 58ch; margin: 0 auto; color: var(--ink-soft); font-size: clamp(1.05rem, 1.4vw, 1.2rem); }
-  .s2 .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
-  .doodle { position: absolute; pointer-events: none; opacity: .9; }
-  .doodle.d1 { width: 70px; left: 6%; top: 16%; rotate: -14deg; }
-  .doodle.d2 { width: 46px; right: 9%; bottom: 18%; rotate: 20deg; }
+  /* ---------- OTHER BRANCHES: the photo follows the pointer ---------- */
+  .more { background: var(--yellow); padding-block: clamp(4rem, 9vw, 6.5rem); }
+  .more h2 { font-size: clamp(2.2rem, 5.5vw, 4.2rem); color: var(--red); margin-bottom: 2rem; }
+  .more ul { list-style: none; margin: 0; padding: 0; border-bottom: 2px solid rgb(169 35 27 / .28); }
+  .more li a { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-top: 2px solid rgb(169 35 27 / .28); text-decoration: none; color: var(--deep); transition: transform .35s var(--ease), opacity .25s; }
+  .more b { flex: 1; font: 400 clamp(1.35rem, 2.9vw, 2.3rem)/1.05 var(--head); text-transform: uppercase; }
+  .more small { font: 700 1rem/1.3 var(--body); color: var(--ink); text-align: right; }
+  .more .thumb { width: 84px; aspect-ratio: 4/3; object-fit: cover; border-radius: 12px; flex: none; }
+  .more :focus-visible { outline-color: var(--night); }
+  .peek { display: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .more .thumb { display: none; }
+    .more ul:has(a:hover, a:focus-visible) a:not(:hover, :focus-visible) { opacity: .5; }
+    .more a:is(:hover, :focus-visible) { transform: translateX(6px); }
+    .peek { display: block; position: fixed; z-index: 15; left: 0; top: 0; width: clamp(260px, 28vw, 400px); aspect-ratio: 4/3; pointer-events: none; }
+    .peek div { position: absolute; inset: 0; overflow: hidden; border-radius: 16px; background: var(--red); box-shadow: 0 24px 50px -16px rgb(60 8 4 / .6); opacity: 0; scale: .9; transition: opacity .2s, scale .35s var(--ease); }
+    .peek.on div { opacity: 1; scale: 1; }
+    .peek img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .2s; }
+    .peek img.on { opacity: 1; }
+  }
 
   /* ---------- SECTION 3: franchise CTA ---------- */
-  .s3 { background: var(--night); color: var(--white); padding-block: clamp(4rem, 9vw, 6.5rem); --ray: rgb(250 209 8 / .06); }
-  .fomo { display: flex; justify-content: center; }
-  .fomo span { font: 800 clamp(.85rem, 1.3vw, 1rem)/1.3 var(--body); text-align: center; color: var(--white); background: var(--neon); padding: .7rem 1.2rem; border-radius: 999px; rotate: -2deg; animation: nudge 2.6s var(--ease) infinite; }
-  @keyframes nudge { 0%, 70%, 100% { rotate: -2deg; } 78% { rotate: 2deg; } 86% { rotate: -3deg; } }
-  .cta { position: relative; margin: 1.8rem auto 0; max-width: 900px; background: var(--yellow); color: var(--night); border-radius: 48px; padding: clamp(2.2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); text-align: center; rotate: -1deg; box-shadow: 12px 12px 0 var(--red); }
-  .cta h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); color: var(--red); }
-  .cta .sub { margin: 1rem auto 0; max-width: 44ch; font-weight: 600; color: var(--ink); }
-  .perks { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: .7rem; }
-  .perks li { display: inline-flex; align-items: center; gap: .55rem; background: var(--white); color: var(--deep); font: 800 .9rem/1 var(--body); padding: .7rem 1.1rem .7rem .7rem; border-radius: 999px; }
-  .perks li:nth-child(2) { rotate: 2deg; }
-  .perks li:nth-child(3) { rotate: -2deg; }
-  .perks svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--red); color: var(--yellow); flex: none; }
-  .cta .go { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-  .cta .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; }
-  .cta .btn-red:hover { animation: wiggle .5s var(--ease); }
-  @keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
-  .cta .alt { font: 700 .95rem/1 var(--body); color: var(--deep); }
-  .cta .s-a, .cta .s-b { position: absolute; z-index: 2; font: 700 clamp(.9rem, 1.5vw, 1.15rem)/1 var(--head); text-transform: uppercase; padding: .65rem 1rem; border-radius: 12px; }
-  .cta .s-a { top: -1.1rem; left: 6%; background: var(--red); color: var(--yellow); rotate: -9deg; }
-  .cta .s-b { right: 4%; bottom: -1.1rem; background: var(--night); color: var(--yellow); rotate: 6deg; }
-  .cta .chili { position: absolute; width: clamp(60px, 9vw, 96px); right: -2.2rem; top: -2.4rem; rotate: 18deg; }
+  .s3 { background: var(--night); color: var(--white); text-align: center; padding-block: clamp(5rem, 11vw, 8.5rem); }
+  .s3 .boss { font: 800 clamp(1.15rem, 2vw, 1.6rem)/1.2 var(--body); }
+  .s3 h2 { margin-top: 1.1rem; font-size: clamp(2.5rem, 7vw, 6rem); line-height: 1.12; color: var(--yellow); transition: color .6s var(--ease) .2s; }
+  /* The side margins hold the room the word needs once it has grown */
+  .s3 h2 .key { display: inline-block; margin-inline: .56em; transition: transform .6s var(--boing) .2s; }
+  .s3 h2.in { color: color-mix(in srgb, var(--yellow) 78%, var(--night)); }
+  .s3 h2.in .key { color: var(--yellow); transform: scale(1.34); }
+  .s3 .sub { margin: 1.6rem auto 0; max-width: 44ch; font-size: clamp(1.05rem, 1.4vw, 1.2rem); text-wrap: balance; }
+  .s3 .go { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: 1.4rem; }
+  .s3 .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; }
+  .s3 .alt { font: 700 .95rem/1.4 var(--body); color: var(--white); }
+  .s3 .alt:hover { color: var(--yellow); }
 
   /* ---------- NAVBAR (bottom) / footer ---------- */
   footer { background: var(--red); color: #FFE9E3; padding-block: 3rem 2rem; }
   .foot { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
   .foot nav ul { flex-wrap: wrap; gap: 1.2rem 1.8rem; }
-  .others { margin-top: 2.5rem; padding-top: 1.8rem; border-top: 2px solid rgb(255 255 255 / .18); }
-  .others h3 { font-size: 1.3rem; color: var(--yellow); margin-bottom: 1rem; }
-  .others ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-  .others a { display: inline-block; text-decoration: none; font: 700 .85rem/1 var(--body); background: var(--deep); color: var(--white); padding: .6rem .9rem; border-radius: 999px; transition: background .2s, color .2s, transform .25s var(--boing); }
-  .others a:hover { background: var(--yellow); color: var(--night); transform: rotate(-3deg); }
-  .others a[aria-current] { background: var(--yellow); color: var(--night); }
   .legal { margin-top: 2rem; font-size: .85rem; opacity: .85; }
   .socials { display: flex; gap: .5rem; }
   .socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--yellow); color: var(--night); transition: transform .25s var(--boing); }
@@ -173,13 +184,27 @@
 
   @media (max-width: 900px) {
     nav.main, .bar > .btn { display: none; }
-    .sticker.tag { left: 2%; bottom: -4%; }
-    .cta { border-radius: 32px; rotate: 0deg; }
-    .cta .chili { right: -.6rem; }
+    /* Phones: full width, never full height, so the photo is not cropped. It shrinks as it scrolls away. */
+    .open { --z: calc(1 - .12 * var(--p)); --ry: 50%; height: auto; padding-bottom: 3rem; }
+    .stage { position: relative; top: 0; height: auto; }
+    .photo { position: relative; aspect-ratio: 4/3; transform-origin: 50% 100%; }
+    .plate { position: relative; top: 0; padding-top: 1rem; }
+    .stage { overflow: visible; }
+    .s1 .plate h1 { font-size: min(5rem, 92vw / (var(--n) * .7)); }
+    .s1 .plate h1.long { --n: 14 !important; white-space: normal; text-align: center; padding-inline: 1rem; }
+    .back { top: .8rem; left: .8rem; padding: .7rem .95rem; font-size: .82rem; }
+    .sticker.burst { top: 3%; right: 2%; }
+    .sticker.tag { display: none; }
   }
+  @media (prefers-reduced-motion: reduce) and (max-width: 900px) { .s1.open { height: auto; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .sticker.burst, .fomo span { animation: none; }
+    .sticker.burst { animation: none; }
+    .open { height: calc(100svh - var(--bar, 68px)); }
+    .s3 h2.in .key { transform: none; }
+    .s3 h2 .key { margin-inline: 0; }
+    .more li a, .more a:is(:hover, :focus-visible) { transform: none; transition: none; }
+    .peek div, .peek.on div, .peek img { scale: 1; transition: none; }
     .pop { opacity: 1; transform: none; transition: none; }
   }
 </style>
@@ -189,16 +214,16 @@
 <!-- NAVBAR -->
 <header>
   <div class="wrap bar">
-    <a class="logo" href="index.html?home" aria-label="Crazy Curry home">
+    <a class="logo" href="Hero%20Section%20Option%202.html?intro" aria-label="Crazy Curry home">
       <img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo">
     </a>
     <nav class="main" aria-label="Main">
       <ul>
-        <li><a href="index.html#food">Menu</a></li>
+        <li><a href="Hero%20Section%20Option%202.html#food">Menu</a></li>
         <li><a href="branch.html" aria-current="page">Branches</a></li>
-        <li><a href="index.html#franchise">Franchise</a></li>
-        <li><a href="index.html#story">About</a></li>
-        <li><a href="index.html#careers">Careers</a></li>
+        <li><a href="Hero%20Section%20Option%202.html#franchise">Franchise</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="Hero%20Section%20Option%202.html#careers">Careers</a></li>
       </ul>
     </nav>
     <a class="btn btn-yellow btn-sm" href="#franchise">Franchise with us</a>
@@ -211,14 +236,14 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="logo" href="index.html?home" aria-label="Crazy Curry home"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
+      <a class="logo" href="Hero%20Section%20Option%202.html?intro" aria-label="Crazy Curry home"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
       <nav aria-label="Footer">
         <ul>
-          <li><a href="index.html#food">Menu</a></li>
+          <li><a href="Hero%20Section%20Option%202.html#food">Menu</a></li>
           <li><a href="branch.html">Branches</a></li>
-          <li><a href="index.html#franchise">Franchise</a></li>
-          <li><a href="index.html#story">About</a></li>
-          <li><a href="index.html#careers">Careers</a></li>
+          <li><a href="Hero%20Section%20Option%202.html#franchise">Franchise</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="Hero%20Section%20Option%202.html#careers">Careers</a></li>
         </ul>
       </nav>
       <div class="socials">
@@ -227,7 +252,6 @@
         <a href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.3 1.8 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.2A6.3 6.3 0 1 1 10.2 9v3.4a3 3 0 1 0 2.9 3V3h3.4z"/></svg></a>
       </div>
     </div>
-    <div class="others" id="others"></div>
     <p class="legal">© 2026 Crazy Curry. The first and original curry fried chicken. Proudly Filipino.</p>
   </div>
 </footer>
@@ -235,11 +259,7 @@
 <script src="data/branches.js"></script>
 <script>
   const ICONS = {
-    chicken: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5a5 5 0 0 1 4 8.2c-1.4 1.7-3.7 2-5.6 1.4L9.6 17.4a2 2 0 1 1-2.6 2.6 2 2 0 1 1-2.6-2.6 2 2 0 1 1 2.6-2.6l4.3-4.3c-.6-1.9-.3-4.2 1.4-5.6a5 5 0 0 1 2.8-1.4z"/></svg>',
-    support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l3 3 7-7"/><path d="M21 12a9 9 0 1 1-6-8.5"/></svg>',
-    heart: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.3C1 8.3 3.2 4.5 6.9 4.5c2.1 0 3.6 1.2 4.4 2.6h1.4c.8-1.4 2.3-2.6 4.4-2.6 3.7 0 5.9 3.8 4.4 7.2C19.5 16.4 12 21 12 21z"/></svg>',
-    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
-    mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'
+    pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   // Each letter of the branch name gets its own little tilt, so it looks hand-placed
@@ -255,34 +275,95 @@
   const b = list.find(x => x.slug === slug);
   const page = document.getElementById('page');
 
-  // Footer: every other branch, as quick links
-  const others = (current) => `
-    <h3>${current ? 'More Crazy Curry branches' : 'Pick a branch'}</h3>
-    <ul>${list.map(x => `<li><a href="branch.html?b=${x.slug}"${current && x.slug === current.slug ? ' aria-current="page"' : ''}>${esc(x.name)}</a></li>`).join('')}</ul>`;
+  // Every other branch, as a list. Hover or focus shows its photo; touch screens get a small one in the row
+  const others = cur => list.filter(x => x !== cur);
+  const more = cur => `
+      <section class="more">
+        <div class="wrap">
+          <h2>More Crazy Curry branches</h2>
+          <ul>${others(cur).map(x => `<li><a href="branch.html?b=${x.slug}"><img class="thumb" src="${esc(x.photo || 'img/rooster.webp')}" alt="" loading="lazy" width="1200" height="900"><b>${esc(x.name)}</b><small>${esc(x.city)}</small></a></li>`).join('')}</ul>
+        </div>
+        <div class="peek" aria-hidden="true"><div>${others(cur).map(x => `<img data-src="${esc(x.photo || 'img/rooster.webp')}" alt="">`).join('')}</div></div>
+      </section>`;
 
   // Franchise CTA: shared by the branch pages and the branch directory
   const f = window.FRANCHISE_CTA;
   const cta = (eyebrow, from) => {
     const fill = s => s.replace('{count}', list.length).replace('{branch}', encodeURIComponent(from));
     return `
-      <section class="s3 rays" id="franchise">
-        <div class="wrap">
-          <p class="fomo pop"><span>${esc(fill(eyebrow || f.eyebrow))}</span></p>
-          <div class="cta pop">
-            <span class="s-a" aria-hidden="true">Be your own boss!</span>
-            <img class="chili" src="img/star.svg" alt="">
-            <h2>${esc(f.header)}</h2>
-            <p class="sub">${esc(f.subline)}</p>
-            <ul class="perks">${f.perks.map(p => `<li>${ICONS[p.icon] || ''}${esc(p.text)}</li>`).join('')}</ul>
-            <div class="go">
-              <a class="btn btn-red" href="${esc(fill(f.button.href))}">${ICONS.mail} ${esc(f.button.label)}</a>
-              <a class="alt" href="${esc(f.secondary.href)}" target="_blank" rel="noopener">${esc(f.secondary.label)} →</a>
-            </div>
-            <span class="s-b" aria-hidden="true">Slots are limited</span>
+      <section class="s3" id="franchise">
+        <div class="wrap pop">
+          <p class="boss">${esc(fill(eyebrow || f.eyebrow))}</p>
+          <h2 class="say">${esc(f.header).replace(esc(f.emphasis), '<span class="key">$&</span>')}</h2>
+          <p class="sub">${esc(f.subline)}</p>
+          <div class="go">
+            <a class="btn btn-red" href="${esc(fill(f.button.href))}">${esc(f.button.label)}</a>
+            <a class="alt" href="${esc(f.secondary.href)}" target="_blank" rel="noopener">${esc(f.secondary.label)} →</a>
           </div>
         </div>
       </section>`;
   };
+
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Opening photo: full screen at the top, a rounded card (--p: 0 to 1) as you scroll
+  function shrink() {
+    const open = document.querySelector('.open'), stage = open.querySelector('.stage'), bar = document.querySelector('header');
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const top = bar.offsetHeight, pinned = innerWidth > 900;
+      open.style.setProperty('--bar', top + 'px');
+      const travel = pinned ? (open.offsetHeight - stage.offsetHeight) * .85 : open.querySelector('.photo').offsetHeight * .6;
+      const p = calm.matches ? 1 : Math.min(1, Math.max(0, (top - open.getBoundingClientRect().top) / travel));
+      open.style.setProperty('--p', p.toFixed(4));
+    };
+    const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    calm.addEventListener('change', ask);
+    draw();
+  }
+
+  // Branch list: one preview follows the pointer, or sits beside the row for keyboard users
+  function peek() {
+    const box = document.querySelector('.peek'), ul = document.querySelector('.more ul');
+    const links = [...ul.querySelectorAll('a')], pics = [...box.querySelectorAll('img')];
+    const near = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting || getComputedStyle(box).display === 'none') return;
+      pics.forEach(i => { i.src = i.dataset.src; }); near.disconnect();
+    }, { rootMargin: '600px' });
+    near.observe(ul);
+
+    let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+    const step = () => {
+      x += (tx - x) * .18; y += (ty - y) * .18;
+      const still = Math.abs(tx - x) + Math.abs(ty - y) < .5;
+      box.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      raf = still ? 0 : requestAnimationFrame(step);
+    };
+    const aim = (px, py) => {
+      const w = box.offsetWidth, h = box.offsetHeight, r = ul.getBoundingClientRect();
+      if (calm.matches) { px = r.left + r.width * .5; py = innerHeight / 2; }
+      const right = document.documentElement.clientWidth;
+      tx = Math.max(12, px + 28 + w > right - 12 ? px - 28 - w : px + 28);
+      ty = Math.min(innerHeight - h - 12, Math.max(80, py - h / 2));
+      if (calm.matches || !box.classList.contains('on')) { x = tx; y = ty; }
+      if (!raf) raf = requestAnimationFrame(step);
+    };
+    const show = i => { pics.forEach((p, n) => p.classList.toggle('on', n === i)); box.classList.add('on'); };
+    const hide = () => box.classList.remove('on');
+    links.forEach((a, i) => {
+      a.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { aim(e.clientX, e.clientY); show(i); } });
+      a.addEventListener('focus', () => {
+        if (!a.matches(':focus-visible')) return;
+        const r = a.getBoundingClientRect(); aim(r.left + r.width * .5, r.top + r.height / 2); show(i);
+      });
+      a.addEventListener('blur', hide);
+    });
+    ul.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') aim(e.clientX, e.clientY); });
+    ul.addEventListener('pointerleave', hide);
+  }
 
   if (!b) {
     // BRANCH DIRECTORY: branch.html with no (or an unknown) ?b=
@@ -320,7 +401,6 @@
         </div>
       </section>
       ${cta(null, 'Branches')}`;
-    document.getElementById('others').remove();
 
     const q = document.getElementById('q');
     const filter = () => {
@@ -334,52 +414,51 @@
     };
     q.addEventListener('input', filter); filter();
   } else {
-    const where = b.address || b.city;
+    const maps = `https://www.google.com/maps/search/${encodeURIComponent(b.map)}`;
     document.title = `Crazy Curry ${b.name} · ${b.city}`;
 
     page.innerHTML = `
       <!-- SECTION 1: opening photo + BRANCH NAME -->
-      <section class="s1 rays">
-        <div class="wrap">
+      <section class="s1 rays open">
+        <div class="stage">
+          ${b.photo
+            ? `<div class="photo"><img src="${esc(b.photo)}" alt="Crazy Curry ${esc(b.name)} branch" fetchpriority="high"${b.focus ? ` style="--focus:${esc(b.focus)}"` : ''}></div>`
+            : `<div class="photo placeholder"><img src="img/rooster.webp" alt=""><p>Opening photo coming soon</p></div>`}
           <a class="back" href="branch.html">← All branches</a>
-          <div class="photo-wrap pop">
-            <span class="sticker burst" aria-hidden="true">Now<br>open!</span>
-            ${b.photo
-              ? `<div class="photo"><img src="${esc(b.photo)}" alt="Grand opening of Crazy Curry ${esc(b.name)}" fetchpriority="high"></div>`
-              : `<div class="photo placeholder"><img src="img/rooster.webp" alt=""><p>Opening photo coming soon</p></div>`}
-            <span class="sticker tag" aria-hidden="true">#ChickItOut</span>
+          <span class="sticker burst" aria-hidden="true">Now<br>open!</span>
+          <span class="sticker tag" aria-hidden="true">#ChickItOut</span>
+          <div class="plate">
+            <h1${b.name.length > 18 ? ' class="long"' : ''} aria-label="${esc(b.name)}" style="--n:${b.name.length}">${wobble(b.name)}</h1>
+            <div class="city"><a class="btn btn-yellow btn-sm" href="${maps}" target="_blank" rel="noopener">Get directions</a></div>
           </div>
-          <h1 aria-label="${esc(b.name)}">${wobble(b.name)}</h1>
-          <div class="city"><span class="pill">${ICONS.pin} ${esc(b.city)}</span></div>
         </div>
       </section>
 
-      <!-- SECTION 2: BRANCH LOCATION + story -->
-      <section class="s2">
-        <img class="doodle d1" src="img/star.svg" alt="">
-        <img class="doodle d2" src="img/star.svg" alt="">
-        <div class="wrap pop">
-          <p class="eyebrow">📍 Find us at</p>
-          <h2>${esc(where)}</h2>
-          <p class="story">${b.story
-            ? esc(b.story)
-            : `Crazy Curry ${esc(b.name)} brings the first and original curry fried chicken to ${esc(b.city)}. Crispy outside, juicy inside and full of bold curry flavor. Come hungry, leave a little bit crazy. <span class="todo">Branch story: to write</span>`}</p>
-          <div class="actions">
-            <a class="btn btn-red" href="https://www.google.com/maps/search/${encodeURIComponent(b.map)}" target="_blank" rel="noopener">${ICONS.pin} Get directions</a>
-          </div>
-        </div>
-      </section>
+      <!-- OTHER BRANCHES -->
+      ${more(b)}
 
       <!-- SECTION 3: franchise CTA -->
       ${cta(b.eyebrow, b.name)}`;
-    document.getElementById('others').innerHTML = others(b);
+    shrink(); peek();
   }
 
-  // Pop sections in as they scroll into view
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-  }), { threshold: .15 });
-  document.querySelectorAll('.pop').forEach(el => io.observe(el));
+  // Rolling button labels (same as the home page). Icons stay still
+  document.querySelectorAll('.btn').forEach(btn => [...btn.childNodes].forEach(node => {
+    if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
+    const roll = document.createElement('span'), label = document.createElement('span');
+    roll.className = 'roll'; label.textContent = node.textContent.trim();
+    roll.append(label); node.replaceWith(roll);
+  }));
+
+  // Pop sections in as they scroll into view; the key word waits until its headline is on screen
+  const reveal = (sel, threshold) => {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold });
+    document.querySelectorAll(sel).forEach(el => io.observe(el));
+  };
+  reveal('.pop', .15);
+  reveal('.say', .9);
 </script>
 </body>
 </html>

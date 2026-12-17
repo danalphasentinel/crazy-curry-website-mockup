@@ -106,7 +106,7 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 - The real menu: item names, descriptions, prices (PHP)
 - Opening hours for all 14 branches
-- Branch opening photos and short stories (cards show "Photo soon" for now)
+- Branch short stories, and real photos for SM City Fairview, SM Center Imus, SM City Rosario and SM San Pedro (current images look like 3D renders)
 - Confirmation that TikTok is @crazycurryph
 - The original rooster mascot and vector logo files
 
@@ -163,6 +163,8 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-16 · Mack + Codex · Removed the tossed-chicken animation and restored the single stationary chicken-and-bucket cutout; ray origin remains behind the bucket. Not pushed yet; next: review the stationary hero composition.
 - 2026-12-16 · Mack + Codex · Applied the “See the collab” rolling-label animation to all buttons while preserving their existing colors, icons and destinations. Not pushed yet; next: review button hover and focus states.
 - 2026-12-17 · Dan + Claude · Newer Hero Build: hero headline on two lines, buttons closer to it on laptop. Branch `feat/newer-hero-build`, not pushed yet; next: Dan's next change.
+- 2026-12-17 · Dan + Claude · Added 14 branch photos (`img/branches/`, linked in `data/branches.js`), 4:3 photo frame in `branch.html`, and local branch links in Hero Section Option 2. Checked at 390 and 1280 px. Branch `feat/newer-hero-build`, not committed; next: Dan reviews.
+- 2026-12-17 · Dan + Claude · HOMEPAGE latest build 12-17: full-screen hero, Inigo video on scroll, new branch pages, Mack's About page (0d783a4) with links adjusted. Online for review: https://homepage-latest-build-12-17.vercel.app. Branch `feat/newer-hero-build`, committed, not pushed; next: Dan confirms 14 or 15 branches.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).
