@@ -211,6 +211,18 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-18 · Mack + Codex · Undid the #CHICKITOUT pill animation change on the branch-photo bolts and restored their prior 1.5-second crunch motion, keeping all positions unchanged. Verified locally.
 - 2026-12-18 · Mack + Codex · Applied the #CHICKITOUT pill’s eased nudge motion to both branch-photo bolts through alignment-safe keyframes, preserving their existing angles and positions. Verified locally.
 - 2026-12-18 · Mack + Codex · Hid both branch-photo bolts until the hero photo fully completes its scroll transition, then reveals them at the completed state. Verified locally.
+- 2026-12-18 · Mack + Codex · Added an About-page “Play with sound” button that unmutes and resumes the milestone video on demand. Verified locally.
+- 2026-12-18 · Mack + Codex · Standardized the homepage rolling-label button effect across every button on the branch directory, branch details, and About page. Verified locally.
+- 2026-12-18 · Mack + Codex · Fixed the dynamically generated “Franchise with us” button so it receives the same rolling-label effect after the branch CTA renders. Verified locally.
+- 2026-12-18 · Mack + Codex · Removed rotation from the Franchise and #ChickItOut hover treatments, keeping only level lift and scale. Verified locally.
+- 2026-12-18 · Mack + Codex · Removed the remaining CTA wiggle animation from Franchise with us buttons, keeping the hover treatment level. Verified locally.
+- 2026-12-18 · Mack + Codex · Fixed the About video sound button to retain the shared rolling-label animation after activation. Verified locally.
+- 2026-12-18 · Mack + Codex · Matched the About video sound button to the homepage video’s expanding play-pill interaction. Verified locally.
+- 2026-12-18 · Mack + Codex · Changed the inline Inigo video control to play sound in place and toggle to Mute without opening a second video modal. Verified locally.
+- 2026-12-18 · Mack + Codex · Updated homepage and About video controls with red circular volume icons that expand on hover to show Play with sound or Mute. Verified locally.
+- 2026-12-18 · Mack + Codex · Set both video controls to use the muted icon by default, switch to the volume icon while audible, and toggle their expanded labels between Play with sound and Mute. Verified locally.
+- 2026-12-18 · Mack + Codex · Kept both video controls Curry Red on hover so only the white icon and label interaction changes. Verified locally.
+- 2026-12-18 · Mack + Codex · Removed the homepage video card’s forced-open label so both video controls stay circular until hovered, including after full scroll. Verified locally.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).

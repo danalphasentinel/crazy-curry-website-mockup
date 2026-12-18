@@ -36,11 +36,20 @@
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer; transition: transform .25s var(--boing), background .2s; }
-  .btn:hover { transform: translateY(-3px) rotate(-2deg); }
+  .btn:hover { transform: translateY(-3px); }
   .btn svg { width: 1.15em; height: 1.15em; flex: none; }
   .btn-yellow { background: var(--yellow); color: var(--night); }
   .btn-red { background: var(--red); color: var(--white); box-shadow: 5px 5px 0 var(--deep); }
   .btn-sm { padding: .75rem 1.2rem; font-size: .92rem; }
+  .btn:has(.roll):hover { transform: none; }
+  .btn .roll { overflow: hidden; line-height: 1.5; margin-block: -.25em; white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn .roll span { display: block; text-shadow: 0 1.5em 0 currentColor; transition: transform 500ms cubic-bezier(.32, .72, 0, 1); }
+    .btn:focus-visible .roll span { transform: translateY(-100%); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover .roll span { transform: translateY(-100%); }
+  }
 
   /* Sunburst rays */
   .rays { position: relative; isolation: isolate; overflow: clip; }
@@ -50,7 +59,7 @@
   header { position: sticky; top: 0; z-index: 20; background: var(--red); box-shadow: 0 6px 18px -12px rgb(0 0 0 / .5); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .65rem; }
   .logo { display: inline-flex; background: var(--white); border-radius: 999px; padding: .55rem 1.2rem; transition: transform .3s var(--boing); }
-  .logo:hover { transform: rotate(-4deg) scale(1.05); }
+  .logo:hover { transform: scale(1.05); }
   .logo img { height: 30px; width: auto; }
   nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; font: 700 .95rem/1 var(--body); }
   nav a { text-decoration: none; color: var(--white); transition: color .2s; }
@@ -61,7 +70,16 @@
   .spread { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
   .origin h1 { font-size: clamp(2.6rem, 11.7vw, 5.5rem); margin-top: 1rem; }
   .origin h1 span { color: var(--red); }
-  .origin-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2rem; rotate: 0deg; box-shadow: .55rem .65rem var(--red); justify-self: center; background: var(--deep); }
+  .origin-media { position: relative; width: 100%; justify-self: center; }
+  .origin-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2rem; rotate: 0deg; box-shadow: .55rem .65rem var(--red); background: var(--deep); }
+  .sound-toggle { position: absolute; right: 1rem; bottom: 1rem; z-index: 1; display: flex; align-items: center; height: 3rem; padding: 0; border: 0; border-radius: 999px; background: var(--red); color: var(--white); font: 800 .92rem/1 var(--body); white-space: nowrap; cursor: pointer; transition: background .2s; }
+  .sound-toggle svg { width: 3rem; height: 1.2rem; fill: currentColor; flex: none; }
+  .sound-toggle .sound-icon { display: none; }
+  .sound-toggle .sound-icon-off { display: block; }
+  .sound-toggle.sound-on .sound-icon-off { display: none; }
+  .sound-toggle.sound-on .sound-icon-on { display: block; }
+  .sound-toggle .sound-label { max-width: 0; overflow: hidden; transition: max-width .4s var(--ease), padding .4s var(--ease); }
+  .sound-toggle:hover .sound-label, .sound-toggle:focus-visible .sound-label { max-width: 10rem; padding-right: 1.3rem; }
   .history { padding-block: clamp(3rem, 6vw, 5rem); background: var(--white); }
   .history > .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
   .history ol { list-style: none; margin: 0; padding: 2.4rem 0 0; display: grid; gap: 2rem; position: relative; }
@@ -109,8 +127,6 @@
   .perks svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--red); color: var(--yellow); flex: none; }
   .cta .go { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
   .cta .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; }
-  .cta .btn-red:hover { animation: wiggle .5s var(--ease); }
-  @keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
   .cta .alt { font: 700 .95rem/1 var(--body); color: var(--deep); }
   .cta .s-a, .cta .s-b { position: absolute; z-index: 2; font: 700 clamp(.9rem, 1.5vw, 1.15rem)/1 var(--head); text-transform: uppercase; padding: .65rem 1rem; border-radius: 12px; }
   .cta .s-a { top: -1.1rem; left: 6%; background: var(--red); color: var(--yellow); rotate: -9deg; }
@@ -181,9 +197,12 @@
         <span class="pill">Our story</span>
         <h1>It started<br>at a <span>weekend market</span></h1>
       </div>
-      <video class="origin-video" autoplay muted loop playsinline preload="auto" aria-label="Crazy Curry milestone video">
-        <source src="media/web/milestone.mp4" type="video/mp4">
-      </video>
+      <div class="origin-media">
+        <video class="origin-video" autoplay muted loop playsinline preload="auto" aria-label="Crazy Curry milestone video">
+          <source src="media/web/milestone.mp4" type="video/mp4">
+        </video>
+        <button class="sound-toggle" type="button" aria-pressed="false"><svg class="sound-icon sound-icon-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm12.5 3a3.5 3.5 0 0 0-2-3.16v6.32A3.5 3.5 0 0 0 15.5 12zm0-7v2.06A5.98 5.98 0 0 1 19.44 12a5.98 5.98 0 0 1-3.94 4.94V19A8 8 0 0 0 21.5 12 8 8 0 0 0 15.5 5z"/></svg><svg class="sound-icon sound-icon-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3zm13.5 1.09L15.09 11.5 17.59 14l-2.5 2.5 1.41 1.41 2.5-2.5 2.5 2.5 1.41-1.41-2.5-2.5 2.5-2.5L21.5 10.09l-2.5 2.5-2.5-2.5z"/></svg><span class="sound-label">Play with sound</span></button>
+      </div>
     </div>
   </section>
   <section class="history" aria-label="How Crazy Curry grew">
@@ -248,6 +267,37 @@
     <p class="legal">© 2026 Crazy Curry. Proudly Filipino.</p>
   </div>
 </footer>
+
+<script>
+  // Give every button the same rolling label interaction as the homepage.
+  document.querySelectorAll('.btn').forEach(button => {
+    if (button.querySelector('.roll')) return;
+    [...button.childNodes].forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
+      const roll = document.createElement('span');
+      roll.className = 'roll';
+      const label = document.createElement('span');
+      label.textContent = node.textContent.trim();
+      roll.append(label);
+      node.replaceWith(roll);
+    });
+  });
+
+  const originVideo = document.querySelector('.origin-video');
+  const soundToggle = document.querySelector('.sound-toggle');
+  const soundLabel = soundToggle?.querySelector('.sound-label');
+  soundToggle?.addEventListener('click', async () => {
+    const soundOn = originVideo.muted;
+    originVideo.muted = !soundOn;
+    originVideo.volume = soundOn ? 1 : 0;
+    soundToggle.classList.toggle('sound-on', soundOn);
+    soundToggle.setAttribute('aria-pressed', String(soundOn));
+    if (soundLabel) soundLabel.textContent = soundOn ? 'Mute' : 'Play with sound';
+    if (soundOn) {
+      try { await originVideo.play(); } catch { if (soundLabel) soundLabel.textContent = 'Play with sound'; }
+    }
+  });
+</script>
 
 </body>
 </html>
