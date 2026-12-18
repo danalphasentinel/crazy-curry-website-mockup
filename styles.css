@@ -250,7 +250,7 @@ h3 { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); font-weight: 800; letter-spac
 .branch a svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: translate .3s var(--ease-out); }
 .branch a:hover svg { translate: 3px -3px; }
 .empty { font-weight: 700; font-size: 1.2rem; }
-#branches > .wrap > .todo { margin-top: clamp(40px, 4vw, 64px); }
+#branches > .wrap > .row { margin-top: clamp(40px, 4vw, 64px); }
 
 /* ---------- 6 · Franchise ---------- */
 .split-franchise { align-items: start; }
@@ -312,9 +312,10 @@ h3 { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); font-weight: 800; letter-spac
   .bolt-hero-b { animation-delay: .95s; }
   .hero-logo img { animation: settle .9s var(--ease-out) both; }
 }
-@keyframes rise { from { translate: 0 14%; opacity: 0; } }
+/* Hero stays visible from the first frame: only position and size move */
+@keyframes rise { from { translate: 0 8%; } }
 @keyframes pop { from { scale: 0; } }
-@keyframes settle { from { scale: .96; opacity: 0; } }
+@keyframes settle { from { scale: .96; } }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {

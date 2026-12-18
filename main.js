@@ -86,9 +86,16 @@ const video = dialog?.querySelector('video');
 document.querySelectorAll('[data-video-open]').forEach(btn => btn.addEventListener('click', () => {
   if (!dialog) return;
   dialog.showModal();
-  video?.play().catch(() => {});
+  // If the dialog was closed while the video was still loading, stop it once it starts.
+  video?.play().then(() => { if (!dialog.open) video.pause(); }).catch(() => {});
 }));
-dialog?.addEventListener('close', () => video?.pause());
+// Pause whenever the dialog stops being open (Esc, close button, backdrop). Watching the
+// "open" attribute works even where the dialog "close" event is late or missing.
+if (dialog && video) {
+  new MutationObserver(() => { if (!dialog.open) video.pause(); })
+    .observe(dialog, { attributes: true, attributeFilter: ['open'] });
+  video.addEventListener('playing', () => { if (!dialog.open) video.pause(); });
+}
 dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
 
 // Footer year
