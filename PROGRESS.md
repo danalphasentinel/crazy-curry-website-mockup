@@ -6,7 +6,9 @@ Newest on top.
 
 ## 2026-12-18 · V2 home page, built from scratch
 
-🟢 Done (local preview only, not pushed, no public link yet)
+🟢 Done · Online at **https://crazy-curry-v2.vercel.app** · pushed to GitHub branch [`feat/v2-from-scratch`](https://github.com/danalphasentinel/crazy-curry-website-mockup/tree/feat/v2-from-scratch) (commit [267a888](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/267a888)).
+
+The link does not update by itself on a push yet. Vercel could not connect to the GitHub repo, so each update needs a manual redeploy.
 
 **First plan:** Dan sent 9 style frames (a zip). He wanted a fresh home page that follows them. [Plan](../../plans/2026-12-18-website-v2-from-scratch.md)
 
