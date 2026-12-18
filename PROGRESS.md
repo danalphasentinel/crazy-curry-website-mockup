@@ -6,7 +6,7 @@ Newest on top.
 
 ## 2026-12-18 · Home page rebuilt to match the style board
 
-🟢 Done (local only, branch `feat/v2-home-rebuild`, not pushed)
+🟢 Done · online at https://crazy-curry-v2.vercel.app · pushed to branch `feat/v2-home-rebuild`
 
 **First plan:** Dan approved the style board ("Looks right, rebuild"). The home page now follows it, and the layout clean-up plan is folded in. [Plan](../../plans/2026-12-18-v2-home-rebuild.md) · Previous: [Style reference board](#2026-12-18--style-reference-board)
 
@@ -30,7 +30,9 @@ Newest on top.
 
 **Checked:** desktop 1920, 1440 and 1280, tablet 1024 and 768, phone 375. No sideways scroll. The phone menu opens and closes. Menu links land below the bar. Branch search filters. The video opens and stops. No console errors.
 
-**Next:** Dan's OK, then push and update https://crazy-curry-v2.vercel.app.
+**Live:** Dan said yes, so it was pushed and the link updated on 18 Dec. Checked live with a fresh fetch: the new page, styles, photos and the board all load, and this log stays private (404).
+
+**Next:** the V2 Branch and About pages.
 
 ## 2026-12-18 · Style reference board
 
