@@ -114,6 +114,22 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 ## 8. Handoff log (newest first)
 
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
+- 2026-12-15 · Mack + Codex · Aligned the ambassador photo’s desktop right edge with the cards below. Verified at 901–1903 px and kept the phone spacing. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Saved the hero review checkpoint at 163e6b7 with laptop and phone comparisons in progress/2026-12-15. Updated feat/hero-proposal PR #4 for Dan to review.
+- 2026-12-15 · Mack + Codex · Added a dark gold shadow to the red hero letters using turmeric and ink. Checked phone and laptop previews. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Restored the original left-aligned desktop headline and centered mobile layout from 116e921, keeping the red flash and lowered buttons. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Verified localhost serves the restored hero from acff847 at 1246 px. No design changes needed. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Restored the gentler right-aligned headline and laptop screenshot from acff847. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Matched the stronger desktop headline taper to Mack’s red guides and kept the gentler mobile taper. Checked at 1246 px and refreshed the laptop screenshot. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Right-aligned the hero headline and tapered the lettering toward the photo. Checked 320–1440 px and refreshed phone and laptop screenshots. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Lowered both hero buttons to match the left inset at laptop widths. Checked 390–1440 px. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Added the red intro flash above the hero photo’s upper-right edge and refreshed 390 and 1280 px screenshots. Dan to review feat/hero-proposal (PR #4).
+- 2026-12-15 · Mack + Codex · Undid the shout treatment and restored the previous headline and screenshots (feat/hero-proposal, PR #4). Ready for review.
+- 2026-12-15 · Mack + Codex · Reused the 500 ms hero label roll on See the collab (feat/hero-proposal, PR #4). Ready for review.
+- 2026-12-15 · Mack + Codex · Matched the ambassador photo right gutter to the vertical frame (feat/hero-proposal, PR #4). Ready for review.
+- 2026-12-15 · Mack + Codex · Inset the ambassador copy and added matching dark space above and below the photo (feat/hero-proposal, PR #4). Checked phone and laptop layouts. Ready for review.
+- 2026-12-15 · Mack + Codex · Added a 500 ms label roll to both hero buttons (feat/hero-proposal, PR #4). Verified hover, keyboard focus and reduced motion. Ready for review.
+- 2026-12-15 · Mack + Codex · Balanced desktop headline and button spacing on feat/hero-proposal (PR #4). Rechecked phone and laptop layouts. Ready for review.
 
 - 2026-12-16 · Dan + Claude · Hero Section Option 2 moved into index.html for the live site. Web-size videos in media/web/; keep videos over 50 MB out of git. Next: confirm 14 or 15 branches (the milestone video says 15).
 - 2026-12-15 · Mack + Codex · Filled both flashes with Turmeric and restored white outlines. Verified at 390 and 1280 px. Dan to review feat/single-bite-intro (PR #6).
