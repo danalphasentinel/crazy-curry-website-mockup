@@ -4,6 +4,31 @@
 
 Newest on top.
 
+## 2026-12-18 · Style reference board
+
+🟢 Done (local only, branch `feat/v2-style-reference`, not pushed)
+
+**First plan:** Dan sent 3 things:
+- his logo lockups;
+- a page sketch with rounded section cards and a red final call to action;
+- a sharper team photo.
+
+He wanted one style board to follow, with the big logo over faded Crazy Curry photos in the hero. [Plan](../../plans/2026-12-18-v2-style-reference.md)
+
+**What changed:**
+- Before: the home page uses full-width colour blocks and a floating menu pill. [V2 hero](../../progress/2026-12-18/v2-hero-1440.webp)
+- After: a new board page, [style-reference.html](style-reference.html), shows the new direction.
+  - A solid black header bar.
+  - A hero card with the big logo over 8 faded photos.
+  - Every section is a rounded card with white gaps between them.
+  - A red closing card with a big yellow "CRAZY".
+  - The 3 logo lockups, the colours (draft), the type (Inter, to confirm), the buttons and 8 layout rules.
+- All words come from the V2 page. Nothing is invented.
+
+**Pictures:** [desktop](../../progress/2026-12-18/v2-style-reference-1440.png) · [phone](../../progress/2026-12-18/v2-style-reference-phone.png)
+
+**Next:** Dan reviews the board. Then the home page is rebuilt to match it.
+
 ## 2026-12-18 · V2 home page, built from scratch
 
 🟢 Done · Online at **https://crazy-curry-v2.vercel.app** · pushed to GitHub branch [`feat/v2-from-scratch`](https://github.com/danalphasentinel/crazy-curry-website-mockup/tree/feat/v2-from-scratch) (commit [267a888](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/267a888)).
