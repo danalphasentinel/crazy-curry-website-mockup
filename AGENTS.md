@@ -155,6 +155,62 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by 5px. No branch/PR yet.
 - 2026-12-16 · Mack + Codex · Reduced the spacing above “See our journey” by another 5px. No branch/PR yet.
 - 2026-12-16 · Mack + Codex · Added the shared save-progress workflow files and documented how contributors should save, commit and share project progress. Progress files are local until Mack approves the documentation commit and push.
+- 2026-12-18 · Mack + Codex · Synced the workspace to `origin/main` at the latest Hero Option 2 Live build on `feat/homepage-latest-build`; preserved the prior About-page edits in Git stash. Next: make new changes from this updated baseline.
+- 2026-12-18 · Mack + Codex · Pulled the exact deployed homepage build from `homepage-latest-build-12-17.vercel.app`, including its proposal hero, ambassador video card, About page, and missing image assets. Next: make edits from this deployed-build baseline.
+- 2026-12-18 · Mack + Codex · Removed the opaque ambassador-section background so the hero sunburst continues uninterrupted through the full video background. Verified the local page renders the collab section over the shared ray layer. Next: review the updated visual at phone and laptop widths.
+- 2026-12-18 · Mack + Codex · Fixed the remaining ray break by moving the shared `.hero-flow` wrapper below the entire ambassador/video section; the sunburst now covers the hero and video continuously without a cream/white gap. Verified the wrapper bounds locally. Next: review at phone and laptop widths.
+- 2026-12-18 · Mack + Codex · Changed the four franchise step cards to black with yellow headings and white copy, removing their red outline and drop shadow. Verified the computed card styles locally.
+- 2026-12-18 · Mack + Codex · Changed the four franchise step cards from black to Curry Red while keeping the outline and drop shadow removed.
+- 2026-12-18 · Mack + Codex · Changed the franchise step numbers to Turmeric Yellow circles with dark numbers.
+- 2026-12-18 · Mack + Codex · Reduced empty social/footer spacing and extended the footer divider across the viewport. Verified locally.
+- 2026-12-18 · Mack + Codex · Standardized the reference footer style across index, About, and branch pages: dark background, three-column layout, compact spacing, and full-width divider. Verified locally.
+- 2026-12-18 · Mack + Codex · Updated branch visuals: Pick a Branch now uses a yellow ray background, the franchise CTA is solid black without rays, and both corner star accents use the homepage bucket motion. Verified locally.
+- 2026-12-18 · Mack + Codex · Matched the Pick a Branch hero colors to the marked reference: red count pill, dark description text, and white search field with Curry Red shadow. Verified locally.
+- 2026-12-18 · Mack + Codex · Changed branch count badges to Curry Red, made directory cards Turmeric with no shadows, and added seamless opposing photo-card rows at 22s and 26s. Verified filtering and computed styles locally.
+- 2026-12-18 · Mack + Codex · Downloaded the deployed branch data, all 14 branch photos, and shared branch assets into the local workspace; restored the local franchise CTA fields and verified branch photos render locally.
+- 2026-12-18 · Mack + Codex · Removed both animated star accents from the branch franchise CTA and verified the local branch directory still renders correctly.
+- 2026-12-18 · Mack + Codex · Replaced the removed CTA stars with two animated red-and-white lightning-bolt accents matching the homepage crunch effect. Verified locally.
+- 2026-12-18 · Mack + Codex · Removed the visible gap in the lower photo row by adding a third seamless repeat and matched both opposing rows to the same 22-second speed. Verified track widths locally.
+- 2026-12-18 · Mack + Codex · Moved both CTA lightning effects farther outside the yellow card and horizontally flipped the lower-left effect to match the reference. Verified positions locally.
+- 2026-12-18 · Mack + Codex · Repositioned the CTA lightning effects to the reference layout: upper-right and lower-left, sitting on the card-edge positions outside the yellow card. Verified locally.
+- 2026-12-18 · Mack + Codex · Matched the CTA lightning effects to the reference line endpoints: upper-right and lower-left, straddling the card edges while keeping the guide marks out of the rendered page. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the CTA lightning effects to the full guide-line endpoints: fully outside the card at the upper-right and lower-left, with the lower effect flipped. Verified locally.
+- 2026-12-18 · Mack + Codex · Shifted the upper-right lightning effect 5px farther right and tilted it left, keeping its motion unchanged. Verified locally.
+- 2026-12-18 · Mack + Codex · Reduced the upper-right lightning effect tilt to a subtle 6° left while preserving the 5px right shift and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Reduced the lower-left lightning effect to a subtle 6° left tilt while preserving its horizontal flip, position, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Increased the lower-left lightning effect tilt to 12° left while preserving its horizontal flip, position, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Set the lower-left lightning effect to a 45° left tilt while preserving its horizontal flip, position, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Increased the lower-left lightning effect tilt by 15° to 60° left while preserving its horizontal flip, position, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Increased the lower-left lightning effect tilt by another 15° to 75° left while preserving its horizontal flip, position, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the lower-left lightning effect 7px farther left while preserving its 75° tilt, horizontal flip, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the lower-left lightning effect 4px up and 5px farther left while preserving its 75° tilt, horizontal flip, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the lower-left lightning effect another 5px up while preserving its horizontal position, 75° tilt, flip, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the lower-left lightning effect 10px down while preserving its horizontal position, 75° tilt, flip, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Straightened all branch cards and changed their photo frames to square 1:1 crops while preserving the drifting card rows. Verified locally.
+- 2026-12-18 · Mack + Codex · Changed every branch-detail hero background from red rays to the same Turmeric yellow ray treatment used across the site, with dark back-link text and red branch titles. Verified locally.
+- 2026-12-18 · Mack + Codex · Matched the live branch-detail structure: yellow branch hero, in-page “More Crazy Curry branches” section, shared franchise CTA, and the standardized three-column footer. Verified locally against the live SM Nagtahan page.
+- 2026-12-18 · Mack + Codex · Added the live branch-page scroll effect: the opening photo starts edge-to-edge and shrinks into a rounded branch card as the page scrolls, with responsive mobile behavior while retaining the yellow background and standardized footer. Verified locally.
+- 2026-12-18 · Mack + Codex · Matched the branch detail lower sections to the supplied references: simplified the yellow “More Crazy Curry branches” list and replaced the yellow “Own a piece” card with the dark “Yours could be next!” CTA while keeping the approved footer. Verified locally.
+- 2026-12-18 · Mack + Codex · Added the reference hover interaction to branch links: the yellow branch list now fades neighboring rows and shows the hovered branch photo in a floating preview. Verified locally.
+- 2026-12-18 · Mack + Codex · Kept the “More Crazy Curry branches” and “Yours could be next!” reference headings on one line with responsive sizing. Verified locally.
+- 2026-12-18 · Mack + Codex · Locked each branch-list row to one line, keeping the branch name left-aligned and city right-aligned to match the supplied reference. Verified locally.
+- 2026-12-18 · Mack + Codex · Corrected the branch-list CSS cascade so the reference section renders as a clean single-column list with one branch per divider row instead of a grid/card layout. Verified locally.
+- 2026-12-18 · Mack + Codex · Enlarged the “More Crazy Curry branches” heading while keeping it on one line. Verified locally.
+- 2026-12-18 · Mack + Codex · Fixed the branch-page sunburst visibility by placing the ray layer above the yellow background and the page content above the rays. This applies to the directory and every branch detail page. Verified locally.
+- 2026-12-18 · Mack + Codex · Replaced the non-rendering branch SVG mask with a CSS repeating-conic-gradient sunburst so the rays display reliably in browsers on the directory and every branch detail page. Verified locally.
+- 2026-12-18 · Mack + Codex · Restored the approved “Own a piece of the craziness” CTA on the main branch directory while keeping “Yours could be next!” on individual branch pages. Verified locally.
+- 2026-12-18 · Mack + Codex · Removed the individual branch-page “Now open!” animation and added matching animated red-and-white lightning effects to each branch hero photo. Verified locally.
+- 2026-12-18 · Mack + Codex · Matched the lower branch-photo lightning effect to the previously approved flipped 75° left angle. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the bottom branch-photo lightning effect 50px upward from the prior position while preserving its flipped 75° angle and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the bottom branch-photo lightning effect another 20px upward while preserving its flipped 75° angle and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the bottom branch-photo lightning effect 10px upward and 10px right while preserving its flipped 75° angle and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the bottom branch-photo lightning effect another 10px right while preserving its vertical position, flipped 75° angle, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the bottom branch-photo lightning effect 20px left while preserving its vertical position, flipped 75° angle, and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Moved the upper branch-photo lightning effect 15px upward while preserving its angle and animation. Verified locally.
+- 2026-12-18 · Mack + Codex · Matched both branch-photo bolt effects to the #CHICKITOUT pill’s 2.6-second eased nudge animation while preserving the lower bolt’s horizontal flip. Verified locally.
+- 2026-12-18 · Mack + Codex · Undid the #CHICKITOUT pill animation change on the branch-photo bolts and restored their prior 1.5-second crunch motion, keeping all positions unchanged. Verified locally.
+- 2026-12-18 · Mack + Codex · Applied the #CHICKITOUT pill’s eased nudge motion to both branch-photo bolts through alignment-safe keyframes, preserving their existing angles and positions. Verified locally.
+- 2026-12-18 · Mack + Codex · Hid both branch-photo bolts until the hero photo fully completes its scroll transition, then reveals them at the completed state. Verified locally.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).

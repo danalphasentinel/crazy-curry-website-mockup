@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>About us · Crazy Curry</title>
+<meta name="description" content="How Crazy Curry grew from a weekend market stall to curry fried chicken stores across Metro Manila and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/CrazyCurryBounce-Regular.otf" as="font" type="font/otf" crossorigin>
+<style>
+  /* Same brand system as index.html (branding draft v0.6) */
+  @font-face { font-family: "CCB"; src: url(fonts/CrazyCurryBounce-Regular.otf) format("opentype"); font-weight: 100 900; font-display: swap; }
+  :root {
+    --red: #CC3727; --yellow: #FAD108; --white: #FFFFFF; --deep: #A9231B; --night: #15111A;
+    --neon: #FF2E4D; --cream: #FFF6E3; --ink: #2A1A17; --ink-soft: #6B4A42; --muted: #D9CCD0;
+    --head: "CCB", "Chewy", system-ui, sans-serif;
+    --body: "Montserrat", Arial, sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1);
+    --boing: cubic-bezier(.34, 1.56, .64, 1);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 500 1.0625rem/1.65 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  ::selection { background: var(--yellow); color: var(--night); }
+  :focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; border-radius: 8px; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-underline-offset: .2em; }
+  p { margin: 0; }
+  .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .95; margin: 0; text-wrap: balance; }
+  .todo { display: inline-block; font: 800 .7rem/1 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--night); background: var(--yellow); padding: .4rem .6rem; border-radius: 6px; vertical-align: middle; }
+  .pill { display: inline-flex; align-items: center; gap: .5rem; font: 800 .8rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); background: var(--white); padding: .6rem 1rem; border-radius: 999px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer; transition: transform .25s var(--boing), background .2s; }
+  .btn:hover { transform: translateY(-3px) rotate(-2deg); }
+  .btn svg { width: 1.15em; height: 1.15em; flex: none; }
+  .btn-yellow { background: var(--yellow); color: var(--night); }
+  .btn-red { background: var(--red); color: var(--white); box-shadow: 5px 5px 0 var(--deep); }
+  .btn-sm { padding: .75rem 1.2rem; font-size: .92rem; }
+
+  /* Sunburst rays */
+  .rays { position: relative; isolation: isolate; overflow: clip; }
+  .rays::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: var(--rx, 50%); top: var(--ry, 50%); width: 6000px; height: 6000px; translate: -50% -50%; background: repeating-conic-gradient(from 0deg, var(--ray, rgb(255 255 255 / .08)) 0deg 7.5deg, transparent 7.5deg 15deg); }
+
+  /* ---------- NAVBAR (top) ---------- */
+  header { position: sticky; top: 0; z-index: 20; background: var(--red); box-shadow: 0 6px 18px -12px rgb(0 0 0 / .5); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .65rem; }
+  .logo { display: inline-flex; background: var(--white); border-radius: 999px; padding: .55rem 1.2rem; transition: transform .3s var(--boing); }
+  .logo:hover { transform: rotate(-4deg) scale(1.05); }
+  .logo img { height: 30px; width: auto; }
+  nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; font: 700 .95rem/1 var(--body); }
+  nav a { text-decoration: none; color: var(--white); transition: color .2s; }
+  nav a:hover, nav a[aria-current] { color: var(--yellow); }
+
+  /* Our story */
+  .origin { background: var(--yellow); color: var(--ink); --ray: rgb(255 255 255 / .2); --rx: 73%; --ry: 52%; }
+  .spread { display: grid; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .origin h1 { font-size: clamp(2.6rem, 11.7vw, 5.5rem); margin-top: 1rem; }
+  .origin h1 span { color: var(--red); }
+  .origin-video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 2rem; rotate: 0deg; box-shadow: .55rem .65rem var(--red); justify-self: center; background: var(--deep); }
+  .history { padding-block: clamp(3rem, 6vw, 5rem); background: var(--white); }
+  .history > .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+  .history ol { list-style: none; margin: 0; padding: 2.4rem 0 0; display: grid; gap: 2rem; position: relative; }
+  .history ol::before { content: ""; position: absolute; top: 11px; left: 0; right: 0; height: 3px; background: var(--red); border-radius: 3px; }
+  .history li { position: relative; }
+  .history li::before { content: ""; position: absolute; top: -2.4rem; left: 0; width: 25px; height: 25px; border-radius: 50%; background: var(--yellow); border: 4px solid var(--red); }
+  .history h2 { font-size: 1.6rem; color: var(--deep); margin-bottom: .75rem; }
+  .history li p { color: var(--ink-soft); font-size: 15px; opacity: .9; max-width: 34ch; }
+  .history a { display: inline-block; font-weight: 800; color: var(--deep); margin-top: .75rem; }
+  .history blockquote { margin: 3rem auto 0; text-align: center; font-weight: 700; max-width: 44ch; font-size: clamp(1.25rem, 2.5vw, 2rem); line-height: 1.4; }
+  .history blockquote strong { display: block; font: 700 clamp(2rem, 5vw, 4rem)/1 var(--head); color: var(--red); margin-bottom: 1rem; text-transform: uppercase; }
+  .campaign { background: var(--yellow); }
+  .campaign h2 { font-size: clamp(2.4rem, 5vw, 4rem); margin-top: .65rem; color: var(--red); }
+  .campaign img { width: 100%; border-radius: 1.5rem; }
+  /* Social CTA and footer format from Hero Section Option 2 */
+  #social { background: var(--night); color: var(--white); text-align: center; padding-block: clamp(3rem, 6vw, 4.5rem); }
+  .neon { font: 700 clamp(2.6rem, 7.5vw, 5.8rem)/1.1 var(--head); text-transform: uppercase; color: var(--yellow); margin: 0 0 1.25rem; }
+  #social .lede { color: var(--muted); margin: 0 auto 2rem; max-width: 60ch; }
+  .social-cta-links { display: flex; justify-content: center; gap: .75rem; flex-wrap: wrap; }
+  .social-cta-links .btn { min-width: 124px; }
+  .social-cta-links .btn-red { box-shadow: none; }
+  footer { background: var(--night); color: var(--muted); padding-block: 2.5rem 2rem; border-top: 1px solid rgb(255 255 255 / .08); font-size: .95rem; }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+  .foot .logo { margin-bottom: 1rem; }
+  .foot h4 { font: 700 1.1rem/1 var(--head); text-transform: uppercase; color: var(--yellow); margin: 0 0 .9rem; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--yellow); }
+  .legal { position: relative; margin-top: 2rem; padding-top: 1.25rem; border-top: 0; font-size: .85rem; }
+  .legal::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; border-top: 1px solid rgb(255 255 255 / .08); transform: translateX(-50%); }
+  @media (min-width: 901px) {
+    .spread { grid-template-columns: .9fr 1.3fr; gap: 3rem; }
+    .origin h1 { font-size: min(6.3vw, 5rem); }
+    .history ol { grid-template-columns: repeat(3,1fr); }
+  }
+  /* ---------- SECTION 3: franchise CTA ---------- */
+  .s3 { background: var(--yellow); color: var(--ink); padding-block: clamp(4rem, 9vw, 6.5rem); --ray: rgb(255 255 255 / .2); --rx: 90%; --ry: 8%; }
+  .cta { position: relative; margin: 1.8rem auto 0; max-width: 900px; background: var(--white); color: var(--ink); border-radius: 48px; padding: clamp(2.2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); text-align: center; rotate: -1deg; box-shadow: 12px 12px 0 var(--red); }
+  .cta h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); color: var(--red); }
+  .cta .sub { margin: 1rem auto 0; max-width: 44ch; font-weight: 600; color: var(--ink); }
+  .perks { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: .7rem; }
+  .perks li { display: inline-flex; align-items: center; gap: .55rem; background: var(--white); color: var(--deep); font: 800 .9rem/1 var(--body); padding: .7rem 1.1rem .7rem .7rem; border-radius: 999px; }
+  .perks li:nth-child(2) { rotate: 2deg; }
+  .perks li:nth-child(3) { rotate: -2deg; }
+  .perks svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--red); color: var(--yellow); flex: none; }
+  .cta .go { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+  .cta .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; }
+  .cta .btn-red:hover { animation: wiggle .5s var(--ease); }
+  @keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
+  .cta .alt { font: 700 .95rem/1 var(--body); color: var(--deep); }
+  .cta .s-a, .cta .s-b { position: absolute; z-index: 2; font: 700 clamp(.9rem, 1.5vw, 1.15rem)/1 var(--head); text-transform: uppercase; padding: .65rem 1rem; border-radius: 12px; }
+  .cta .s-a { top: -1.1rem; left: 6%; background: var(--red); color: var(--yellow); rotate: -9deg; }
+  .cta .s-b { right: 4%; bottom: -1.1rem; background: var(--night); color: var(--yellow); rotate: 6deg; }
+  .cta .chili { position: absolute; width: clamp(60px, 9vw, 96px); right: -2.2rem; top: -2.4rem; rotate: 18deg; }
+
+  /* ---------- NAVBAR (bottom) / footer ---------- */
+  footer { background: var(--night); color: var(--muted); padding-block: 2.5rem 2rem; border-top: 1px solid rgb(255 255 255 / .08); font-size: .95rem; }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+  .foot .logo { margin-bottom: 1rem; }
+  .foot h4 { font: 700 1.1rem/1 var(--head); text-transform: uppercase; color: var(--yellow); margin: 0 0 .9rem; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--yellow); }
+  .others { margin-top: 2.5rem; padding-top: 1.8rem; border-top: 2px solid rgb(255 255 255 / .18); }
+  .others h3 { font-size: 1.3rem; color: var(--yellow); margin-bottom: 1rem; }
+  .others ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .others a { display: inline-block; text-decoration: none; font: 700 .85rem/1 var(--body); background: var(--deep); color: var(--white); padding: .6rem .9rem; border-radius: 999px; transition: background .2s, color .2s, transform .25s var(--boing); }
+  .others a:hover { background: var(--yellow); color: var(--night); transform: rotate(-3deg); }
+  .others a[aria-current] { background: var(--yellow); color: var(--night); }
+  .legal { position: relative; margin-top: 2rem; padding-top: 1.25rem; border-top: 0; font-size: .85rem; }
+  .legal::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; border-top: 1px solid rgb(255 255 255 / .08); transform: translateX(-50%); }
+
+  @media (max-width: 900px) {
+    nav.main, .bar > .btn { display: none; }
+    .cta { border-radius: 32px; rotate: 0deg; }
+    .cta .chili { right: -.6rem; }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .foot > :first-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 600px) {
+    .origin { --rx: 72%; --ry: 62%; }
+    .history ol { padding-top: 0; padding-left: 3rem; }
+    .history ol::before { top: 0; bottom: 0; left: 11px; right: auto; width: 3px; height: auto; }
+    .history li { padding: 0; }
+    .history li::before { top: 0; left: -3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html?intro" aria-label="Crazy Curry home">
+      <img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo">
+    </a>
+    <nav class="main" aria-label="Main">
+      <ul>
+        <li><a href="index.html#food">Menu</a></li>
+        <li><a href="branch.html">Branches</a></li>
+        <li><a href="index.html#franchise">Franchise</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="index.html#careers">Careers</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-yellow btn-sm" href="index.html#franchise">Franchise with us</a>
+  </div>
+</header>
+
+<main id="page">
+  <section class="origin rays">
+    <div class="wrap spread">
+      <div>
+        <span class="pill">Our story</span>
+        <h1>It started<br>at a <span>weekend market</span></h1>
+      </div>
+      <video class="origin-video" autoplay muted loop playsinline preload="auto" aria-label="Crazy Curry milestone video">
+        <source src="media/web/milestone.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+  <section class="history" aria-label="How Crazy Curry grew">
+    <div class="wrap">
+      <ol>
+      <li>
+        <h2>Late 2023</h2>
+        <p>We set up a small weekend market stall to see what people thought of curry fried chicken. The response was overwhelming.</p>
+      </li>
+      <li>
+        <h2>Late 2024</h2>
+        <p>We opened our first permanent stores with recipes we’d tested and quality ingredients.</p>
+      </li>
+      <li>
+        <h2>Today</h2>
+        <p>14 branches across Metro Manila and beyond, plus a food truck. Our goal is to become the world’s leading curry fried chicken brand.</p>
+        <a href="branch.html">Find a branch →</a>
+      </li>
+      </ol>
+      <blockquote><strong>We took our time.</strong> We studied our products, our operations and the market, so we could build a brand that lasts, not just sell a franchise.</blockquote>
+    </div>
+  </section>
+  <section id="social">
+    <div class="wrap">
+      <p class="neon">Join the Curry Revolution!</p>
+      <p class="lede">New branches, new drops and deals. Follow us and tag your food buddy. #ChickItOut</p>
+      <div class="social-cta-links">
+        <a class="btn btn-yellow" href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener">Facebook</a>
+        <a class="btn btn-red" href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-red" href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- NAVBAR (bottom) -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="logo" href="index.html?intro" aria-label="Crazy Curry home"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
+        <p>The first and original curry fried chicken.<br>112B N. Domingo St., Quezon City</p>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href="mailto:franchise@crazycurryph.com">franchise@crazycurryph.com</a></li>
+          <li><a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></li>
+          <li><a href="mailto:crazycurrycareers@gmail.com">crazycurrycareers@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="branch.html">Branches</a></li>
+          <li><a href="index.html#franchise">Franchise</a></li>
+          <li><a href="index.html#careers">Careers</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Crazy Curry. Proudly Filipino.</p>
+  </div>
+</footer>
+
+</body>
+</html>
