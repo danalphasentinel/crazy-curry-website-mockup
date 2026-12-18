@@ -13,58 +13,10 @@
   <link rel="preload" as="image" href="img/bucket-cutout.webp">
   <script>document.documentElement.classList.add('js')</script>
   <style>
-    /* Style reference board. Shared look (colours, buttons, bolts, tilts) comes from styles.css.
+    /* Style reference board. The look itself (tokens, header bar, hero card, cards, red card, footer)
+       lives in styles.css and is shared with the home page. Only the spec blocks are styled here.
        Colours are DRAFT. Inter is TO CONFIRM. */
-    :root {
-      --white: #FFFFFF;
-      /* Spacing scale: use only these steps */
-      --s1: 8px; --s2: 12px; --s3: 16px; --s4: 24px; --s5: 32px; --s6: 48px; --s7: 72px; --s8: 112px;
-      --gap: clamp(12px, 1.4vw, 20px);          /* white space between cards */
-      --card-r: clamp(24px, 2.8vw, 40px);       /* card corners */
-      --inner: 1360px;                          /* one content width for everything */
-      --bar-h: 76px;
-    }
-    body { background: var(--white); color: var(--ink); }
-    ::selection { background: var(--yellow); color: var(--black); }
-
-    .inner { width: 100%; max-width: var(--inner); margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 72px); }
-
-    /* Header bar (sketch: solid black, logo left, yellow links right) */
-    .bar-head { position: sticky; top: 0; z-index: 40; background: var(--black); color: var(--yellow); }
-    .bar-head .inner { height: var(--bar-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s4); }
-    .bar-head .brand img { width: clamp(132px, 12vw, 176px); }
-    .bar-nav { display: flex; align-items: center; gap: var(--s2); }
-    .bar-nav ul { display: flex; gap: var(--s1); }
-    .bar-nav ul a { display: block; padding: 10px 12px; font-weight: 500; text-decoration: none; border-radius: 999px; transition: color .2s, background-color .2s; }
-    .bar-nav ul a:hover { background: rgb(250 209 8 / .14); }
-    .bar-head :focus-visible { outline-color: var(--yellow); }
-
-    /* Cards with white gaps */
-    .sheet { margin-inline: var(--gap); border-radius: var(--card-r); overflow: clip; position: relative; }
-    .sheet + .sheet, .sheet + .spec, .spec + .sheet { margin-top: var(--gap); }
-    main { padding-block: var(--gap); }
-
-    /* Hero card: big logo over faded Crazy Curry photos */
-    .ref-hero {
-      background: var(--black); color: var(--yellow); isolation: isolate;
-      min-height: min(calc(100svh - var(--bar-h) - 2 * var(--gap)), 880px);
-      display: grid; align-items: center; padding-block: var(--s7);
-    }
-    .ref-photos {
-      position: absolute; inset: 0; z-index: -2;
-      display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6px;
-      opacity: .2;
-    }
-    .ref-photos img { width: 100%; height: 100%; object-fit: cover; }
-    .ref-hero::before {
-      /* keeps the logo side crisp; photos stay visible at the edges */
-      content: ""; position: absolute; inset: 0; z-index: -1;
-      background:
-        radial-gradient(ellipse 55% 70% at 33% 50%, rgb(0 0 0 / .78), rgb(0 0 0 / 0) 72%),
-        linear-gradient(to top, rgb(0 0 0 / .55), rgb(0 0 0 / 0) 35%);
-    }
-    .ref-hero .hero-inner { max-width: var(--inner); padding-inline: clamp(20px, 4.5vw, 72px); }
-    .ref-hero .hero-bucket img { max-height: 70svh; }
+    .sheet + .spec, .spec + .sheet { margin-top: var(--gap); }
 
     /* Spec blocks on white */
     .spec { padding-block: var(--s7); }
@@ -92,77 +44,27 @@
     .type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s4); align-items: baseline; padding-bottom: var(--s5); border-bottom: 1px solid #ece7df; }
     .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .type-row small { font-size: .88rem; color: #555; }
-    .t-h1 { font-size: clamp(2.5rem, 1.3rem + 4.6vw, 6rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; color: var(--black); text-wrap: balance; }
+    .t-h1 { font-size: clamp(2.5rem, 1.3rem + 4.2vw, 5.5rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; color: var(--black); text-wrap: balance; }
     .t-h3 { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
-    .t-lede { font-size: clamp(1.15rem, .95rem + .8vw, 1.75rem); line-height: 1.4; letter-spacing: -.01em; max-width: 34ch; }
+    .t-lede { font-size: clamp(1.15rem, .95rem + .8vw, 1.65rem); line-height: 1.4; letter-spacing: -.01em; max-width: 34ch; }
 
     .btn-rows { display: grid; gap: var(--s3); }
     .btn-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: var(--s4); border-radius: var(--card-r); }
     .btn-row.dark { background: var(--black); }
     .btn-row.light { background: #f6f3ee; }
 
-    /* Example section cards (same content width as everything else) */
-    .ref-split {
-      max-width: var(--inner); margin-inline: auto; padding-inline: clamp(20px, 4.5vw, 72px);
-      display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
-      gap: clamp(40px, 6vw, 112px); align-items: center;
-    }
-    .sheet.tile { padding-block: var(--s8); }
-    .ref-split .lede + .row { margin-top: var(--s5); }
-    .sheet .logo-pill { margin-bottom: var(--s4); }
-    .logo-pill-black { background: var(--black); }
-    .todo { opacity: .7; font-size: .8rem; }
-
-    /* Red final CTA */
-    .ref-cta { background: var(--red); color: var(--yellow); text-align: center; padding-block: var(--s8); }
-    .ref-cta .inner { display: grid; justify-items: center; }
-    .ref-cta .crazy { width: clamp(240px, 36vw, 520px); }
-    .ref-cta h2 { margin-top: var(--s4); font-size: clamp(2.2rem, 1.2rem + 3.6vw, 5rem); text-transform: uppercase; letter-spacing: -.03em; }
-    .ref-cta p { margin-top: var(--s3); color: var(--white); max-width: 40ch; }
-    .ref-cta .row { justify-content: center; margin-top: var(--s5); }
-    .ref-cta :focus-visible { outline-color: var(--yellow); }
-
     .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s6); }
     .rules li { padding-top: var(--s3); border-top: 2px solid var(--black); }
     .rules b { display: block; font-weight: 800; letter-spacing: -.01em; }
     .rules p { color: #3a3a3a; margin-top: 2px; }
 
-    /* Footer bar */
-    .bar-foot { background: var(--black); color: var(--cream); margin-top: var(--gap); }
-    .bar-foot .inner { min-height: 96px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); padding-block: var(--s4); }
-    .bar-foot img { width: 168px; }
-    .bar-foot ul { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); }
-    .bar-foot a { text-decoration: none; }
-    .bar-foot a:hover { color: var(--yellow); }
-    .bar-foot small { opacity: .7; }
-    .bar-foot :focus-visible { outline-color: var(--yellow); }
-
-    @media (max-width: 1080px) {
-      .bar-nav ul { display: none; }
-      .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
+    @media (max-width: 1080px) { .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     @media (max-width: 860px) {
-      :root { --bar-h: 64px; }
-      .ref-hero { min-height: auto; padding-block: var(--s6); }
-      .ref-photos { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); }
-      .ref-hero::before { background: linear-gradient(to bottom, rgb(0 0 0 / .7), rgb(0 0 0 / .35) 55%, rgb(0 0 0 / .6)); }
-      .ref-hero .hero-inner { grid-template-columns: 1fr; }
-      .ref-hero .hero-bucket { margin: var(--s1) auto 0; width: min(78%, 420px); }
-      .ref-hero .hero-bucket img { max-height: none; }
-      .ref-split { grid-template-columns: 1fr; }
-      .ref-split > .card { max-width: 560px; width: 100%; margin-inline: auto; padding-inline: 4%; }
-      .ref-split > .card { order: -1; }           /* phone: photo first, then words */
-      .sheet.tile, .ref-cta { padding-block: var(--s7); }
       .lockups { grid-template-columns: 1fr; }
       .type-row { grid-template-columns: 1fr; gap: var(--s1); }
       .rules { grid-template-columns: 1fr; }
     }
-    @media (max-width: 520px) {
-      .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .ref-hero .hero-actions .btn { flex: 1 1 100%; justify-content: center; }
-      .bolt { width: 72px; }
-      .bar-head .btn-sm { padding: 0 1em; }
-    }
+    @media (max-width: 520px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   </style>
 </head>
 <body>
@@ -175,11 +77,15 @@
 </svg>
 
 <!-- 1 · Header bar -->
-<header class="bar-head">
+<header class="site-head">
   <div class="inner">
-    <a class="brand" href="index.html" aria-label="Crazy Curry home page"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt=""></a>
-    <nav class="bar-nav" aria-label="Main">
-      <ul>
+    <a class="head-logo" href="index.html" aria-label="Crazy Curry home page"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt=""></a>
+    <nav class="head-nav" aria-label="Main">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <span>Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <ul id="menu" data-menu>
         <li><a href="index.html#food">Food</a></li>
         <li><a href="index.html#story">Our story</a></li>
         <li><a href="index.html#branches">Branches</a></li>
@@ -194,8 +100,8 @@
 <main>
 
   <!-- 2 · Hero card: big logo over faded photos -->
-  <section class="sheet ref-hero" aria-label="Hero">
-    <div class="ref-photos" aria-hidden="true">
+  <section class="sheet hero" aria-label="Hero">
+    <div class="hero-photos" aria-hidden="true">
       <img src="img/team-store.webp" alt="">
       <img src="img/food-spread.webp" alt="" style="object-position: 50% 40%">
       <img src="img/branches/legarda-place.webp" alt="">
@@ -287,7 +193,7 @@
 
   <!-- 6 · Yellow section card (logo pill, black heading, photo tilted right, black bolt) -->
   <section class="sheet tile tile-yellow" aria-label="Yellow section example">
-    <div class="ref-split">
+    <div class="split">
       <div>
         <span class="logo-pill logo-pill-black"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt="Crazy Curry"></span>
         <h2>A modern flavor, made for the Filipino taste.</h2>
@@ -303,7 +209,7 @@
 
   <!-- 7 · Cream section card (red heading, photo tilted left, red bolt) -->
   <section class="sheet tile tile-cream" aria-label="Cream section example">
-    <div class="ref-split">
+    <div class="split">
       <div>
         <h2>From a weekend market stall to 14 branches.</h2>
         <p class="lede">We took our time. We studied our products, our operations and the market, so we could build a brand that lasts, not just sell a franchise.</p>
@@ -318,7 +224,7 @@
 
   <!-- 8 · Black section card (red logo pill, yellow heading, straight photo) -->
   <section class="sheet tile tile-black" aria-label="Black section example">
-    <div class="ref-split">
+    <div class="split">
       <div>
         <span class="logo-pill logo-pill-red"><img src="img/logo-white.svg" width="1675" height="506" alt="Crazy Curry"></span>
         <h2>Inigo Pascual</h2>
@@ -332,15 +238,16 @@
   </section>
 
   <!-- 9 · Red final call to action -->
-  <section class="sheet ref-cta" aria-label="Final call to action">
+  <section class="sheet cta" aria-labelledby="cta-title">
     <div class="inner">
-      <img class="crazy" src="img/logo-crazy.svg" width="812" height="384" alt="Crazy">
-      <h2>Find your nearest Crazy Curry.</h2>
-      <p>Every branch serves the same bold curry flavor, fast and with heart.</p>
-      <div class="row">
-        <a class="btn btn-yellow" href="index.html#branches"><span class="roll">Find a branch</span></a>
-        <a class="btn btn-black" href="index.html#franchise"><span class="roll">Franchise with us</span></a>
-      </div>
+      <img class="crazy" src="img/logo-crazy.svg" width="812" height="384" alt="">
+      <h2 id="cta-title">Join the Curry Revolution!</h2>
+      <p>New branches, new drops and deals. Follow us and tag your food buddy.</p>
+      <ul class="row">
+        <li><a class="btn btn-yellow" href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="Facebook">Facebook</span></a></li>
+        <li><a class="btn btn-black" href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="Instagram">Instagram</span></a></li>
+        <li><a class="btn btn-black" href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="TikTok">TikTok</span></a></li>
+      </ul>
     </div>
   </section>
 
@@ -365,16 +272,43 @@
 </main>
 
 <!-- 11 · Footer bar -->
-<footer class="bar-foot">
+<footer class="foot">
   <div class="inner">
-    <img src="img/logo-yellow-red.svg" width="1675" height="506" alt="Crazy Curry">
-    <ul>
-      <li><a href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener">Facebook</a></li>
-      <li><a href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener">TikTok</a></li>
-      <li><a href="index.html">Home page</a></li>
-    </ul>
-    <small>© <span data-year>2026</span> Crazy Curry. Proudly Filipino.</small>
+    <div class="foot-grid">
+      <div>
+        <span class="logo-pill logo-pill-yellow"><img src="img/logo-black-red.svg" width="1675" height="506" alt="Crazy Curry"></span>
+        <p>The first and original curry-fried chicken.<br>112B N. Domingo St., Quezon City</p>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href="mailto:franchise@crazycurryph.com">franchise@crazycurryph.com</a></li>
+          <li><a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></li>
+          <li><a href="mailto:crazycurrycareers@gmail.com">crazycurrycareers@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="index.html#branches">Branches</a></li>
+          <li><a href="index.html#franchise">Franchise</a></li>
+          <li><a href="index.html#careers">Careers</a></li>
+          <li><a href="index.html#story">Our story</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p class="legal">© <span data-year>2026</span> Crazy Curry. Proudly Filipino.</p>
+      <img class="chick" src="img/chick-it-out.png" width="585" height="341" alt="#ChickItOut">
+    </div>
   </div>
 </footer>
 

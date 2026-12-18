@@ -10,15 +10,6 @@ document.querySelectorAll('.roll').forEach(roll => {
   roll.append(inner);
 });
 
-// Header: show the logo pill once the big hero logo has scrolled away.
-const head = document.querySelector('[data-head]');
-const hero = document.querySelector('[data-hero]');
-if (head && hero && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([entry]) => {
-    head.classList.toggle('past-hero', !entry.isIntersecting);
-  }, { rootMargin: '-30% 0px 0px 0px' }).observe(hero);
-}
-
 // Phone menu
 const menuBtn = document.querySelector('[data-menu-btn]');
 const menu = document.querySelector('[data-menu]');

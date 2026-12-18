@@ -4,6 +4,34 @@
 
 Newest on top.
 
+## 2026-12-18 · Home page rebuilt to match the style board
+
+🟢 Done (local only, branch `feat/v2-home-rebuild`, not pushed)
+
+**First plan:** Dan approved the style board ("Looks right, rebuild"). The home page now follows it, and the layout clean-up plan is folded in. [Plan](../../plans/2026-12-18-v2-home-rebuild.md) · Previous: [Style reference board](#2026-12-18--style-reference-board)
+
+**What changed:**
+- Before: full-width colour blocks, a floating menu pill, edges that didn't line up. [Before](../../progress/2026-12-18/v2-home-rebuild-before-1440.webp)
+- After: [desktop](../../progress/2026-12-18/v2-home-rebuild-after-1440.webp) · [phone](../../progress/2026-12-18/v2-home-rebuild-after-phone.webp)
+  - A solid black header bar, with the logo always showing.
+  - The hero is a card with the big logo over 8 faded Crazy Curry photos.
+  - Every section is a rounded card with white gaps.
+  - Words and photos line up on the same edges everywhere, header and footer included.
+  - One spacing scale for the whole page.
+  - Food: words and photo side by side, then a row of 3 (Franchise-ready · Homegrown · the customer quote).
+  - Franchise: the 3 reasons in a row, a smaller mascot, and 4 numbered steps joined by a line.
+  - A red closing card with a big yellow "CRAZY", "Join the Curry Revolution!" and the social buttons.
+  - A simpler black footer, with the same address, emails and links.
+  - On phones the photo comes before the words.
+  - "To confirm" tags all look the same and sit under the text.
+  - Careers uses the sharper team photo.
+- Same words, photos and section order. Nothing invented. Colours draft, Inter to confirm.
+- The board now uses the same shared styles as the home page. [Board picture](../../progress/2026-12-18/v2-style-reference-1440.webp)
+
+**Checked:** desktop 1440 and 1280, tablet, phone 375. No sideways scroll. The phone menu opens and closes. Menu links land below the bar. Branch search filters. The video opens and stops. No console errors.
+
+**Next:** Dan's OK, then push and update https://crazy-curry-v2.vercel.app.
+
 ## 2026-12-18 · Style reference board
 
 🟢 Done (local only, branch `feat/v2-style-reference`, not pushed)
