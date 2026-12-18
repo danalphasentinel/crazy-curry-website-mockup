@@ -11,7 +11,7 @@ Newest on top.
 **First plan:** Dan approved the style board ("Looks right, rebuild"). The home page now follows it, and the layout clean-up plan is folded in. [Plan](../../plans/2026-12-18-v2-home-rebuild.md) · Previous: [Style reference board](#2026-12-18--style-reference-board)
 
 **What changed:**
-- Before: full-width colour blocks, a floating menu pill, edges that didn't line up. [Before](../../progress/2026-12-18/v2-home-rebuild-before-1440.webp)
+- Before: full-width colour blocks, a floating menu pill, edges that didn't line up. [Before, full page](../../progress/2026-12-18/v2-home-rebuild-before-full-1440.webp) · [before, top](../../progress/2026-12-18/v2-home-rebuild-before-1440.webp)
 - After: [desktop](../../progress/2026-12-18/v2-home-rebuild-after-1440.webp) · [phone](../../progress/2026-12-18/v2-home-rebuild-after-phone.webp)
   - A solid black header bar, with the logo always showing.
   - The hero is a card with the big logo over 8 faded Crazy Curry photos.
@@ -26,9 +26,9 @@ Newest on top.
   - "To confirm" tags all look the same and sit under the text.
   - Careers uses the sharper team photo.
 - Same words, photos and section order. Nothing invented. Colours draft, Inter to confirm.
-- The board now uses the same shared styles as the home page. [Board picture](../../progress/2026-12-18/v2-style-reference-1440.webp)
+- The board now uses the same shared styles as the home page. Its red card now shows the home page's "Join the Curry Revolution!" text. The version Dan approved is saved in commit 1b11173. [Board picture, updated](../../progress/2026-12-18/v2-style-reference-1440.webp) (the board's phone picture is from before this change)
 
-**Checked:** desktop 1440 and 1280, tablet, phone 375. No sideways scroll. The phone menu opens and closes. Menu links land below the bar. Branch search filters. The video opens and stops. No console errors.
+**Checked:** desktop 1920, 1440 and 1280, tablet 1024 and 768, phone 375. No sideways scroll. The phone menu opens and closes. Menu links land below the bar. Branch search filters. The video opens and stops. No console errors.
 
 **Next:** Dan's OK, then push and update https://crazy-curry-v2.vercel.app.
 
