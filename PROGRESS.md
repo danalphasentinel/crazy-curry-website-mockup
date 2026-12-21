@@ -6,7 +6,7 @@ Newest on top.
 
 ## 2026-12-21 · The two builds are merged into V2
 
-🟢 Done on this PC · branch `feat/v2-seven-pages` · ⚪ not pushed, not online
+🟢 Done and online: https://crazy-curry-v2.vercel.app · branch `feat/v2-seven-pages` · commits: [before](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/046c258) · [after](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/58faedc)
 
 **First plan:** two websites looked alike. Dan said "merge but use the font of the other build". [Plan](../../plans/2026-12-21-merge-builds.md) · Previous: [Six of the 7 pages](#2026-12-21--six-of-the-7-pages-are-built)
 
@@ -19,11 +19,13 @@ Newest on top.
 
 **Checked:** 24 click and keyboard tests, and 6 pages from 320 to 1920 px. Nothing cut off, no errors.
 
-**Next:** Dan's review, then push and update https://crazy-curry-v2.vercel.app after his OK.
+**Live check:** all 6 pages open, match this PC, and pass the same 24 tests on the live link.
+
+**Next:** client feedback, and the Menu page when the menu arrives.
 
 ## 2026-12-21 · Six of the 7 pages are built
 
-🟢 Done on this PC · branch `feat/v2-seven-pages` · ⚪ not pushed, not online
+🟢 Done and online: https://crazy-curry-v2.vercel.app · branch `feat/v2-seven-pages` · commits: [before](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/afce2fb) · [after](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/046c258)
 
 **First plan:** Ms. Pau sent the list of 7 pages: Home, Menu, About, Branches, Franchise, FAQ, Careers. Dan chose V2 and said "Start building". [Plan](../../plans/2026-12-21-v2-seven-pages.md) · Previous: [Home page rebuilt](#2026-12-18--home-page-rebuilt-to-match-the-style-board)
 
@@ -41,7 +43,7 @@ Newest on top.
 
 **Checked:** all links between pages, 24 click and keyboard tests, 1440, 1024 and 375 px. No sideways scroll and no errors.
 
-**Next:** Dan's review, then push and update https://crazy-curry-v2.vercel.app after his OK.
+**Next:** the two builds were merged the same day (entry above).
 
 ## 2026-12-18 · Home page rebuilt to match the style board
 
