@@ -155,23 +155,18 @@ document.querySelectorAll('[data-picker]').forEach(picker => {
   update(false);
 });
 
-// Inigo video in a dialog
-const dialog = document.querySelector('[data-video]');
-const video = dialog?.querySelector('video');
-document.querySelectorAll('[data-video-open]').forEach(btn => btn.addEventListener('click', () => {
-  if (!dialog) return;
-  dialog.showModal();
-  // If the dialog was closed while the video was still loading, stop it once it starts.
-  video?.play().then(() => { if (!dialog.open) video.pause(); }).catch(() => {});
-}));
-// Pause whenever the dialog stops being open (Esc, close button, backdrop). Watching the
-// "open" attribute works even where the dialog "close" event is late or missing.
-if (dialog && video) {
-  new MutationObserver(() => { if (!dialog.open) video.pause(); })
-    .observe(dialog, { attributes: true, attributeFilter: ['open'] });
-  video.addEventListener('playing', () => { if (!dialog.open) video.pause(); });
-}
-dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+// Inigo video inside its card: a big play button on the cover, then the normal controls
+document.querySelectorAll('[data-video]').forEach(card => {
+  const video = card.querySelector('video'), play = card.querySelector('[data-video-play]');
+  if (!video || !play) return;
+  video.controls = false; play.hidden = false;
+  play.addEventListener('click', () => {
+    play.hidden = true; video.controls = true; video.muted = false;
+    video.play().catch(() => {});
+    video.focus({ preventScroll: true });
+  });
+  video.addEventListener('ended', () => { video.controls = false; video.load(); play.hidden = false; });
+});
 
 // Footer year
 const year = document.querySelector('[data-year]');

@@ -4,6 +4,16 @@
 
 Newest on top.
 
+## 2026-12-21 · The Inigo video plays in its card
+
+🟢 Done on this PC · branch `feat/v2-seven-pages` · ⚪ not online yet
+
+**First plan:** Dan saw Inigo cut off at the edge of his photo and said "center him on or just embed the video". [Plan](../../plans/2026-12-21-inigo-video.md) · Previous: [The two builds are merged](#2026-12-21--the-two-builds-are-merged-into-v2)
+
+**What changed:** the video now sits in the card, with an "Inigo Pascual, Official brand ambassador" cover and a "Play with sound" button. The pop-up is gone. The style board photo is centered on Inigo. [Before](../../progress/2026-12-21/v2-inigo-video-before-1440.webp) · [after, computer](../../progress/2026-12-21/v2-inigo-video-after-1440.webp) · [after, phone](../../progress/2026-12-21/v2-inigo-video-after-phone.webp)
+
+**Checked:** a real click plays it with sound. The 24 click tests pass at computer, tablet and phone sizes.
+
 ## 2026-12-21 · The two builds are merged into V2
 
 🟢 Done and online: https://crazy-curry-v2.vercel.app · branch `feat/v2-seven-pages` · commits: [before](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/046c258) · [after](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/58faedc)
