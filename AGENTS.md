@@ -272,6 +272,7 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-21 · Mack + Codex · Anchored the Inigo sunburst origin to the video card’s measured center so it appears behind the video during the initial sticky view instead of only at the end of the scroll. No push or PR yet; next: review the scroll behavior.
 - 2026-12-21 · Mack + Codex · Restored the Inigo sticky scroll effect and fixed the ray-position update so the sunburst remains anchored behind the video’s initial card state. No push or PR yet; next: review the scroll behavior.
 - 2026-12-21 · Mack + Codex · Changed the homepage “Franchise with us” button label to black while keeping its yellow background. No push or PR yet; next: review the hero CTA.
+- 2026-12-21 · Mack + Codex · Linked the homepage header and footer Careers navigation items to the supplied Vercel Careers URL. No push or PR yet; next: review the external Careers link.
 - 2026-12-21 · Mack + Codex · Reduced the homepage hero top line by another 1px while keeping the centered logo and all other hero styling unchanged. No push or PR yet; next: review the top-line size.
 
 ### Open questions
