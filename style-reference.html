@@ -16,12 +16,12 @@
   <style>
     /* Style reference board. The look itself (tokens, header bar, hero card, cards, red card, footer)
        lives in styles.css and is shared with the home page. Only the spec blocks are styled here.
-       Colours are DRAFT. Inter is TO CONFIRM. */
+       Colours are DRAFT. Headings: Crazy Curry Bounce. Inter (body) is TO CONFIRM. */
     .sheet + .spec, .spec + .sheet { margin-top: var(--gap); }
 
     /* Spec blocks on white */
     .spec { padding-block: var(--s7); }
-    .spec-h { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; color: var(--black); }
+    .spec-h { font: 700 clamp(1.6rem, 1.2rem + 1.4vw, 2.6rem)/1.05 var(--head); text-transform: uppercase; letter-spacing: .01em; color: var(--black); }
     .spec-note { margin-top: var(--s2); max-width: 60ch; color: #3a3a3a; }
     .spec-body { margin-top: var(--s6); }
     .spec + .spec { border-top: 1px solid #e7e2da; }
@@ -45,8 +45,8 @@
     .type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: var(--s4); align-items: baseline; padding-bottom: var(--s5); border-bottom: 1px solid #ece7df; }
     .type-row:last-child { border-bottom: 0; padding-bottom: 0; }
     .type-row small { font-size: .88rem; color: #555; }
-    .t-h1 { font-size: clamp(2.5rem, 1.3rem + 4.2vw, 5.5rem); font-weight: 800; line-height: .98; letter-spacing: -.035em; color: var(--black); text-wrap: balance; }
-    .t-h3 { font-size: clamp(1.3rem, 1rem + 1vw, 1.9rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; }
+    .t-h1 { font: 700 clamp(2.1rem, 1.2rem + 3.4vw, 4.6rem)/1 var(--head); text-transform: uppercase; letter-spacing: .01em; color: var(--black); text-wrap: balance; }
+    .t-h3 { font: 700 clamp(1.3rem, 1rem + 1vw, 1.9rem)/1.1 var(--head); text-transform: uppercase; letter-spacing: .01em; }
     .t-lede { font-size: clamp(1.15rem, .95rem + .8vw, 1.65rem); line-height: 1.4; letter-spacing: -.01em; max-width: 34ch; }
 
     .btn-rows { display: grid; gap: var(--s3); }
@@ -121,10 +121,10 @@
     </div>
     <div class="hero-inner">
       <div class="hero-words">
-        <h1 class="hero-logo"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt="Crazy Curry"></h1>
-        <p class="hero-line">The first and original <span>curry-fried</span> chicken.</p>
+        <h1 class="hero-logo"><img src="img/logo-black-red.svg" width="1675" height="506" alt="Crazy Curry"></h1>
+        <p class="hero-line"><span>The first and original</span> <span><em>curry-fried</em> chicken.</span></p>
         <div class="hero-actions">
-          <a class="btn btn-yellow" href="branches.html"><span class="roll">Find a branch</span></a>
+          <a class="btn btn-black" href="branches.html"><span class="roll">Find a branch</span></a>
           <a class="btn btn-ghost" href="franchise.html"><span class="roll">Franchise with us</span></a>
         </div>
       </div>
@@ -148,7 +148,7 @@
         </div>
         <div class="lockup">
           <div class="lockup-art on-black"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt="Crazy Curry logo, yellow on a black pill"></div>
-          <div><b>Black pill</b><p>Yellow letters, red rooster. Header, hero and yellow sections.</p></div>
+          <div><b>Black pill</b><p>Yellow letters, red rooster. Header and yellow sections.</p></div>
         </div>
         <div class="lockup">
           <div class="lockup-art plain"><img src="img/logo-black-red.svg" width="1675" height="506" alt="Crazy Curry logo, black on white"></div>
@@ -166,7 +166,7 @@
       <div class="spec-body swatches">
         <div class="swatch"><div class="chip" style="background:var(--yellow)"></div><b>Yellow</b><code>#FAD108</code><p>Main colour. Buttons and yellow sections.</p></div>
         <div class="swatch"><div class="chip" style="background:var(--red)"></div><b>Red</b><code>#CC3727</code><p>Rooster, accents, cream headings, final call to action.</p></div>
-        <div class="swatch"><div class="chip" style="background:var(--black)"></div><b>Black</b><code>#000000</code><p>Header, hero, footer, dark sections.</p></div>
+        <div class="swatch"><div class="chip" style="background:var(--black)"></div><b>Black</b><code>#000000</code><p>Header, footer, dark sections, hero logo.</p></div>
         <div class="swatch"><div class="chip" style="background:var(--cream)"></div><b>Cream</b><code>#F5EFE6</code><p>Calm sections with red headings.</p></div>
         <div class="swatch"><div class="chip white" style="background:var(--white)"></div><b>White</b><code>#FFFFFF</code><p>The page behind the cards.</p></div>
       </div>
@@ -177,10 +177,10 @@
   <section class="spec">
     <div class="inner">
       <h2 class="spec-h">Type and buttons</h2>
-      <p class="spec-note">Inter, to confirm. Big, plain, heavy headings. Buttons are pills, and the label rolls up on hover.</p>
+      <p class="spec-note">Headings: Crazy Curry Bounce. Everything else: Inter, to confirm. Buttons are pills, and the label rolls up on hover.</p>
       <div class="spec-body type-rows">
-        <div class="type-row"><small>Heading 1 · Inter 800</small><p class="t-h1">A modern flavor, made for the Filipino taste.</p></div>
-        <div class="type-row"><small>Heading 3 · Inter 800</small><p class="t-h3">Four steps to your own branch</p></div>
+        <div class="type-row"><small>Heading 1 · Crazy Curry Bounce</small><p class="t-h1">A modern flavor, made for the Filipino taste.</p></div>
+        <div class="type-row"><small>Heading 3 · Crazy Curry Bounce</small><p class="t-h3">Four steps to your own branch</p></div>
         <div class="type-row"><small>Intro text · Inter 400</small><p class="t-lede">Every branch serves the same bold curry flavor, fast and with heart.</p></div>
         <div class="type-row"><small>Buttons</small>
           <div class="btn-rows">
