@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Franchise · Crazy Curry</title>
+  <style>
+    @font-face { font-family: CCB; src: url("fonts/CrazyCurryBounce-Regular.otf") format("opentype"); font-display: swap; }
+    @font-face { font-family: Montserrat; src: url("fonts/Montserrat-500.ttf") format("truetype"); font-weight:500; font-style:normal; font-display:swap; }
+    @font-face { font-family: Montserrat; src: url("fonts/Montserrat-600.ttf") format("truetype"); font-weight:600; font-style:normal; font-display:swap; }
+    @font-face { font-family: Montserrat; src: url("fonts/Montserrat-700.ttf") format("truetype"); font-weight:700; font-style:normal; font-display:swap; }
+    @font-face { font-family: Montserrat; src: url("fonts/Montserrat-800.ttf") format("truetype"); font-weight:800; font-style:normal; font-display:swap; }
+    :root { --red:#CC3727; --yellow:#FAD108; --white:#fff; --ink:#15111a; --cream:#FFF6E3; --deep:#2a1a17; --body:Montserrat,Arial,sans-serif; --head:CCB,Chewy,Arial,sans-serif; }
+    * { box-sizing:border-box; } html { scroll-behavior:smooth; } body { margin:0; color:var(--ink); background:var(--cream); font-family:var(--body); }
+    .wrap { width:min(1216px,calc(100% - 4rem)); margin-inline:auto; }
+    header { position:sticky; top:0; z-index:10; background:var(--ink); border-bottom:1px solid rgb(255 255 255 / .18); }
+    .bar { display:flex; align-items:center; gap:1rem; padding-block:.65rem; }
+    .logo { display:inline-flex; flex:none; } .logo img { width:min(180px,40vw); height:auto; mix-blend-mode:screen; clip-path:inset(0 0 1px); }
+    nav { margin-left:auto; } nav ul { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:clamp(.7rem,2vw,1.8rem); list-style:none; margin:0; padding:0; font:700 .95rem/1 var(--body); }
+    nav a { color:var(--yellow); text-decoration:none; } nav a:hover, nav a[aria-current] { color:var(--white); }
+    main { position:relative; overflow:hidden; background:var(--cream); }
+    main::before { display:none; }
+    .franchise { position:relative; padding-block:0; font-size:calc(1rem + 1px); }
+    .franchise > .wrap { position:relative; z-index:1; padding-block:1rem clamp(1.5rem,3vw,2.5rem); }
+    .hero { position:relative; isolation:isolate; display:grid; min-height:clamp(300px,38vw,480px); padding:clamp(2rem,4vw,3.5rem) 2rem; place-items:center; text-align:center; background:var(--yellow); overflow:hidden; }
+    .hero::before { content:""; position:absolute; z-index:-1; inset:-100% -20%; background:repeating-conic-gradient(from -7.5deg at 50% calc(33% + 205px),rgb(255 255 255 / .2) 0deg 7.5deg,transparent 7.5deg 15deg); pointer-events:none; }
+    .hero-eyebrow { display:inline-block; margin-bottom:1rem; padding:.55rem .85rem; border-radius:999px; background:var(--red); color:var(--white); font:800 .8rem/1 var(--body); letter-spacing:.05em; text-transform:uppercase; }
+    .revolution-title { margin:0; color:var(--red); font-size:clamp(3.2rem,8vw,7rem); line-height:.92; }
+    .chickitout-mark { display:block; width:min(220px,48vw); height:auto; margin:2rem auto 0; }
+    .franchise-intro { position:relative; isolation:isolate; overflow:hidden; padding-block:clamp(3rem,6vw,5rem) 1rem; background:var(--cream); }
+    .franchise-intro::before { display:none; }
+    .franchise-intro > .wrap { position:relative; z-index:1; }
+    .franchise-intro h2 { margin:1rem 0; color:var(--red); font-size:clamp(3rem,5.2vw,65px); line-height:.92; }
+    .franchise-intro h2 span { display:block; font-size:.42em; line-height:1.15; white-space:nowrap; }
+    .franchise-intro h2 em { display:block; font-style:normal; }
+    .pill { display:inline-block; padding:.55rem .85rem; border-radius:999px; background:var(--red); color:var(--white); font:800 .8rem/1 var(--body); letter-spacing:.05em; text-transform:uppercase; }
+    h1,h2,h3 { font-family:var(--head); text-transform:uppercase; } h1 { margin:1rem 0; font-size:clamp(calc(3rem + 1px),calc(5.2vw + 1px),65px); line-height:.92; } h1 span { display:block; font-size:calc(.42em + 1px); line-height:1.15; color:var(--red); white-space:nowrap; } h1 em { display:block; color:var(--red); font-style:normal; }
+    .lede { max-width:45ch; color:var(--deep); font-family:var(--body); font-size:calc(1.15rem + 1px); font-weight:500; line-height:1.5; }
+    .reasons,.formats,.steps { list-style:none; padding:0; margin:3rem 0 0; display:grid; gap:1.25rem; } .reasons { grid-template-columns:repeat(3,1fr); border-top:2px solid rgb(42 26 23 / .25); padding-top:1.5rem; margin-top:0; } .reasons b,.steps b { display:block; color:var(--red); font:700 1.35rem/1.1 var(--head); text-transform:uppercase; margin-bottom:.5rem; } .reasons p { margin:0; color:var(--deep); font-family:var(--body); font-size:1rem; font-weight:500; line-height:1.5; } .steps p { margin:0; color:var(--white); font-family:var(--body); font-weight:500; line-height:1.5; }
+    .formats-head { margin-top:5rem; display:flex; justify-content:space-between; gap:1rem; align-items:center; } .formats-head h2 { margin:0; color:var(--red); font-size:clamp(calc(1.8rem - 2px),calc(3vw - 2px),calc(2.7rem - 2px)); white-space:nowrap; } .formats-head p { max-width:44ch; color:var(--deep); font-family:var(--body); font-size:1rem; font-weight:500; line-height:1.5; }
+    .formats { grid-auto-flow:column; grid-auto-columns:minmax(270px,1fr); grid-template-columns:none; overflow-x:auto; padding-bottom:1rem; } .formats li { min-height:0; padding:0; border-radius:16px; overflow:hidden; background:var(--white); color:var(--red); font:800 .9rem/1.15 var(--body); text-transform:uppercase; } .formats img { display:block; width:100%; aspect-ratio:16/10; object-fit:cover; background:var(--cream); } .formats span { display:block; padding:1rem 1.2rem 1.2rem; white-space:nowrap; }
+    .steps { grid-template-columns:repeat(4,1fr); } .steps li { padding:1.5rem; border-radius:16px; background:var(--red); color:var(--white); } .steps li::before { content:counter(step); counter-increment:step; display:grid; place-items:center; width:46px; height:46px; margin-bottom:1rem; border-radius:50%; background:var(--yellow); color:var(--ink); font:700 1.4rem/1 var(--head); } .steps { counter-reset:step; } .steps b { color:var(--yellow); } .fr-cta { margin-top:3.5rem; padding:0; color:var(--ink); } .fr-cta a { color:var(--deep); } .btn { display:inline-flex; align-items:center; gap:.55rem; padding:.9rem 1.2rem; border-radius:999px; background:var(--red); color:var(--white)!important; text-decoration:none; font-weight:800; box-shadow:0 .35rem .8rem rgb(42 26 23 / .2); } .mail-icon { font-size:1rem; line-height:1; } .art-source { display:none; }
+    footer { background:var(--ink); color:rgb(255 255 255 / .72); padding:2.5rem 0 2rem; border-top:1px solid rgb(255 255 255 / .08); font-size:.95rem; }
+    .foot { display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:2.5rem; }
+    .foot .logo { display:inline-flex; margin-bottom:1rem; }
+    .foot .logo img { width:min(188px,40vw); height:auto; }
+    .foot h4 { margin:0 0 .9rem; color:var(--yellow); font:700 1.1rem/1 var(--head); text-transform:uppercase; }
+    .foot p { margin:0; font-family:var(--body); font-weight:500; line-height:1.6; }
+    .foot ul { list-style:none; padding:0; margin:0; display:grid; gap:.45rem; }
+    .foot a { color:inherit; text-decoration:none; }
+    .foot a:hover { color:var(--yellow); }
+    .legal { position:relative; margin:2rem 0 0; padding-top:1.25rem; font-size:.85rem; }
+    .legal::before { content:""; position:absolute; top:0; left:50%; width:100vw; border-top:1px solid rgb(255 255 255 / .08); transform:translateX(-50%); }
+    @media (max-width:800px) { .wrap { width:calc(100% - 2rem); } .reasons,.steps { grid-template-columns:1fr; } .formats-head { display:block; margin-top:3rem; } .formats-head h2 { white-space:normal; } .hero h1 span { white-space:normal; } nav ul { gap:.65rem; font-size:.78rem; } .foot { grid-template-columns:1fr; gap:1.75rem; } }
+  </style>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Crazy Curry home"><img src="img/logo-crazycurry.png" alt="Crazy Curry"></a>
+    <nav aria-label="Main"><ul>
+      <li><a href="index.html">Home</a></li><li><a href="index.html#food">Menu</a></li><li><a href="branch.html">Branches</a></li><li><a href="franchise.html" aria-current="page">Franchise</a></li><li><a href="about.html">About</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="index.html#careers">Careers</a></li>
+    </ul></nav>
+  </div></header>
+  <main><section class="franchise">
+      <div class="hero"><div><span class="hero-eyebrow">Bring Crazy Curry to your city</span><h1 class="revolution-title">Join the Curry<br>Revolution!</h1><img class="chickitout-mark" src="Outputs/logo-chickitout-red-black.png" alt="#CHICK IT OUT!"></div></div>
+    <section class="franchise-intro">
+      <div class="wrap"><span class="pill">Now franchising prime territories</span><h2><span>We are not just another fried chicken brand.</span><em>We are a category<br>creator.</em></h2><p class="lede">Be part of the next big Filipino QSR brand.</p></div>
+    </section>
+    <div class="wrap">
+      <ul class="reasons"><li><b>A flavor no one else owns</b><p>First in the market with curry fried chicken, a new category in quick service, made for the Filipino taste.</p></li><li><b>A setup built to succeed</b><p>Product research and real-world operations, tested before we franchised. Our franchise manual was developed with Francorp.</p></li><li><b>A brand people notice</b><p>Young, creative and unique. A strong identity, backed by our campaign with Inigo Pascual.</p></li></ul>
+      <div class="formats-head"><h2>Pick the format that fits you</h2><p>From a full restaurant to a food truck. Have something else in mind? We’d be happy to hear it.</p></div>
+      <ul class="formats"><li><img class="format-image" src="img/franchise-format-1.webp" alt="3D view of a full inline Crazy Curry restaurant"><span>Full inline restaurant</span></li><li><img class="format-image" src="img/franchise-format-2.webp" alt="3D view of a 3 by 2 indoor kiosk"><span>3×2 indoor kiosk</span></li><li><img class="format-image" src="img/franchise-format-3.webp" alt="3D view of a 2 by 2 indoor kiosk"><span>2×2 indoor kiosk</span></li><li><img class="format-image" src="img/franchise-format-4.webp" alt="3D view of a take-out counter"><span>Take-out counter</span></li><li><img class="format-image" src="img/franchise-format-5.webp" alt="3D view of the Crazy Curry food truck"><span>Food truck</span></li></ul>
+      <ol class="steps"><li><b>Discovery</b><p>Get to know Crazy Curry’s franchise.</p></li><li><b>Apply</b><p>Send your letter of intent, application form and a map of your proposed location.</p></li><li><b>Site evaluation</b><p>Pay the site evaluation fee. We check your location.</p></li><li><b>Contract signing</b><p>Sign the franchise agreement and start building.</p></li></ol>
+      <div class="fr-cta"><a class="btn" href="mailto:franchise@crazycurryph.com?subject=Franchise%20inquiry"><span class="mail-icon" aria-hidden="true">✉</span>Start your franchise inquiry</a><p>Or email <a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></p></div>
+    </div>
+  </section></main>
+  <footer><div class="wrap">
+    <div class="foot">
+      <div><a class="logo" href="index.html" aria-label="Crazy Curry home"><img src="img/logo-crazycurry.png" alt="Crazy Curry logo"></a><p>The first and original curry fried chicken.<br>112B N. Domingo St., Quezon City</p></div>
+      <div><h4>Talk to us</h4><ul><li><a href="mailto:franchise@crazycurryph.com">franchise@crazycurryph.com</a></li><li><a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></li><li><a href="mailto:crazycurrycareers@gmail.com">crazycurrycareers@gmail.com</a></li></ul></div>
+      <div><h4>Explore</h4><ul><li><a href="index.html#food">Menu</a></li><li><a href="branch.html">Branches</a></li><li><a href="franchise.html">Franchise</a></li><li><a href="about.html">About</a></li><li><a href="index.html#careers">Careers</a></li></ul></div>
+    </div>
+    <p class="legal">© 2026 Crazy Curry. Proudly Filipino.</p>
+  </div></footer>
+</body>
+</html>

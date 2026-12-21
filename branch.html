@@ -36,30 +36,41 @@
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer; transition: transform .25s var(--boing), background .2s; }
-  .btn:hover { transform: translateY(-3px) rotate(-2deg); }
+  .btn:hover { transform: translateY(-3px); }
   .btn svg { width: 1.15em; height: 1.15em; flex: none; }
   .btn-yellow { background: var(--yellow); color: var(--night); }
   .btn-red { background: var(--red); color: var(--white); box-shadow: 5px 5px 0 var(--deep); }
   .btn-sm { padding: .75rem 1.2rem; font-size: .92rem; }
+  .btn:has(.roll):hover { transform: none; }
+  .btn .roll { overflow: hidden; line-height: 1.5; margin-block: -.25em; white-space: nowrap; }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn .roll span { display: block; text-shadow: 0 1.5em 0 currentColor; transition: transform 500ms cubic-bezier(.32, .72, 0, 1); }
+    .btn:focus-visible .roll span { transform: translateY(-100%); }
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .btn:hover .roll span { transform: translateY(-100%); }
+  }
 
   /* Sunburst rays */
   .rays { position: relative; isolation: isolate; overflow: clip; }
-  .rays::before { content: ""; position: absolute; z-index: -1; pointer-events: none; left: var(--rx, 50%); top: var(--ry, 50%); width: 6000px; height: 6000px; translate: -50% -50%; background: var(--ray, rgb(255 255 255 / .08)); -webkit-mask: url(img/rays.svg) center / 100% 100% no-repeat; mask: url(img/rays.svg) center / 100% 100% no-repeat; }
+  .rays::before { content: ""; position: absolute; z-index: 0; pointer-events: none; left: var(--rx, 50%); top: var(--ry, 50%); width: 6000px; height: 6000px; translate: -50% -50%; background: repeating-conic-gradient(from -7.5deg at 50% 50%, var(--ray, rgb(255 255 255 / .08)) 0deg 7.5deg, transparent 7.5deg 15deg); }
+  .rays > * { position: relative; z-index: 1; }
 
   /* ---------- NAVBAR (top) ---------- */
-  header { position: sticky; top: 0; z-index: 20; background: var(--red); box-shadow: 0 6px 18px -12px rgb(0 0 0 / .5); }
+  header { position: sticky; top: 0; z-index: 20; background: var(--night); border-bottom: 1px solid rgb(255 255 255 / .18); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .65rem; }
-  .logo { display: inline-flex; background: var(--white); border-radius: 999px; padding: .55rem 1.2rem; transition: transform .3s var(--boing); }
-  .logo:hover { transform: rotate(-4deg) scale(1.05); }
-  .logo img { height: 30px; width: auto; }
+  .logo { display: inline-flex; background: transparent; border-radius: 0; padding: 0; }
+  .logo img { height: clamp(34px, 4vw, 46px); width: auto; }
+  header .logo img { content: url("img/logo-crazycurry.png"); width: min(180px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
   nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; font: 700 .95rem/1 var(--body); }
-  nav a { text-decoration: none; color: var(--white); transition: color .2s; }
-  nav a:hover, nav a[aria-current] { color: var(--yellow); }
+  .bar nav { margin-left: auto; }
+  nav a { text-decoration: none; color: var(--yellow); transition: color .2s; }
+  nav a:hover, nav a[aria-current] { color: var(--white); }
 
   /* ---------- SECTION 1: opening photo + branch name ---------- */
-  .s1 { background: var(--red); color: var(--white); --rx: 50%; --ry: 40%; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem); }
-  .s1 .back { display: inline-flex; align-items: center; gap: .4rem; font: 700 .9rem/1 var(--body); color: #FFE9E3; text-decoration: none; margin-bottom: 1.5rem; }
-  .s1 .back:hover { color: var(--yellow); }
+  .s1 { background: var(--yellow); color: var(--night); --ray: rgb(255 255 255 / .2); --rx: 50%; --ry: 40%; padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(3.5rem, 7vw, 5.5rem); }
+  .s1 .back { display: inline-flex; align-items: center; gap: .4rem; font: 700 .9rem/1 var(--body); color: var(--night); text-decoration: none; margin-bottom: 1.5rem; }
+  .s1 .back:hover { color: var(--red); }
   .photo-wrap { position: relative; width: min(980px, 100%); margin-inline: auto; }
   .photo { aspect-ratio: 16/9; border-radius: 42% 58% 46% 54% / 12% 16% 10% 14%; overflow: hidden; rotate: -1.5deg; box-shadow: 14px 14px 0 var(--deep); background: var(--yellow); }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
@@ -70,14 +81,48 @@
   .sticker.burst { width: clamp(90px, 14vw, 150px); aspect-ratio: 1; top: -5%; right: -3%; color: var(--deep); background: url(img/star.svg) center / contain no-repeat; padding: 1.4rem; rotate: 12deg; animation: spin 26s linear infinite; }
   .sticker.tag { left: -2%; bottom: 8%; background: var(--night); color: var(--yellow); padding: .7rem 1.1rem; border-radius: 12px; rotate: -8deg; box-shadow: 4px 4px 0 var(--yellow); }
   @keyframes spin { to { rotate: 372deg; } }
-  .s1 h1 { margin-top: clamp(1.8rem, 4vw, 2.6rem); text-align: center; font-size: clamp(3rem, 10vw, 7.5rem); color: var(--yellow); text-shadow: .05em .06em 0 var(--deep); }
+  .s1 h1 { margin-top: clamp(1.8rem, 4vw, 2.6rem); text-align: center; font-size: clamp(3rem, 10vw, 7.5rem); color: var(--red); text-shadow: .05em .06em 0 var(--deep); }
   .s1 h1 span { display: inline-block; rotate: var(--r, 0deg); translate: 0 var(--y, 0); transition: rotate .3s var(--boing), translate .3s var(--boing); }
   .s1 h1:hover span { rotate: calc(var(--r, 0deg) * -1.6); }
   .s1 h1 .word { white-space: nowrap; rotate: 0deg; translate: none; }
   .s1 h1:hover .word { rotate: 0deg; }
+  .dir-hero { background: var(--yellow); color: var(--night); --ray: rgb(255 255 255 / .2); }
+  .dir-hero > .wrap > .pill { background: var(--red); color: var(--white); }
+  .dir-hero h1 { color: var(--red); text-shadow: .05em .06em 0 var(--deep); }
+  .dir-hero .lede { color: var(--night); }
+  .dir-hero .find input { background: var(--white); color: var(--night); box-shadow: 6px 6px 0 var(--red); }
+  .dir-hero .find input::placeholder { color: var(--night); opacity: .8; }
   .s1 .city { display: flex; justify-content: center; margin-top: 1rem; }
   .s1 .city .pill { white-space: nowrap; font-size: .9rem; }
   .s1 .city svg { width: 1.2em; height: 1.2em; flex: none; }
+  .open { --p: 0; --z: calc(1 - .34 * var(--p)); --ry: 45svh; padding: 0; height: 180svh; }
+  .stage { position: sticky; top: var(--bar, 68px); height: calc(100svh - var(--bar, 68px)); overflow: clip; }
+  .plate { position: absolute; z-index: 2; left: 0; right: 0; top: calc((.3 + .7 * var(--z)) * 100% + 2svh); display: grid; justify-items: center; }
+  .open .photo { position: absolute; inset: 0; aspect-ratio: auto; rotate: 0deg; transform-origin: 50% 30%; transform: scale(var(--z)); border-radius: calc(24px * var(--p) / var(--z)); box-shadow: 0 calc(26px * var(--p)) calc(50px * var(--p)) -18px rgb(60 8 4 / .75); will-change: transform; }
+  .open .photo img { object-position: 50% var(--focus, 12%); }
+  .open .back { position: absolute; z-index: 3; top: 1.25rem; left: 1.25rem; color: var(--night); background: var(--white); padding: .8rem 1.1rem; border-radius: 999px; margin: 0; }
+  .open .back:hover { background: var(--cream); }
+  .open .sticker.burst { top: 3%; right: 12%; }
+  .open .sticker.tag { left: 14%; top: 56%; bottom: auto; }
+  .open .sticker { opacity: clamp(0, (var(--p) - .7) * 5, 1); scale: clamp(.6, .6 + (var(--p) - .7) * 2, 1); }
+  .branch-crunch { position: absolute; z-index: 3; width: clamp(70px, 10vw, 120px); fill: var(--red); stroke: var(--white); stroke-width: 4; pointer-events: none; transform-origin: 50% 50%; opacity: 0; animation: branch-nudge 2.6s var(--ease) infinite; transition: opacity .2s var(--ease); }
+  .open.photo-done .branch-crunch { opacity: 1; }
+  .branch-crunch-top { top: calc(4% - 15px); right: 8%; rotate: 8deg; }
+  .branch-crunch-bottom { left: 8%; bottom: calc(6% + 60px); rotate: -75deg; animation-name: branch-nudge-flipped; }
+  @keyframes branch-nudge { 0%, 70%, 100% { transform: translateX(0) rotate(-2deg) scale(1); } 78% { transform: translateX(0) rotate(2deg) scale(1); } 86% { transform: translateX(0) rotate(-3deg) scale(1); } }
+  @keyframes branch-nudge-flipped { 0%, 70%, 100% { transform: translateX(0) rotate(-2deg) scaleX(-1) scaleY(1); } 78% { transform: translateX(0) rotate(2deg) scaleX(-1) scaleY(1); } 86% { transform: translateX(0) rotate(-3deg) scaleX(-1) scaleY(1); } }
+  .more ul { display: block; border-bottom: 2px solid rgb(169 35 27 / .28); }
+  .more li a { flex-direction: row; align-items: center; gap: 1rem; padding: 1rem 0; border-top: 2px solid rgb(169 35 27 / .28); border-radius: 0; background: transparent; color: var(--deep); }
+  .more li a:hover, .more li a:focus-visible { translate: 6px 0; background: transparent; }
+  .more li a { position: relative; z-index: 1; }
+  .more:has(li a:hover) li a:not(:hover) { opacity: .55; }
+  .more h2 { color: var(--red); font-size: clamp(2rem, 5vw, 4rem); white-space: nowrap; margin-bottom: 1.4rem; }
+  .more .thumb { width: 84px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; flex: 0 0 auto; }
+  .more b { flex: 1 1 0; min-width: 0; font: 400 clamp(1.35rem, 2.9vw, 2.3rem)/1.05 var(--head); text-transform: uppercase; white-space: nowrap; }
+  .more small { flex: 0 0 auto; font: 700 1rem/1.3 var(--body); color: var(--ink); text-align: right; white-space: nowrap; }
+  .peek { position: fixed; z-index: 8; top: clamp(6rem, calc(var(--peek-y, 50vh) - 7rem), calc(100vh - 18rem)); right: 7vw; width: min(360px, 28vw); aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; background: var(--red); box-shadow: 8px 8px 0 var(--deep); opacity: 0; pointer-events: none; translate: 0 8px; transition: opacity .25s var(--ease), translate .25s var(--boing); }
+  .peek.on { opacity: .78; translate: 0 0; }
+  .peek img { width: 100%; height: 100%; object-fit: cover; }
 
   /* ---------- SECTION 2: location + story ---------- */
   .s2 { background: var(--cream); padding-block: clamp(4rem, 9vw, 6.5rem); text-align: center; position: relative; overflow: clip; }
@@ -88,41 +133,79 @@
   .doodle { position: absolute; pointer-events: none; opacity: .9; }
   .doodle.d1 { width: 70px; left: 6%; top: 16%; rotate: -14deg; }
   .doodle.d2 { width: 46px; right: 9%; bottom: 18%; rotate: 20deg; }
+  .more { background: var(--yellow); color: var(--ink); padding-block: clamp(3.5rem, 8vw, 5.8rem); }
+  .more h3 { color: var(--red); font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 1.4rem; }
+  .more ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; list-style: none; margin: 0; padding: 0; }
+  .more a { display: flex; flex-direction: column; gap: .2rem; height: 100%; text-decoration: none; background: var(--white); color: var(--red); border-radius: 18px; padding: 1rem; transition: translate .25s var(--boing), background .2s; }
+  .more a span { color: var(--ink-soft); font: 600 .78rem/1.3 var(--body); }
+  .more a:hover, .more a:focus-visible { translate: 0 -4px; background: var(--cream); }
+  /* Reference branch list: one clean row per branch. */
+  .more ul { display: block; grid-template-columns: none; gap: 0; border-bottom: 2px solid rgb(169 35 27 / .28); }
+  .more li { display: block; list-style: none; }
+  .more li a { display: flex; flex-direction: row; align-items: center; gap: 1rem; height: auto; padding: 1rem 0; border-top: 2px solid rgb(169 35 27 / .28); border-radius: 0; background: transparent; color: var(--deep); }
+  .more li a:hover, .more li a:focus-visible { translate: 6px 0; background: transparent; }
+  .more li a b { flex: 1 1 auto; }
+  .more li a small { flex: 0 0 auto; }
 
   /* ---------- SECTION 3: franchise CTA ---------- */
-  .s3 { background: var(--night); color: var(--white); padding-block: clamp(4rem, 9vw, 6.5rem); --ray: rgb(250 209 8 / .06); }
+  .s3 { background: var(--night); color: var(--white); padding-block: clamp(4rem, 9vw, 6.5rem); }
   .fomo { display: flex; justify-content: center; }
   .fomo span { font: 800 clamp(.85rem, 1.3vw, 1rem)/1.3 var(--body); text-align: center; color: var(--white); background: var(--neon); padding: .7rem 1.2rem; border-radius: 999px; rotate: -2deg; animation: nudge 2.6s var(--ease) infinite; }
   @keyframes nudge { 0%, 70%, 100% { rotate: -2deg; } 78% { rotate: 2deg; } 86% { rotate: -3deg; } }
-  .cta { position: relative; margin: 1.8rem auto 0; max-width: 900px; background: var(--yellow); color: var(--night); border-radius: 48px; padding: clamp(2.2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); text-align: center; rotate: -1deg; box-shadow: 12px 12px 0 var(--red); }
-  .cta h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); color: var(--red); }
-  .cta .sub { margin: 1rem auto 0; max-width: 44ch; font-weight: 600; color: var(--ink); }
+  .cta { position: relative; margin: 1.8rem auto 0; max-width: 900px; background: var(--red); color: var(--white); border-radius: 32px; padding: clamp(2.2rem, 6vw, 4rem) clamp(1.5rem, 5vw, 4rem); text-align: center; rotate: 0deg; box-shadow: none; }
+  .cta h2 { font-size: clamp(2.4rem, 6.5vw, 5rem); color: var(--yellow); }
+  .cta .sub { margin: 1rem auto 0; max-width: 44ch; font-weight: 600; color: var(--white); }
   .perks { list-style: none; padding: 0; margin: 2rem 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: .7rem; }
   .perks li { display: inline-flex; align-items: center; gap: .55rem; background: var(--white); color: var(--deep); font: 800 .9rem/1 var(--body); padding: .7rem 1.1rem .7rem .7rem; border-radius: 999px; }
   .perks li:nth-child(2) { rotate: 2deg; }
   .perks li:nth-child(3) { rotate: -2deg; }
   .perks svg { width: 30px; height: 30px; padding: 6px; border-radius: 50%; background: var(--red); color: var(--yellow); flex: none; }
   .cta .go { margin-top: 2.2rem; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
-  .cta .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; }
-  .cta .btn-red:hover { animation: wiggle .5s var(--ease); }
-  @keyframes wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
-  .cta .alt { font: 700 .95rem/1 var(--body); color: var(--deep); }
+  .cta-crunch { position: absolute; z-index: 2; width: clamp(58px, 9vw, 104px); fill: var(--red); stroke: var(--white); stroke-width: 4; pointer-events: none; transform-origin: 50% 50%; animation: cta-crunch 1.5s linear infinite; }
+  .cta-crunch-top { top: -4.6rem; right: calc(-3.8rem - 5px); rotate: -6deg; }
+  .cta-crunch-bottom { left: calc(-3.8rem - 12px); bottom: calc(-4.6rem + 1px); rotate: -75deg; animation-name: cta-crunch-flipped; animation-direction: reverse; }
+  @keyframes cta-crunch {
+    0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+    25% { transform: translateX(1px) rotate(3deg) scale(1.01); }
+    50% { transform: translateX(0) rotate(0deg) scale(1); }
+    75% { transform: translateX(-1px) rotate(-3deg) scale(.99); }
+  }
+  @keyframes cta-crunch-flipped {
+    0%, 100% { transform: translateX(0) rotate(0deg) scaleX(-1) scaleY(1); }
+    25% { transform: translateX(1px) rotate(3deg) scaleX(-1.01) scaleY(1.01); }
+    50% { transform: translateX(0) rotate(0deg) scaleX(-1) scaleY(1); }
+    75% { transform: translateX(-1px) rotate(-3deg) scaleX(-.99) scaleY(.99); }
+  }
+  .cta .btn-red { font-size: clamp(1.05rem, 1.6vw, 1.25rem); padding: 1.2rem 2.2rem; background: var(--yellow); color: var(--night); box-shadow: none; }
+  .cta .alt { font: 700 .95rem/1 var(--body); color: var(--white); }
   .cta .s-a, .cta .s-b { position: absolute; z-index: 2; font: 700 clamp(.9rem, 1.5vw, 1.15rem)/1 var(--head); text-transform: uppercase; padding: .65rem 1rem; border-radius: 12px; }
   .cta .s-a { top: -1.1rem; left: 6%; background: var(--red); color: var(--yellow); rotate: -9deg; }
   .cta .s-b { right: 4%; bottom: -1.1rem; background: var(--night); color: var(--yellow); rotate: 6deg; }
-  .cta .chili { position: absolute; width: clamp(60px, 9vw, 96px); right: -2.2rem; top: -2.4rem; rotate: 18deg; }
+  .s3 { padding-block: clamp(5rem, 12vw, 9rem); }
+  .s3 .fomo.compact span { color: var(--white); background: transparent; padding: 0; border-radius: 0; rotate: 0deg; animation: none; font-size: clamp(1.1rem, 2vw, 1.45rem); }
+  .s3 .cta.compact { margin-top: 1.8rem; max-width: none; background: transparent; color: var(--white); border-radius: 0; padding: 0; rotate: 0deg; box-shadow: none; }
+  .s3 .cta.compact h2 { color: var(--yellow); font-size: clamp(2rem, 8vw, 7.5rem); line-height: .95; white-space: nowrap; text-transform: uppercase; }
+  .s3 .cta.compact .sub { max-width: 26ch; color: var(--white); font-weight: 600; }
+  .s3 .cta.compact .perks, .s3 .cta.compact .s-a, .s3 .cta.compact .s-b, .s3 .cta.compact .cta-crunch { display: none; }
+  .s3 .cta.compact .go { margin-top: 2rem; }
 
   /* ---------- NAVBAR (bottom) / footer ---------- */
-  footer { background: var(--red); color: #FFE9E3; padding-block: 3rem 2rem; }
-  .foot { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-  .foot nav ul { flex-wrap: wrap; gap: 1.2rem 1.8rem; }
+  footer { background: var(--night); color: var(--muted); padding-block: 2.5rem 2rem; border-top: 1px solid rgb(255 255 255 / .08); font-size: .95rem; }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
+  .foot .logo { background: transparent; border-radius: 0; padding: 0; margin-bottom: 1rem; }
+  .foot .logo img { content: url("img/logo-crazycurry.png"); width: min(188px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
+  .foot h4 { font: 700 1.1rem/1 var(--head); text-transform: uppercase; color: var(--yellow); margin: 0 0 .9rem; }
+  .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .foot a { text-decoration: none; }
+  .foot a:hover { color: var(--yellow); }
   .others { margin-top: 2.5rem; padding-top: 1.8rem; border-top: 2px solid rgb(255 255 255 / .18); }
   .others h3 { font-size: 1.3rem; color: var(--yellow); margin-bottom: 1rem; }
   .others ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .others a { display: inline-block; text-decoration: none; font: 700 .85rem/1 var(--body); background: var(--deep); color: var(--white); padding: .6rem .9rem; border-radius: 999px; transition: background .2s, color .2s, transform .25s var(--boing); }
   .others a:hover { background: var(--yellow); color: var(--night); transform: rotate(-3deg); }
   .others a[aria-current] { background: var(--yellow); color: var(--night); }
-  .legal { margin-top: 2rem; font-size: .85rem; opacity: .85; }
+  .legal { position: relative; margin-top: 2rem; padding-top: 1.25rem; border-top: 0; font-size: .85rem; }
+  .legal::before { content: ""; position: absolute; top: 0; left: 50%; width: 100vw; border-top: 1px solid rgb(255 255 255 / .08); transform: translateX(-50%); }
   .socials { display: flex; gap: .5rem; }
   .socials a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--yellow); color: var(--night); transition: transform .25s var(--boing); }
   .socials a:hover { transform: rotate(-10deg) scale(1.1); }
@@ -131,9 +214,9 @@
   /* Not-found state */
   /* ---------- BRANCH DIRECTORY (branch.html with no ?b=) ---------- */
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .dir-hero { text-align: center; --rx: 50%; --ry: 60%; }
+  .dir-hero { text-align: center; --rx: 50%; --ry: calc(60% - 100px); }
   .dir-hero h1 { margin-top: 1.2rem; }
-  .dir-hero .lede { max-width: 46ch; margin: 1rem auto 0; color: #FFE9E3; font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
+   .dir-hero .lede { max-width: 46ch; margin: 1rem auto 0; color: var(--night); font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
   .dir-hero .pill svg { width: 1.2em; height: 1.2em; }
   .lost { display: inline-block; margin-bottom: 1.2rem; background: var(--night); color: var(--yellow); font: 800 .9rem/1.3 var(--body); padding: .6rem 1rem; border-radius: 12px; rotate: -1.5deg; }
   .find { display: block; max-width: 520px; margin: 1.8rem auto 0; }
@@ -142,11 +225,17 @@
   .dir { background: var(--cream); padding-block: clamp(3rem, 7vw, 5rem); }
   .region + .region { margin-top: 3.5rem; }
   .region h2 { font-size: clamp(2rem, 4.5vw, 3.2rem); color: var(--red); margin-bottom: 1.6rem; }
-  .region .count { display: inline-block; vertical-align: middle; font: 800 .8rem/1 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--night); background: var(--yellow); padding: .5rem .8rem; border-radius: 999px; rotate: 3deg; margin-left: .5rem; }
-  .bgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.6rem 1.3rem; }
-  .bcard { display: flex; flex-direction: column; gap: .35rem; height: 100%; text-decoration: none; background: var(--white); border-radius: 22px; padding: .8rem .8rem 1.1rem; rotate: var(--tilt); box-shadow: 7px 7px 0 var(--red); transition: rotate .3s var(--boing), translate .3s var(--boing), box-shadow .3s; }
-  .bcard:hover, .bcard:focus-visible { rotate: 0deg; translate: 0 -4px; box-shadow: 10px 12px 0 var(--deep); }
-  .bphoto { display: block; position: relative; aspect-ratio: 4/3; border-radius: 40% 60% 45% 55% / 18% 22% 16% 20%; overflow: hidden; background: var(--yellow); margin-bottom: .5rem; }
+  .region .count { display: inline-block; vertical-align: middle; font: 800 .8rem/1 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--white); background: var(--red); padding: .5rem .8rem; border-radius: 999px; rotate: 3deg; margin-left: .5rem; }
+  .region { overflow: hidden; }
+  .bgrid { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.3rem; width: max-content; animation: card-drift-forward 22s linear infinite; }
+  .region:first-child .bgrid { animation-duration: 40s; }
+  .region:nth-of-type(2) .bgrid { animation-name: card-drift-reverse; animation-duration: 22s; }
+  .bgrid > li { flex: 0 0 clamp(230px, 22vw, 280px); }
+  @keyframes card-drift-forward { from { transform: translateX(0); } to { transform: translateX(calc(-33.333333% - .433333rem)); } }
+  @keyframes card-drift-reverse { from { transform: translateX(calc(-33.333333% - .433333rem)); } to { transform: translateX(0); } }
+  .bcard { display: flex; flex-direction: column; gap: .35rem; height: 100%; text-decoration: none; background: var(--yellow); border-radius: 22px; padding: .8rem .8rem 1.1rem; rotate: 0deg; box-shadow: none; transition: translate .3s var(--boing); }
+  .bcard:hover, .bcard:focus-visible { translate: 0 -4px; box-shadow: none; }
+  .bphoto { display: block; position: relative; aspect-ratio: 1 / 1; border-radius: 22px; overflow: hidden; background: var(--yellow); margin-bottom: .5rem; }
   .bphoto img { width: 100%; height: 100%; object-fit: cover; }
   .bphoto.ph { display: grid; place-items: center; }
   .bphoto.ph img { width: 48%; height: auto; border-radius: 50%; rotate: 8deg; }
@@ -157,13 +246,27 @@
   .bcard .see { margin-top: auto; padding: .7rem .2rem 0; font: 800 .85rem/1 var(--body); color: var(--deep); }
   .bcard:hover .see { color: var(--red); }
   @media (max-width: 600px) {
-    .bgrid { grid-template-columns: 1fr 1fr; gap: 1.1rem .8rem; }
-    .bcard { border-radius: 16px; padding: .55rem .55rem .8rem; box-shadow: 5px 5px 0 var(--red); }
+    .foot { grid-template-columns: 1fr 1fr; }
+    .foot > :first-child { grid-column: 1 / -1; }
+    .bgrid { gap: .8rem; animation-duration: 22s; }
+    .region:first-child .bgrid { animation-duration: 40s; }
+    .region:nth-of-type(2) .bgrid { animation-duration: 22s; }
+    .bcard { border-radius: 16px; padding: .55rem .55rem .8rem; box-shadow: none; }
     .bcard b { font-size: 1.05rem; }
     .bcard small { font-size: .74rem; }
     .bcard .see { font-size: .76rem; }
     .bphoto em { font-size: .55rem; }
     .region .count { display: table; margin: .6rem 0 0; }
+    .more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .open { --z: calc(1 - .12 * var(--p)); --ry: 50%; height: auto; padding-bottom: 3rem; }
+    .stage { position: relative; top: 0; height: auto; overflow: visible; }
+    .open .photo { position: relative; aspect-ratio: 4 / 3; transform-origin: 50% 100%; }
+    .plate { position: relative; top: 0; padding-top: 1rem; }
+    .open .back { top: .8rem; left: .8rem; padding: .7rem .95rem; font-size: .82rem; }
+    .open .sticker.burst { top: 3%; right: 2%; }
+    .open .sticker.tag { display: none; }
+    .s1 .plate h1 { font-size: min(5rem, 92vw / (var(--n) * .7)); }
+    .s1 .plate h1.long { white-space: normal; text-align: center; padding-inline: 1rem; --n: 14 !important; }
   }
   .none { text-align: center; font-weight: 700; color: var(--ink-soft); }
 
@@ -194,14 +297,15 @@
     </a>
     <nav class="main" aria-label="Main">
       <ul>
+        <li><a href="index.html">Home</a></li>
         <li><a href="index.html#food">Menu</a></li>
         <li><a href="branch.html" aria-current="page">Branches</a></li>
-        <li><a href="index.html#franchise">Franchise</a></li>
-        <li><a href="index.html#story">About</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
         <li><a href="index.html#careers">Careers</a></li>
       </ul>
     </nav>
-    <a class="btn btn-yellow btn-sm" href="#franchise">Franchise with us</a>
   </div>
 </header>
 
@@ -211,20 +315,27 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="logo" href="index.html?home" aria-label="Crazy Curry home"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
-      <nav aria-label="Footer">
+      <div>
+        <a class="logo" href="index.html?intro" aria-label="Crazy Curry home"><img src="img/logo-oneline.png" width="1060" height="215" alt="#ChickItOut Crazy Curry logo" loading="lazy"></a>
+        <p>The first and original curry fried chicken.<br>112B N. Domingo St., Quezon City</p>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href="mailto:franchise@crazycurryph.com">franchise@crazycurryph.com</a></li>
+          <li><a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></li>
+          <li><a href="mailto:crazycurrycareers@gmail.com">crazycurrycareers@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
         <ul>
           <li><a href="index.html#food">Menu</a></li>
           <li><a href="branch.html">Branches</a></li>
-          <li><a href="index.html#franchise">Franchise</a></li>
-          <li><a href="index.html#story">About</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="index.html#careers">Careers</a></li>
         </ul>
-      </nav>
-      <div class="socials">
-        <a href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.6c0-.4.3-.6.6-.6z"/></svg></a>
-        <a href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
-        <a href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 3c.4 2.3 1.8 3.8 4 4v3.3c-1.5 0-2.8-.4-4-1.2v6.2A6.3 6.3 0 1 1 10.2 9v3.4a3 3 0 1 0 2.9 3V3h3.4z"/></svg></a>
       </div>
     </div>
     <div class="others" id="others"></div>
@@ -234,6 +345,21 @@
 
 <script src="data/branches.js"></script>
 <script>
+  // Give every button the same rolling label interaction as the homepage.
+  const rollButtons = () => document.querySelectorAll('.btn').forEach(button => {
+    if (button.querySelector('.roll')) return;
+    [...button.childNodes].forEach(node => {
+      if (node.nodeType !== Node.TEXT_NODE || !node.textContent.trim()) return;
+      const roll = document.createElement('span');
+      roll.className = 'roll';
+      const label = document.createElement('span');
+      label.textContent = node.textContent.trim();
+      roll.append(label);
+      node.replaceWith(roll);
+    });
+  });
+  rollButtons();
+
   const ICONS = {
     chicken: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.5 3.5a5 5 0 0 1 4 8.2c-1.4 1.7-3.7 2-5.6 1.4L9.6 17.4a2 2 0 1 1-2.6 2.6 2 2 0 1 1-2.6-2.6 2 2 0 1 1 2.6-2.6l4.3-4.3c-.6-1.9-.3-4.2 1.4-5.6a5 5 0 0 1 2.8-1.4z"/></svg>',
     support: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11l3 3 7-7"/><path d="M21 12a9 9 0 1 1-6-8.5"/></svg>',
@@ -257,28 +383,30 @@
 
   // Footer: every other branch, as quick links
   const others = (current) => `
-    <h3>${current ? 'More Crazy Curry branches' : 'Pick a branch'}</h3>
-    <ul>${list.map(x => `<li><a href="branch.html?b=${x.slug}"${current && x.slug === current.slug ? ' aria-current="page"' : ''}>${esc(x.name)}</a></li>`).join('')}</ul>`;
+    <h2>${current ? 'More Crazy Curry branches' : 'Pick a branch'}</h2>
+    <ul>${list.filter(x => !current || x.slug !== current.slug).map(x => `<li><a href="branch.html?b=${x.slug}" data-photo="${esc(x.photo || 'img/rooster.webp')}"><b>${esc(x.name)}</b><small>${esc(x.city)}</small></a></li>`).join('')}</ul>`;
 
   // Franchise CTA: shared by the branch pages and the branch directory
   const f = window.FRANCHISE_CTA;
   const cta = (eyebrow, from) => {
     const fill = s => s.replace('{count}', list.length).replace('{branch}', encodeURIComponent(from));
+    const compact = from !== 'Branches';
     return `
-      <section class="s3 rays" id="franchise">
+       <section class="s3" id="franchise">
         <div class="wrap">
-          <p class="fomo pop"><span>${esc(fill(eyebrow || f.eyebrow))}</span></p>
-          <div class="cta pop">
-            <span class="s-a" aria-hidden="true">Be your own boss!</span>
-            <img class="chili" src="img/star.svg" alt="">
-            <h2>${esc(f.header)}</h2>
+          <p class="fomo ${compact ? 'compact' : ''} pop"><span>${compact ? 'Be Your Own Boss!' : esc(fill(eyebrow || f.eyebrow))}</span></p>
+          <div class="cta${compact ? ' compact' : ''} pop">
+            ${compact ? '' : `<span class="s-a" aria-hidden="true">Be your own boss!</span>
+            <svg class="cta-crunch cta-crunch-top" viewBox="-7 -9 158 166" aria-hidden="true"><path d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/></svg>
+            <svg class="cta-crunch cta-crunch-bottom" viewBox="-7 -9 158 166" aria-hidden="true"><path d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/></svg>`}
+            <h2>${compact ? 'Yours could be next!' : esc(f.header)}</h2>
             <p class="sub">${esc(f.subline)}</p>
-            <ul class="perks">${f.perks.map(p => `<li>${ICONS[p.icon] || ''}${esc(p.text)}</li>`).join('')}</ul>
+            ${compact ? '' : `<ul class="perks">${f.perks.map(p => `<li>${ICONS[p.icon] || ''}${esc(p.text)}</li>`).join('')}</ul>`}
             <div class="go">
               <a class="btn btn-red" href="${esc(fill(f.button.href))}">${ICONS.mail} ${esc(f.button.label)}</a>
               <a class="alt" href="${esc(f.secondary.href)}" target="_blank" rel="noopener">${esc(f.secondary.label)} →</a>
             </div>
-            <span class="s-b" aria-hidden="true">Slots are limited</span>
+            ${compact ? '' : '<span class="s-b" aria-hidden="true">Slots are limited</span>'}
           </div>
         </div>
       </section>`;
@@ -289,7 +417,7 @@
     document.title = 'Crazy Curry · All branches';
     const regions = [...new Set(list.map(x => x.region))];
     const card = (x, i) => `
-      <li><a class="bcard" href="branch.html?b=${x.slug}" style="--tilt:${[-1.6, 1.2, -.8, 1.8][i % 4]}deg" data-search="${esc((x.name + ' ' + x.city + ' ' + (x.address || '')).toLowerCase())}">
+      <li><a class="bcard" href="branch.html?b=${x.slug}" data-search="${esc((x.name + ' ' + x.city + ' ' + (x.address || '')).toLowerCase())}">
         <span class="bphoto${x.photo ? '' : ' ph'}">${x.photo
           ? `<img src="${esc(x.photo)}" alt="" loading="lazy">`
           : `<img src="img/rooster.webp" alt="" loading="lazy"><em>Photo soon</em>`}</span>
@@ -320,6 +448,15 @@
         </div>
       </section>
       ${cta(null, 'Branches')}`;
+    document.querySelectorAll('.bgrid').forEach(grid => {
+      const originals = [...grid.children];
+      for (let repeat = 0; repeat < 2; repeat++) originals.forEach(item => {
+        const clone = item.cloneNode(true);
+        clone.dataset.clone = 'true';
+        clone.querySelectorAll('a').forEach(a => { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); });
+        grid.appendChild(clone);
+      });
+    });
     document.getElementById('others').remove();
 
     const q = document.getElementById('q');
@@ -327,52 +464,86 @@
       const t = q.value.trim().toLowerCase(); let total = 0;
       document.querySelectorAll('.region').forEach(r => {
         let n = 0;
-        r.querySelectorAll('.bcard').forEach(c => { const hit = !t || c.dataset.search.includes(t); c.parentElement.hidden = !hit; if (hit) n++; });
+        r.querySelectorAll('.bcard').forEach(c => { const hit = !t || c.dataset.search.includes(t); c.parentElement.hidden = !hit; if (hit && !c.closest('li').dataset.clone) n++; });
         r.hidden = !n; r.querySelector('.count').textContent = `${n} ${n === 1 ? 'branch' : 'branches'}`; total += n;
       });
       document.getElementById('none').hidden = total > 0;
     };
     q.addEventListener('input', filter); filter();
   } else {
-    const where = b.address || b.city;
     document.title = `Crazy Curry ${b.name} · ${b.city}`;
+    const maps = `https://www.google.com/maps/search/${encodeURIComponent(b.map || b.address || b.city)}`;
 
     page.innerHTML = `
-      <!-- SECTION 1: opening photo + BRANCH NAME -->
-      <section class="s1 rays">
-        <div class="wrap">
+      <section class="s1 rays open">
+        <div class="stage">
+          ${b.photo
+            ? `<div class="photo"><img src="${esc(b.photo)}" alt="Crazy Curry ${esc(b.name)} branch" fetchpriority="high"></div>`
+            : `<div class="photo placeholder"><img src="img/rooster.webp" alt=""><p>Opening photo coming soon</p></div>`}
           <a class="back" href="branch.html">← All branches</a>
-          <div class="photo-wrap pop">
-            <span class="sticker burst" aria-hidden="true">Now<br>open!</span>
-            ${b.photo
-              ? `<div class="photo"><img src="${esc(b.photo)}" alt="Grand opening of Crazy Curry ${esc(b.name)}" fetchpriority="high"></div>`
-              : `<div class="photo placeholder"><img src="img/rooster.webp" alt=""><p>Opening photo coming soon</p></div>`}
-            <span class="sticker tag" aria-hidden="true">#ChickItOut</span>
-          </div>
-          <h1 aria-label="${esc(b.name)}">${wobble(b.name)}</h1>
-          <div class="city"><span class="pill">${ICONS.pin} ${esc(b.city)}</span></div>
-        </div>
-      </section>
-
-      <!-- SECTION 2: BRANCH LOCATION + story -->
-      <section class="s2">
-        <img class="doodle d1" src="img/star.svg" alt="">
-        <img class="doodle d2" src="img/star.svg" alt="">
-        <div class="wrap pop">
-          <p class="eyebrow">📍 Find us at</p>
-          <h2>${esc(where)}</h2>
-          <p class="story">${b.story
-            ? esc(b.story)
-            : `Crazy Curry ${esc(b.name)} brings the first and original curry fried chicken to ${esc(b.city)}. Crispy outside, juicy inside and full of bold curry flavor. Come hungry, leave a little bit crazy. <span class="todo">Branch story: to write</span>`}</p>
-          <div class="actions">
-            <a class="btn btn-red" href="https://www.google.com/maps/search/${encodeURIComponent(b.map)}" target="_blank" rel="noopener">${ICONS.pin} Get directions</a>
+          <svg class="branch-crunch branch-crunch-top" viewBox="-7 -9 158 166" aria-hidden="true"><path d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/></svg>
+          <svg class="branch-crunch branch-crunch-bottom" viewBox="-7 -9 158 166" aria-hidden="true"><path d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/></svg>
+          <span class="sticker tag" aria-hidden="true">#ChickItOut</span>
+          <div class="plate">
+            <h1${b.name.length > 18 ? ' class="long"' : ''} aria-label="${esc(b.name)}">${wobble(b.name)}</h1>
+            <div class="city"><a class="btn btn-yellow btn-sm" href="${maps}" target="_blank" rel="noopener">Get directions</a></div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 3: franchise CTA -->
+      <section class="more">
+        <div class="wrap">${others(b)}</div>
+      </section>
+
       ${cta(b.eyebrow, b.name)}`;
-    document.getElementById('others').innerHTML = others(b);
+    shrink();
+    document.getElementById('others').remove();
+    const peek = document.createElement('div');
+    peek.className = 'peek';
+    peek.setAttribute('aria-hidden', 'true');
+    peek.innerHTML = '<img alt="">';
+    document.body.append(peek);
+    const peekImg = peek.querySelector('img');
+    document.querySelectorAll('.more li a').forEach(link => {
+      const show = event => {
+        peekImg.src = link.dataset.photo;
+        document.documentElement.style.setProperty('--peek-y', `${event?.clientY || innerHeight * .5}px`);
+        peek.classList.add('on');
+      };
+      link.addEventListener('mouseenter', show);
+      link.addEventListener('mousemove', show);
+      link.addEventListener('mouseleave', () => peek.classList.remove('on'));
+      link.addEventListener('focus', () => show());
+      link.addEventListener('blur', () => peek.classList.remove('on'));
+    });
+  }
+  rollButtons();
+
+  function shrink() {
+    const open = document.querySelector('.open');
+    if (!open) return;
+    const stage = open.querySelector('.stage');
+    const photo = open.querySelector('.photo');
+    const bar = document.querySelector('header');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let queued = false;
+    const draw = () => {
+      queued = false;
+      const top = bar.offsetHeight;
+      const pinned = innerWidth > 900;
+      open.style.setProperty('--bar', `${top}px`);
+      const travel = pinned ? (open.offsetHeight - stage.offsetHeight) * .85 : photo.offsetHeight * .6;
+      const p = calm.matches ? 1 : Math.min(1, Math.max(0, (top - open.getBoundingClientRect().top) / travel));
+      open.style.setProperty('--p', p.toFixed(4));
+      open.classList.toggle('photo-done', p >= 0.9999);
+    };
+    const ask = () => {
+      if (!queued) { queued = true; requestAnimationFrame(draw); }
+    };
+    addEventListener('scroll', ask, { passive: true });
+    addEventListener('resize', ask);
+    calm.addEventListener('change', ask);
+    draw();
   }
 
   // Pop sections in as they scroll into view
