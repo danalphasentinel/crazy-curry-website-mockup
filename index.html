@@ -207,7 +207,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   nav a:hover, nav a[aria-current] { color: var(--white); }
 
   /* Hero */
-  .hero-flow { background: var(--night); --ray: transparent; --rx: 67%; --ry: 0px; }
+  .hero-flow { background: var(--yellow); --ray: rgb(255 255 255 / .2); --rx: 68%; --ry: 0px; }
   .hero { background: transparent; display: grid; align-content: center; min-height: calc(100svh - var(--bar, 68px) - var(--notice, 33px)); }
   .hero-grid { display: grid; align-items: center; text-align: center; padding: 2rem 0 5rem; gap: 1.6rem; }
   .hero h1 {
@@ -268,18 +268,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   .hero { min-height: auto; padding-block: clamp(1rem, 3vw, 2rem); }
   .hero-grid {
     width: min(1200px, calc(100% - 2rem)); min-height: clamp(320px, 50vw, 560px); box-sizing: border-box;
-    grid-template-columns: 1.05fr .95fr; background: var(--night); border-radius: 1rem; overflow: hidden;
+    grid-template-columns: 1.05fr .95fr; background: transparent; border-radius: 0; overflow: visible;
     padding: clamp(1.25rem, 4vw, 4rem); gap: clamp(1rem, 4vw, 3rem); text-align: left;
   }
-  .hero-copy { display: grid; align-content: center; justify-items: start; gap: clamp(1rem, 2vw, 1.6rem); }
-  .hero-brand { width: min(390px, 100%); height: auto; justify-self: center; mix-blend-mode: lighten; filter: contrast(1.18) saturate(1.08); clip-path: inset(0 0 1px); }
+  .hero-copy { display: grid; align-content: center; justify-items: start; gap: clamp(.6rem, 1.2vw, 1rem); }
+  .hero-brand { width: min(400px, 100%); height: auto; justify-self: center; transform: translateY(15px); filter: contrast(1.18) saturate(1.1); image-rendering: auto; clip-path: inset(0 0 1px); }
   .hero h1 { white-space: normal; font-size: clamp(2rem, 5vw, 4.5rem); margin: 0; }
-  .hero h1 .hero-title-kicker { display: block; font: 700 calc(.72em - 6px)/.98 var(--head); color: var(--yellow); letter-spacing: .045em; margin-bottom: .16em; white-space: nowrap; }
+  .hero h1 .hero-title-kicker { display: block; font: 700 calc(.72em - 6px)/.98 var(--head); color: var(--ink); letter-spacing: .045em; margin-bottom: .16em; white-space: nowrap; }
   .hero h1 .hero-title-main { display: block; font-family: var(--head); font-size: clamp(1.5rem, 4vw, 3.4rem); line-height: .9; letter-spacing: .012em; white-space: nowrap; color: var(--red); }
-  .hero h1 .hero-title-main strong { display: inline; font-size: inherit; }
+  .hero h1 .hero-title-main strong { display: inline; font-size: inherit; color: var(--ink); }
   .hero-actions { justify-content: flex-start; }
-  .hero-actions .btn-night { background: var(--yellow); color: var(--ink); }
-  .hero-actions .btn-night:hover { background: var(--yellow); color: var(--ink); }
+  .hero-actions .btn-night { background: var(--night); color: var(--yellow); }
+  .hero-actions .btn-night:hover { background: var(--night); color: var(--yellow); }
   .hero-photo { width: min(130%, 560px); align-self: center; transform: scale(1.06); }
 
   @media (max-width: 900px) {
@@ -288,7 +288,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.8rem; }
   /* Collab strip, right under the hero */
-  .collab { background: var(--yellow); --ray: rgb(255 255 255 / .2); --rx: 72%; --ry: 50%; color: var(--ink); }
+  .collab { background: transparent; --ray: transparent; color: var(--ink); }
   .collab-stage { position: relative; display: grid; align-items: center; min-height: calc(100svh - var(--bar, 68px)); overflow: clip; }
   .collab-grid { display: grid; padding-inline: 2%; grid-template-columns: .8fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   .collab-copy { display: grid; justify-items: start; gap: 1.1rem; }
@@ -415,7 +415,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   .empty.show { display: block; }
 
   /* Franchise: yellow with rays */
-  #franchise { background: var(--yellow); color: var(--ink); --ray: rgb(255 255 255 / .2); --rx: 90%; --ry: 8%; }
+  #franchise { display: none; background: var(--yellow); color: var(--ink); --ray: rgb(255 255 255 / .2); --rx: 90%; --ry: 8%; }
   #franchise h2 { color: var(--deep); max-width: 20ch; margin-top: 1rem; }
   #franchise h2 em { font-style: normal; color: var(--red); }
   .fr-intro { display: grid; grid-template-columns: 1fr; gap: 1.2rem; max-width: 760px; }
@@ -463,7 +463,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   footer { background: var(--night); color: var(--muted); padding-block: 2.5rem 2rem; border-top: 1px solid rgb(255 255 255 / .08); font-size: .95rem; }
   .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
   .foot .logo { background: transparent; border-radius: 0; padding: 0; margin-bottom: 1rem; }
-  .foot .logo img { content: url("img/logo-crazycurry.png"); width: min(180px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
+  .foot .logo img { content: url("img/logo-crazycurry.png"); width: min(188px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
   .foot h4 { font: 700 1.1rem/1 var(--head); text-transform: uppercase; color: var(--yellow); margin: 0 0 .9rem; }
   .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
   .foot a { text-decoration: none; }
@@ -536,10 +536,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
     </a>
     <nav aria-label="Main">
       <ul>
-        <li><a href="#food">Home</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#food">Menu</a></li>
         <li><a href="branch.html">Branches</a></li>
-        <li><a href="#franchise">Franchise</a></li>
-        <li><a href="about.html">Story</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#faq">FAQ</a></li>
         <li><a href="https://homepage-latest-build-12-17.vercel.app/index.html#careers">Careers</a></li>
       </ul>
     </nav>
@@ -552,11 +554,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   <div class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <img class="hero-brand" src="img/logo-crazycurry-transparent.png" width="1060" height="215" alt="Crazy Curry">
+        <img class="hero-brand" src="img/logo-crazycurry-black.png" width="1060" height="215" alt="Crazy Curry">
         <h1><span class="hero-title-kicker">The first and original</span><span class="hero-title-main">CURRY-FRIED <strong class="hero-chicken">chicken.</strong></span></h1>
         <div class="hero-actions">
           <a class="btn btn-red" href="branch.html"><span class="roll"><span>Find a branch</span></span></a>
-          <a class="btn btn-night" href="#franchise"><span class="roll"><span>Franchise with us</span></span></a>
+          <a class="btn btn-night" href="franchise.html"><span class="roll"><span>Franchise with us</span></span></a>
         </div>
       </div>
       <div class="hero-photo">
@@ -785,10 +787,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
       <div>
         <h4>Explore</h4>
         <ul>
+          <li><a href="#food">Menu</a></li>
           <li><a href="branch.html">Branches</a></li>
-          <li><a href="#franchise">Franchise</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="https://homepage-latest-build-12-17.vercel.app/index.html#careers">Careers</a></li>
-          <li><a href="about.html">Story</a></li>
         </ul>
       </div>
     </div>
@@ -798,7 +801,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
 
 <div class="dock" aria-label="Quick actions">
   <a class="btn btn-yellow" href="branch.html">Find a branch</a>
-  <a class="btn btn-red" href="#franchise">Franchise</a>
+  <a class="btn btn-red" href="franchise.html">Franchise</a>
 </div>
 
 <div class="video-modal" id="collab-video" role="dialog" aria-modal="true" aria-label="Inigo Pascual collab video" hidden>
@@ -858,7 +861,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   };
   syncBars();
   window.addEventListener('resize', syncBars);
-  const syncRayOrigin = () => heroFlow.style.setProperty('--ry', `${heroSection.offsetHeight * .55}px`);
+  const heroPhoto = document.querySelector('.hero-photo');
+  const syncRayOrigin = () => {
+    if (!heroFlow || !heroPhoto) return;
+    const flow = heroFlow.getBoundingClientRect();
+    const photo = heroPhoto.getBoundingClientRect();
+    heroFlow.style.setProperty('--rx', `${((photo.left + photo.width / 2 - flow.left) / flow.width) * 100}%`);
+    heroFlow.style.setProperty('--ry', `${photo.top + photo.height / 2 - flow.top}px`);
+  };
   syncRayOrigin();
   window.addEventListener('resize', syncRayOrigin);
 

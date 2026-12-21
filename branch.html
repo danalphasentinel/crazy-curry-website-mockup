@@ -59,11 +59,11 @@
   /* ---------- NAVBAR (top) ---------- */
   header { position: sticky; top: 0; z-index: 20; background: var(--night); border-bottom: 1px solid rgb(255 255 255 / .18); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .65rem; }
-  .logo { display: inline-flex; background: transparent; border-radius: 0; padding: 0; transition: transform .3s var(--boing); }
-  .logo:hover { transform: scale(1.05); }
+  .logo { display: inline-flex; background: transparent; border-radius: 0; padding: 0; }
   .logo img { height: clamp(34px, 4vw, 46px); width: auto; }
   header .logo img { content: url("img/logo-crazycurry.png"); width: min(180px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
   nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; font: 700 .95rem/1 var(--body); }
+  .bar nav { margin-left: auto; }
   nav a { text-decoration: none; color: var(--yellow); transition: color .2s; }
   nav a:hover, nav a[aria-current] { color: var(--white); }
 
@@ -193,7 +193,7 @@
   footer { background: var(--night); color: var(--muted); padding-block: 2.5rem 2rem; border-top: 1px solid rgb(255 255 255 / .08); font-size: .95rem; }
   .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
   .foot .logo { background: transparent; border-radius: 0; padding: 0; margin-bottom: 1rem; }
-  .foot .logo img { content: url("img/logo-crazycurry.png"); width: min(180px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
+  .foot .logo img { content: url("img/logo-crazycurry.png"); width: min(188px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
   .foot h4 { font: 700 1.1rem/1 var(--head); text-transform: uppercase; color: var(--yellow); margin: 0 0 .9rem; }
   .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
   .foot a { text-decoration: none; }
@@ -214,7 +214,7 @@
   /* Not-found state */
   /* ---------- BRANCH DIRECTORY (branch.html with no ?b=) ---------- */
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .dir-hero { text-align: center; --rx: 50%; --ry: 60%; }
+  .dir-hero { text-align: center; --rx: 50%; --ry: calc(60% - 100px); }
   .dir-hero h1 { margin-top: 1.2rem; }
    .dir-hero .lede { max-width: 46ch; margin: 1rem auto 0; color: var(--night); font-size: clamp(1.05rem, 1.5vw, 1.2rem); }
   .dir-hero .pill svg { width: 1.2em; height: 1.2em; }
@@ -228,6 +228,7 @@
   .region .count { display: inline-block; vertical-align: middle; font: 800 .8rem/1 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--white); background: var(--red); padding: .5rem .8rem; border-radius: 999px; rotate: 3deg; margin-left: .5rem; }
   .region { overflow: hidden; }
   .bgrid { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.3rem; width: max-content; animation: card-drift-forward 22s linear infinite; }
+  .region:first-child .bgrid { animation-duration: 40s; }
   .region:nth-of-type(2) .bgrid { animation-name: card-drift-reverse; animation-duration: 22s; }
   .bgrid > li { flex: 0 0 clamp(230px, 22vw, 280px); }
   @keyframes card-drift-forward { from { transform: translateX(0); } to { transform: translateX(calc(-33.333333% - .433333rem)); } }
@@ -248,6 +249,7 @@
     .foot { grid-template-columns: 1fr 1fr; }
     .foot > :first-child { grid-column: 1 / -1; }
     .bgrid { gap: .8rem; animation-duration: 22s; }
+    .region:first-child .bgrid { animation-duration: 40s; }
     .region:nth-of-type(2) .bgrid { animation-duration: 22s; }
     .bcard { border-radius: 16px; padding: .55rem .55rem .8rem; box-shadow: none; }
     .bcard b { font-size: 1.05rem; }
@@ -295,14 +297,15 @@
     </a>
     <nav class="main" aria-label="Main">
       <ul>
-        <li><a href="index.html#food">Home</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#food">Menu</a></li>
         <li><a href="branch.html" aria-current="page">Branches</a></li>
-        <li><a href="index.html#franchise">Franchise</a></li>
-        <li><a href="index.html#story">Story</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
         <li><a href="index.html#careers">Careers</a></li>
       </ul>
     </nav>
-    <a class="btn btn-yellow btn-sm" href="#franchise">Franchise with us</a>
   </div>
 </header>
 
@@ -327,10 +330,10 @@
       <div>
         <h4>Explore</h4>
         <ul>
-          <li><a href="index.html#food">Home</a></li>
+          <li><a href="index.html#food">Menu</a></li>
           <li><a href="branch.html">Branches</a></li>
-          <li><a href="index.html#franchise">Franchise</a></li>
-          <li><a href="index.html#story">Story</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="index.html#careers">Careers</a></li>
         </ul>
       </div>

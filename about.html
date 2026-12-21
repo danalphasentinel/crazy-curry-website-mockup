@@ -32,7 +32,7 @@
   .wrap { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
   h1, h2, h3 { font-family: var(--head); font-weight: 700; text-transform: uppercase; line-height: .95; margin: 0; text-wrap: balance; }
   .todo { display: inline-block; font: 800 .7rem/1 var(--body); letter-spacing: .05em; text-transform: uppercase; color: var(--night); background: var(--yellow); padding: .4rem .6rem; border-radius: 6px; vertical-align: middle; }
-  .pill { display: inline-flex; align-items: center; gap: .5rem; font: 800 .8rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--deep); background: var(--white); padding: .6rem 1rem; border-radius: 999px; }
+  .pill { display: inline-flex; align-items: center; gap: .5rem; font: 800 .8rem/1 var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--white); background: var(--red); padding: .6rem 1rem; border-radius: 999px; }
 
   /* Buttons */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; font: 800 1rem/1 var(--body); text-decoration: none; padding: 1rem 1.6rem; border-radius: 999px; border: 0; cursor: pointer; transition: transform .25s var(--boing), background .2s; }
@@ -58,11 +58,11 @@
   /* ---------- NAVBAR (top) ---------- */
   header { position: sticky; top: 0; z-index: 20; background: var(--night); border-bottom: 1px solid rgb(255 255 255 / .18); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .65rem; }
-  .logo { display: inline-flex; background: transparent; border-radius: 0; padding: 0; transition: transform .3s var(--boing); }
-  .logo:hover { transform: scale(1.05); }
+  .logo { display: inline-flex; background: transparent; border-radius: 0; padding: 0; }
   .logo img { height: clamp(34px, 4vw, 46px); width: auto; }
   header .logo img { content: url("img/logo-crazycurry.png"); width: min(180px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
   nav ul { display: flex; gap: 1.8rem; list-style: none; margin: 0; padding: 0; font: 700 .95rem/1 var(--body); }
+  .bar nav { margin-left: auto; }
   nav a { text-decoration: none; color: var(--yellow); transition: color .2s; }
   nav a:hover, nav a[aria-current] { color: var(--white); }
 
@@ -138,7 +138,7 @@
   footer { background: var(--night); color: var(--muted); padding-block: 2.5rem 2rem; border-top: 1px solid rgb(255 255 255 / .08); font-size: .95rem; }
   .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2.5rem; }
   .foot .logo { background: transparent; border-radius: 0; padding: 0; margin-bottom: 1rem; }
-  .foot .logo img { content: url("img/logo-crazycurry.png"); width: min(180px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
+  .foot .logo img { content: url("img/logo-crazycurry.png"); width: min(188px, 40vw); height: auto; mix-blend-mode: screen; clip-path: inset(0 0 1px); }
   .foot h4 { font: 700 1.1rem/1 var(--head); text-transform: uppercase; color: var(--yellow); margin: 0 0 .9rem; }
   .foot ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
   .foot a { text-decoration: none; }
@@ -181,14 +181,15 @@
     </a>
     <nav class="main" aria-label="Main">
       <ul>
-        <li><a href="index.html#food">Home</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="index.html#food">Menu</a></li>
         <li><a href="branch.html">Branches</a></li>
-        <li><a href="index.html#franchise">Franchise</a></li>
-        <li><a href="about.html" aria-current="page">Story</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+        <li><a href="about.html" aria-current="page">About</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
         <li><a href="index.html#careers">Careers</a></li>
       </ul>
     </nav>
-    <a class="btn btn-yellow btn-sm" href="index.html#franchise">Franchise with us</a>
   </div>
 </header>
 
@@ -259,10 +260,11 @@
       <div>
         <h4>Explore</h4>
         <ul>
+          <li><a href="index.html#food">Menu</a></li>
           <li><a href="branch.html">Branches</a></li>
-          <li><a href="index.html#franchise">Franchise</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="about.html">About</a></li>
           <li><a href="index.html#careers">Careers</a></li>
-          <li><a href="about.html">Story</a></li>
         </ul>
       </div>
     </div>

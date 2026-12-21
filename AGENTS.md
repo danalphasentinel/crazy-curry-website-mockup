@@ -113,6 +113,12 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 ## 8. Handoff log (newest first)
 
+- 2026-12-21 · Mack + Codex · Standardized the global header across index.html, branch.html, and about.html with one shared navigation treatment, logo sizing, colors, and alignment. No push or PR yet; next: review header consistency across pages.
+- 2026-12-21 · Mack + Codex · Slowed only the Metro Manila branch-card carousel to 40 seconds; other regional carousels remain unchanged. No push or PR yet; next: review the top carousel speed.
+- 2026-12-21 · Mack + Codex · Updated the global header navigation to Home, Menu, Branches, Franchise, About, FAQ, and Careers across the homepage, branch directory, and About page. No push or PR yet; next: add or confirm the FAQ destination.
+- 2026-12-21 · Mack + Codex · Moved the homepage franchise content into a standalone franchise.html landing page and updated Franchise links across active pages. The original homepage section is hidden to avoid duplication. No push or PR yet; next: review the new landing page.
+- 2026-12-21 · Mack + Codex · Matched franchise.html to the supplied franchise references and reused the original embedded format-card artwork from index.html. No push or PR yet; next: review the landing page at desktop and mobile widths.
+
 Add one line at the end of every session: date · who · what changed · branch/PR · what's next.
 
 - 2026-12-16 · Dan + Claude · Hero Section Option 2 moved into index.html for the live site. Web-size videos in media/web/; keep videos over 50 MB out of git. Next: confirm 14 or 15 branches (the milestone video says 15).
@@ -273,6 +279,26 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-21 · Mack + Codex · Restored the Inigo sticky scroll effect and fixed the ray-position update so the sunburst remains anchored behind the video’s initial card state. No push or PR yet; next: review the scroll behavior.
 - 2026-12-21 · Mack + Codex · Changed the homepage “Franchise with us” button label to black while keeping its yellow background. No push or PR yet; next: review the hero CTA.
 - 2026-12-21 · Mack + Codex · Linked the homepage header and footer Careers navigation items to the supplied Vercel Careers URL. No push or PR yet; next: review the external Careers link.
+- 2026-12-21 · Mack + Codex · Restored the homepage hero-to-Inigo area to one continuous yellow sunburst background and anchored its origin behind the chicken bucket. No push or PR yet; next: review the main home background.
+- 2026-12-21 · Mack + Codex · Removed the black rounded hero panel so the yellow sunburst now continues visibly behind the hero content. No push or PR yet; next: review the transparent hero background.
+- 2026-12-21 · Mack + Codex · Updated the hero wordmark to black text with a red rooster, changed the hero headline to black, and changed “Franchise with us” to a black button with yellow text. No push or PR yet; next: review the hero contrast.
+- 2026-12-21 · Mack + Codex · Changed “CURRY-FRIED” to Curry Red while keeping “CHICKEN” black, and increased the hero logo’s contrast and edge sharpness. No push or PR yet; next: review the final hero typography.
+- 2026-12-21 · Mack + Codex · Removed the hero logo’s black drop-shadow outline and softened the contrast treatment for smoother edges. No push or PR yet; next: review the logo edge finish.
+- 2026-12-21 · Mack + Codex · Removed the remaining black pixels around the red rooster in the hero logo asset so the rooster no longer has a visible black outline. No push or PR yet; next: review the rooster edge.
+- 2026-12-21 · Mack + Codex · Replaced the hero logo with the supplied logo reference, removed its yellow background, restored the rooster in Curry Red, and enhanced the transparent logo quality. No push or PR yet; next: review the new logo asset.
+- 2026-12-21 · Mack + Codex · Continued Curry Red through the rooster eye and lower marked section, keeping only the small eye pupil black. No push or PR yet; next: review the completed rooster color treatment.
+- 2026-12-21 · Mack + Codex · Removed the red spill into the adjacent Z and limited the Curry Red fill to the rooster head and eye area. No push or PR yet; next: review the clean wordmark overlap.
+- 2026-12-21 · Mack + Codex · Replaced the hero logo with Mack’s supplied transparent PNG asset, preserving its black wordmark and red rooster exactly as provided. No push or PR yet; next: review the supplied logo in the hero.
+- 2026-12-21 · Mack + Codex · Enlarged the supplied hero logo by 5px, from a 390px maximum width to 395px, without changing its position. No push or PR yet; next: review the logo scale.
+- 2026-12-21 · Mack + Codex · Set the supplied hero logo maximum width to 400px without changing its position. No push or PR yet; next: review the final logo scale.
+- 2026-12-21 · Mack + Codex · Reduced hero internal spacing and removed the manual downward offset so the hero content keeps even top and bottom space. No push or PR yet; next: review the centered hero layout.
+- 2026-12-21 · Mack + Codex · Undid the last hero-spacing adjustment and restored the previous padding and downward copy offset. No push or PR yet; next: review the restored hero spacing.
+- 2026-12-21 · Mack + Codex · Reduced the internal hero-copy gap to tighten the space between the logo, headline, and buttons while keeping the hero position unchanged. No push or PR yet; next: review the tighter hero grouping.
+- 2026-12-21 · Mack + Codex · Reduced the hero-copy gap again for a tighter logo-to-headline-to-button grouping without changing element sizes. No push or PR yet; next: review the final spacing.
+- 2026-12-21 · Mack + Codex · Undid the last hero-copy spacing reduction and restored the prior internal gap. No push or PR yet; next: review the restored spacing.
+- 2026-12-21 · Mack + Codex · Moved only the hero logo downward by 5px, leaving the headline, buttons, and chicken artwork unchanged. No push or PR yet; next: review the logo alignment.
+- 2026-12-21 · Mack + Codex · Moved the hero logo down another 5px, for a total 10px downward shift. No push or PR yet; next: review the logo alignment.
+- 2026-12-21 · Mack + Codex · Moved the hero logo down another 5px, for a total 15px downward shift. No push or PR yet; next: review the logo alignment.
 - 2026-12-21 · Mack + Codex · Reduced the homepage hero top line by another 1px while keeping the centered logo and all other hero styling unchanged. No push or PR yet; next: review the top-line size.
 
 ### Open questions
@@ -286,3 +312,45 @@ Add one line at the end of every session: date · who · what changed · branch/
 - Progress files must be committed and pushed for other repository contributors to read them.
 - Never silently push progress changes. Ask Mack before pushing.
 - Before starting a new build or version, ask Dan to confirm its title unless the title was already supplied.
+
+- 2026-12-21 · Mack + Codex · Added the supplied global footer to franchise.html and standardized the #ChickItOut footer logo across index.html, branch.html, and about.html. No push or PR yet; next: review footer consistency on phone and laptop widths.
+- 2026-12-21 · Mack + Codex · Confirmed the global footer is using the supplied #ChickItOut logo asset across all active pages; no layout changes made. No push or PR yet; next: review the footer logo at phone and laptop widths.
+- 2026-12-21 · Mack + Codex · Replaced the global footer logo with the supplied Crazy Curry wordmark shown in the latest reference across all active pages. No push or PR yet; next: review the footer logo at phone and laptop widths.
+- 2026-12-21 · Mack + Codex · Fixed franchise format cards to wait for the original artwork before displaying and tightened franchise typography, colors, widths, and one-line text matching the supplied guides. No push or PR yet; next: review the franchise page at phone and laptop widths.
+- 2026-12-21 · Mack + Codex · Hardened franchise artwork initialization so cached or fast iframe loads cannot leave the format cards hidden. No push or PR yet; next: reload and review the format cards.
+- 2026-12-21 · Mack + Codex · Corrected the iframe race so franchise artwork is assigned only after all five source images exist and have valid dimensions. No push or PR yet; next: reload and review the format cards.
+- 2026-12-21 · Mack + Codex · Removed the hidden loading state from franchise format cards so they remain visible while the original artwork is assigned. No push or PR yet; next: reload and review the cards without a blank section.
+- 2026-12-21 · Mack + Codex · Extracted the five embedded franchise format artworks into local WebP assets and linked them directly in franchise.html, removing the unreliable iframe dependency. No push or PR yet; next: verify the cards in Edge and Chrome.
+- 2026-12-21 · Mack + Codex · Matched franchise typography and colors to the supplied guides: red hero top line and format heading, 64px headline cap, and white step-card copy. No push or PR yet; next: review the updated visual against the references.
+- 2026-12-21 · Mack + Codex · Forced “Creator.” onto the second hero headline line, removed excess hero height, reduced the format heading, and added the envelope icon to the inquiry button. No push or PR yet; next: review the final spacing and CTA.
+- 2026-12-21 · Mack + Codex · Added the embedded Montserrat font files to franchise.html and applied the reference body font treatment to the hero, reason descriptions, format copy, step copy, email line, and footer text. No push or PR yet; next: review subtext weight and spacing.
+- 2026-12-21 · Mack + Codex · Increased every text size in the supplied franchise hero/reasons/format-heading area by 1px while preserving the existing layout and wrapping. No push or PR yet; next: review the one-pixel size adjustment.
+- 2026-12-21 · Mack + Codex · Reduced the three reason-column text sizes by 1px as requested, leaving the hero and format-heading typography unchanged. No push or PR yet; next: review the reason section.
+- 2026-12-21 · Mack + Codex · Reduced the “Pick the format that fits you” heading by 3px without changing the other franchise typography. No push or PR yet; next: review the format heading.
+- 2026-12-21 · Mack + Codex · Reduced the format-section supporting paragraph by 1px without changing the heading or other sections. No push or PR yet; next: review the format intro copy.
+- 2026-12-21 · Mack + Codex · Reduced the franchise-territories pill text by 1px without changing its styling or layout. No push or PR yet; next: review the pill.
+- 2026-12-21 · Mack + Codex · Top-aligned the format heading and supporting subtext so the two blocks share the same alignment. No push or PR yet; next: review the format header.
+- 2026-12-21 · Mack + Codex · Vertically centered the format supporting subtext against its heading for balanced spacing. No push or PR yet; next: review the format header.
+- 2026-12-21 · Mack + Codex · Changed the franchise landing page base and main background to the shared Cream color `#FFF6E3`, preserving the existing content and footer. No push or PR yet; next: review the franchise page background.
+- 2026-12-21 · Mack + Codex · Replaced the franchise hero with the “Join the Curry Revolution!” section, centered the Turmeric sunburst origin, and added the transparent red/black `#CHICK IT OUT!` mark. No push or PR yet; next: review the new franchise hero.
+- 2026-12-21 · Mack + Codex · Limited the Turmeric sunburst background to the full-width franchise hero and restored Cream for every section below it. No push or PR yet; next: review the hero-to-content transition.
+- 2026-12-21 · Mack + Codex · Changed the franchise hero headline text to Curry Red while keeping the Turmeric sunburst background. No push or PR yet; next: review the hero colors.
+- 2026-12-21 · Mack + Codex · Restored the original “Now franchising prime territories / We are a category creator” franchise intro section beneath the new hero. No push or PR yet; next: review both franchise hero sections together.
+- 2026-12-21 · Mack + Codex · Removed the sunburst overlay from the Cream franchise intro section while preserving the hero sunburst. No push or PR yet; next: review the clean Cream section.
+- 2026-12-21 · Mack + Codex · Reduced the oversized franchise hero height from 620px to a responsive maximum of 480px while keeping its content centered. No push or PR yet; next: review the tightened hero spacing.
+- 2026-12-21 · Mack + Codex · Centered the hero sunburst origin behind the hero artwork and tightened the Cream intro-to-reasons spacing. No push or PR yet; next: review the revised franchise spacing.
+- 2026-12-21 · Mack + Codex · Moved the franchise hero sunburst origin upward to the marked headline position while keeping it horizontally centered. No push or PR yet; next: review the ray origin.
+- 2026-12-21 · Mack + Codex · Reduced the remaining vertical gap between the franchise intro description and the reasons divider. No push or PR yet; next: review the tighter section transition.
+- 2026-12-21 · Mack + Codex · Moved the franchise hero sunburst origin down exactly 50px. No push or PR yet; next: review the adjusted ray position.
+- 2026-12-21 · Mack + Codex · Moved the franchise hero sunburst origin down another exact 120px. No push or PR yet; next: review the adjusted ray position.
+- 2026-12-21 · Mack + Codex · Moved the franchise hero sunburst origin up exactly 10px. No push or PR yet; next: review the adjusted ray position.
+- 2026-12-21 · Mack + Codex · Changed the franchise intro eyebrow to “Bring Crazy Curry to your city.” No push or PR yet; next: review the updated eyebrow copy.
+- 2026-12-21 · Mack + Codex · Restored the original intro eyebrow and added “Bring Crazy Curry to your city” above the Join the Curry Revolution hero headline. No push or PR yet; next: review the hero eyebrow.
+- 2026-12-21 · Mack + Codex · Styled the new hero eyebrow as a Curry Red pill with white text. No push or PR yet; next: review the hero pill.
+- 2026-12-21 · Mack + Codex · Matched the hero pill font to the supplied reference using the bold Montserrat body treatment. No push or PR yet; next: review the hero pill typography.
+- 2026-12-21 · Mack + Codex · Moved the franchise hero sunburst origin down exactly 20px. No push or PR yet; next: review the ray position.
+- 2026-12-21 · Mack + Codex · Moved the franchise hero sunburst origin down exactly 15px. No push or PR yet; next: review the ray position.
+- 2026-12-21 · Mack + Codex · Moved the franchise hero sunburst origin down exactly 10px. No push or PR yet; next: review the ray position.
+- 2026-12-21 · Mack + Codex · Moved the branch-page sunburst origin up exactly 150px. No push or PR yet; next: review the branch hero ray position.
+- 2026-12-21 · Mack + Codex · Moved the branch-page sunburst origin down exactly 50px. No push or PR yet; next: review the branch hero ray position.
+- 2026-12-21 · Mack + Codex · Changed the About page “Our story” pill to Curry Red with white text. No push or PR yet; next: review the About page pill.
