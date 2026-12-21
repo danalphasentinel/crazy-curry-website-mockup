@@ -6,6 +6,7 @@
   <title>Crazy Curry · V2 style reference</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
@@ -69,33 +70,40 @@
 </head>
 <body>
 
+<!-- shared:bolt -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bolt" viewBox="0 0 117.36 116.69">
     <polygon style="fill: var(--bolt-edge, #fff)" points="1.50,5.11 36.46,25.23 44.84,1.50 59.51,39.55 96.13,24.90 83.96,62.29 115.86,70.83 94.95,82.78 113.53,115.19 71.42,86.95 84.03,76.89 56.18,72.24 64.42,54.64 46.27,63.97 37.86,41.51 32.29,49.27"/>
     <polygon style="fill: var(--bolt-core, #CC3727)" points="10.79,13.63 37.95,29.26 44.95,9.44 57.94,43.14 91.69,29.64 80.44,64.20 108.69,71.76 91.19,81.76 105.29,106.36 76.07,86.76 90.57,75.20 60.20,70.13 70.32,48.51 47.76,60.11 38.63,35.73 32.32,44.51"/>
   </symbol>
 </svg>
+<!-- /shared:bolt -->
 
 <!-- 1 · Header bar -->
+<!-- shared:header -->
 <header class="site-head">
   <div class="inner">
-    <a class="head-logo" href="index.html" aria-label="Crazy Curry home page"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt=""></a>
+    <a class="head-logo" href="index.html" aria-label="Crazy Curry, home page">
+      <img src="img/logo-yellow-red.svg" width="1675" height="506" alt="">
+    </a>
     <nav class="head-nav" aria-label="Main">
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
         <span>Menu</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
       <ul id="menu" data-menu>
-        <li><a href="index.html#food">Food</a></li>
-        <li><a href="index.html#story">Our story</a></li>
-        <li><a href="index.html#branches">Branches</a></li>
-        <li><a href="index.html#franchise">Franchise</a></li>
-        <li><a href="index.html#careers">Careers</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
       </ul>
-      <a class="btn btn-yellow btn-sm" href="index.html#branches"><span class="roll">Find a branch</span></a>
+      <a class="btn btn-yellow btn-sm" href="branches.html"><span class="roll">Find a branch</span></a>
     </nav>
   </div>
 </header>
+<!-- /shared:header -->
 
 <main>
 
@@ -116,8 +124,8 @@
         <h1 class="hero-logo"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt="Crazy Curry"></h1>
         <p class="hero-line">The first and original <span>curry-fried</span> chicken.</p>
         <div class="hero-actions">
-          <a class="btn btn-yellow" href="index.html#branches"><span class="roll">Find a branch</span></a>
-          <a class="btn btn-ghost" href="index.html#franchise"><span class="roll">Franchise with us</span></a>
+          <a class="btn btn-yellow" href="branches.html"><span class="roll">Find a branch</span></a>
+          <a class="btn btn-ghost" href="franchise.html"><span class="roll">Franchise with us</span></a>
         </div>
       </div>
       <div class="hero-bucket">
@@ -177,13 +185,13 @@
         <div class="type-row"><small>Buttons</small>
           <div class="btn-rows">
             <div class="btn-row light">
-              <a class="btn btn-yellow" href="index.html#branches"><span class="roll">Find a branch</span></a>
-              <a class="btn btn-black" href="index.html#branches"><span class="roll">Find a branch near you</span></a>
-              <a class="btn btn-red" href="index.html#careers"><span class="roll">Send us your resume</span></a>
+              <a class="btn btn-yellow" href="branches.html"><span class="roll">Find a branch</span></a>
+              <a class="btn btn-black" href="branches.html"><span class="roll">Find a branch near you</span></a>
+              <a class="btn btn-red" href="careers.html"><span class="roll">Send us your resume</span></a>
             </div>
             <div class="btn-row dark">
-              <a class="btn btn-yellow" href="index.html#franchise"><span class="roll">Start your franchise inquiry</span></a>
-              <a class="btn btn-ghost" href="index.html#franchise"><span class="roll">Franchise with us</span></a>
+              <a class="btn btn-yellow" href="franchise.html"><span class="roll">Start your franchise inquiry</span></a>
+              <a class="btn btn-ghost" href="franchise.html"><span class="roll">Franchise with us</span></a>
             </div>
           </div>
         </div>
@@ -198,7 +206,7 @@
         <span class="logo-pill logo-pill-black"><img src="img/logo-yellow-red.svg" width="1675" height="506" alt="Crazy Curry"></span>
         <h2>A modern flavor, made for the Filipino taste.</h2>
         <p class="lede">We were first in the market with curry-fried chicken. Creativity and value come first, without cutting corners on quality.</p>
-        <div class="row"><a class="btn btn-black" href="index.html#branches"><span class="roll">Find a branch near you</span></a></div>
+        <div class="row"><a class="btn btn-black" href="branches.html"><span class="roll">Find a branch near you</span></a></div>
       </div>
       <figure class="card card-tilt-r" data-land>
         <img src="img/food-spread.webp" width="1000" height="1211" loading="lazy" alt="Curry-fried chicken in a Crazy Curry bucket and cups, with spaghetti, rice and gravy on a yellow table">
@@ -238,18 +246,20 @@
   </section>
 
   <!-- 9 · Red final call to action -->
-  <section class="sheet cta" aria-labelledby="cta-title">
+  <!-- shared:cta -->
+<section class="sheet cta" aria-labelledby="cta-title">
     <div class="inner">
       <img class="crazy" src="img/logo-crazy.svg" width="812" height="384" alt="">
       <h2 id="cta-title">Join the Curry Revolution!</h2>
       <p>New branches, new drops and deals. Follow us and tag your food buddy.</p>
       <ul class="row">
-        <li><a class="btn btn-yellow" href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="Facebook">Facebook</span></a></li>
-        <li><a class="btn btn-black" href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="Instagram">Instagram</span></a></li>
-        <li><a class="btn btn-black" href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="TikTok">TikTok</span></a></li>
+        <li><a class="btn btn-yellow" href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener"><span class="roll">Facebook</span></a></li>
+        <li><a class="btn btn-black" href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener"><span class="roll">Instagram</span></a></li>
+        <li><a class="btn btn-black" href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener"><span class="roll">TikTok</span></a></li>
       </ul>
     </div>
   </section>
+<!-- /shared:cta -->
 
   <!-- 10 · Rules -->
   <section class="spec">
@@ -272,6 +282,7 @@
 </main>
 
 <!-- 11 · Footer bar -->
+<!-- shared:footer -->
 <footer class="foot">
   <div class="inner">
     <div class="foot-grid">
@@ -289,11 +300,13 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul>
-          <li><a href="index.html#branches">Branches</a></li>
-          <li><a href="index.html#franchise">Franchise</a></li>
-          <li><a href="index.html#careers">Careers</a></li>
-          <li><a href="index.html#story">Our story</a></li>
+        <ul class="foot-two">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="careers.html">Careers</a></li>
         </ul>
       </div>
       <div>
@@ -311,6 +324,7 @@
     </div>
   </div>
 </footer>
+<!-- /shared:footer -->
 
 <script src="main.js"></script>
 </body>

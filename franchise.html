@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Franchise · Crazy Curry</title>
+  <meta name="description" content="Franchise with the first and original curry-fried chicken. Pick a format, from a full restaurant to a food truck, and see the four steps.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- shared:bolt -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bolt" viewBox="0 0 117.36 116.69">
+    <polygon style="fill: var(--bolt-edge, #fff)" points="1.50,5.11 36.46,25.23 44.84,1.50 59.51,39.55 96.13,24.90 83.96,62.29 115.86,70.83 94.95,82.78 113.53,115.19 71.42,86.95 84.03,76.89 56.18,72.24 64.42,54.64 46.27,63.97 37.86,41.51 32.29,49.27"/>
+    <polygon style="fill: var(--bolt-core, #CC3727)" points="10.79,13.63 37.95,29.26 44.95,9.44 57.94,43.14 91.69,29.64 80.44,64.20 108.69,71.76 91.19,81.76 105.29,106.36 76.07,86.76 90.57,75.20 60.20,70.13 70.32,48.51 47.76,60.11 38.63,35.73 32.32,44.51"/>
+  </symbol>
+</svg>
+<!-- /shared:bolt -->
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared:header -->
+<header class="site-head">
+  <div class="inner">
+    <a class="head-logo" href="index.html" aria-label="Crazy Curry, home page">
+      <img src="img/logo-yellow-red.svg" width="1675" height="506" alt="">
+    </a>
+    <nav class="head-nav" aria-label="Main">
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <span>Menu</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      </button>
+      <ul id="menu" data-menu>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="franchise.html" aria-current="page">Franchise</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
+      </ul>
+      <a class="btn btn-yellow btn-sm" href="branches.html"><span class="roll">Find a branch</span></a>
+    </nav>
+  </div>
+</header>
+<!-- /shared:header -->
+
+<main id="main">
+
+<!-- Opener: yellow, mascot -->
+  <section class="sheet tile tile-yellow opener">
+    <div class="split">
+      <div>
+        <h1 class="page-title">Yours could be next!</h1>
+        <p class="lede">We are not just another fried chicken brand. We are a category creator.</p>
+        <div class="row"><a class="btn btn-black" href="mailto:franchise@crazycurryph.com?subject=Franchise%20inquiry"><span class="roll">Start your franchise inquiry</span></a><a class="link" href="#formats">See the formats</a></div>
+      </div>
+      <div class="mascot" data-land>
+        <img src="img/mascot.webp" width="1062" height="1146" alt="The inflatable Crazy Curry chicken mascot in sunglasses and a #ChickItOut cap">
+        <svg class="bolt bolt-black bolt-mascot" aria-hidden="true"><use href="#bolt"/></svg>
+      </div>
+    </div>
+    <div class="inner">
+      <ul class="trio">
+        <li><b>A flavor no one else owns</b><p>First in the market with curry-fried chicken, a new category in quick service, made for the Filipino taste.</p></li>
+        <li><b>A setup built to succeed</b><p>Product research and real-world operations, tested before we franchised. Our franchise manual was developed with Francorp.</p></li>
+        <li><b>A brand people notice</b><p>Young, creative and unique. A strong identity, backed by our campaign with Inigo Pascual.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Format picker -->
+  <section class="sheet tile tile-cream" id="formats">
+    <div class="inner" data-picker data-mail="franchise@crazycurryph.com" data-subject="Franchise inquiry: {pick}">
+      <h2>Pick the format that fits you.</h2>
+      <p class="lede">From a full restaurant to a food truck. Have something else in mind? We’d be happy to hear it.</p>
+      <div class="formats">
+        <fieldset>
+          <legend class="sr">Franchise format</legend>
+          <label class="choice"><input type="radio" name="format" value="Full inline restaurant" checked><span>Full inline restaurant</span></label>
+          <label class="choice"><input type="radio" name="format" value="3×2 indoor kiosk"><span>3×2 indoor kiosk</span></label>
+          <label class="choice"><input type="radio" name="format" value="2×2 indoor kiosk"><span>2×2 indoor kiosk</span></label>
+          <label class="choice"><input type="radio" name="format" value="Take-out counter"><span>Take-out counter</span></label>
+          <label class="choice"><input type="radio" name="format" value="Food truck"><span>Food truck</span></label>
+        </fieldset>
+        <figure>
+          <div class="format-view">
+            <img src="img/formats/inline-restaurant.webp" width="750" height="422" data-pick="Full inline restaurant" alt="A Crazy Curry restaurant with red booths, long tables and neon signs">
+            <img src="img/formats/kiosk-3x2.webp" width="750" height="422" data-pick="3×2 indoor kiosk" alt="A long red Crazy Curry kiosk with menu screens above the counter" hidden>
+            <img src="img/formats/kiosk-2x2.webp" width="750" height="422" data-pick="2×2 indoor kiosk" alt="A compact red Crazy Curry kiosk with a food display on top" hidden>
+            <img src="img/formats/take-out-counter.webp" width="750" height="422" data-pick="Take-out counter" alt="A Crazy Curry take-out counter with an orange sign above a small kitchen" hidden>
+            <img src="img/formats/food-truck.webp" width="750" height="422" data-pick="Food truck" alt="A yellow and red three-wheeled Crazy Curry food truck" hidden>
+          </div>
+          <figcaption>Store design image, not a photo.</figcaption>
+        </figure>
+      </div>
+      <div class="row"><a class="btn btn-red" href="mailto:franchise@crazycurryph.com?subject=Franchise%20inquiry" data-picker-link><span class="roll">Ask about this format</span></a></div>
+      <p class="picker-out" data-picker-out></p>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="sheet tile tile-black">
+    <div class="inner">
+      <h2>Four steps to your own branch</h2>
+      <ol class="steps">
+        <li><b>Discovery</b><p>Get to know Crazy Curry’s franchise.</p></li>
+        <li><b>Apply</b><p>Send your letter of intent, application form and a map of your proposed location.</p></li>
+        <li><b>Site evaluation</b><p>Pay the site evaluation fee. We check your location.</p></li>
+        <li><b>Contract signing</b><p>Sign the franchise agreement and start building.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Red closing card for franchise leads -->
+  <section class="sheet cta" aria-labelledby="cta-title">
+    <div class="inner">
+      <img class="crazy" src="img/logo-crazy.svg" width="812" height="384" alt="">
+      <h2 id="cta-title">Bring Crazy Curry to your city.</h2>
+      <p>Join the family behind the first and original curry-fried chicken.</p>
+      <div class="row"><a class="btn btn-yellow" href="mailto:franchise@crazycurryph.com?subject=Franchise%20inquiry"><span class="roll">Start your franchise inquiry</span></a></div>
+      <p class="small">Or email <a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></p>
+    </div>
+  </section>
+
+</main>
+
+<!-- shared:footer -->
+<footer class="foot">
+  <div class="inner">
+    <div class="foot-grid">
+      <div>
+        <span class="logo-pill logo-pill-yellow"><img src="img/logo-black-red.svg" width="1675" height="506" alt="Crazy Curry"></span>
+        <p>The first and original curry-fried chicken.<br>112B N. Domingo St., Quezon City</p>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <ul>
+          <li><a href="mailto:franchise@crazycurryph.com">franchise@crazycurryph.com</a></li>
+          <li><a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></li>
+          <li><a href="mailto:crazycurrycareers@gmail.com">crazycurrycareers@gmail.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul class="foot-two">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow us</h4>
+        <ul>
+          <li><a href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-base">
+      <p class="legal">© <span data-year>2026</span> Crazy Curry. Proudly Filipino.</p>
+      <img class="chick" src="img/chick-it-out.png" width="585" height="341" alt="#ChickItOut">
+    </div>
+  </div>
+</footer>
+<!-- /shared:footer -->
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -4,6 +4,28 @@
 
 Newest on top.
 
+## 2026-12-21 · Six of the 7 pages are built
+
+🟢 Done on this PC · branch `feat/v2-seven-pages` · ⚪ not pushed, not online
+
+**First plan:** Ms. Pau sent the list of 7 pages: Home, Menu, About, Branches, Franchise, FAQ, Careers. Dan chose V2 and said "Start building". [Plan](../../plans/2026-12-21-v2-seven-pages.md) · Previous: [Home page rebuilt](#2026-12-18--home-page-rebuilt-to-match-the-style-board)
+
+**What changed:**
+- Before: one long home page. [Before, computer](../../progress/2026-12-18/v2-home-rebuild-after-1440.webp) · [before, phone](../../progress/2026-12-18/v2-home-rebuild-after-phone.webp)
+- After: every menu link opens its own page.
+  - Home, shorter: [computer](../../progress/2026-12-21/v2-index-1440.webp) · [phone](../../progress/2026-12-21/v2-index-phone.webp)
+  - About, a story line that fills as you scroll: [computer](../../progress/2026-12-21/v2-about-1440.webp) · [phone](../../progress/2026-12-21/v2-about-phone.webp)
+  - Branches, pick a name and see the store: [computer](../../progress/2026-12-21/v2-branches-1440.webp) · [phone](../../progress/2026-12-21/v2-branches-phone.webp)
+  - Franchise, pick one of 5 formats: [computer](../../progress/2026-12-21/v2-franchise-1440.webp) · [phone](../../progress/2026-12-21/v2-franchise-phone.webp)
+  - FAQ, 5 questions that open and close: [computer](../../progress/2026-12-21/v2-faq-1440.webp) · [phone](../../progress/2026-12-21/v2-faq-phone.webp)
+  - Careers, tap a role: [computer](../../progress/2026-12-21/v2-careers-1440.webp) · [phone](../../progress/2026-12-21/v2-careers-phone.webp)
+- 🔴 Menu is on hold until the real menu arrives.
+- The header, footer and red card have one shared copy in `partials/`. Edit there, then run `node partials/sync.mjs`.
+
+**Checked:** all links between pages, 24 click and keyboard tests, 1440, 1024 and 375 px. No sideways scroll and no errors.
+
+**Next:** Dan's review, then push and update https://crazy-curry-v2.vercel.app after his OK.
+
 ## 2026-12-18 · Home page rebuilt to match the style board
 
 🟢 Done · online at https://crazy-curry-v2.vercel.app · pushed to branch `feat/v2-home-rebuild`

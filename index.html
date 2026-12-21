@@ -6,6 +6,7 @@
   <title>Crazy Curry · The first and original curry-fried chicken</title>
   <meta name="description" content="Crazy Curry is the first and original curry-fried chicken in the Philippines. Find a branch, see our story, or franchise with us.">
   <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
@@ -15,19 +16,21 @@
 </head>
 <body>
 
+<!-- shared:bolt -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="bolt" viewBox="0 0 117.36 116.69">
     <polygon style="fill: var(--bolt-edge, #fff)" points="1.50,5.11 36.46,25.23 44.84,1.50 59.51,39.55 96.13,24.90 83.96,62.29 115.86,70.83 94.95,82.78 113.53,115.19 71.42,86.95 84.03,76.89 56.18,72.24 64.42,54.64 46.27,63.97 37.86,41.51 32.29,49.27"/>
     <polygon style="fill: var(--bolt-core, #CC3727)" points="10.79,13.63 37.95,29.26 44.95,9.44 57.94,43.14 91.69,29.64 80.44,64.20 108.69,71.76 91.19,81.76 105.29,106.36 76.07,86.76 90.57,75.20 60.20,70.13 70.32,48.51 47.76,60.11 38.63,35.73 32.32,44.51"/>
   </symbol>
 </svg>
+<!-- /shared:bolt -->
 
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Header bar: solid black, logo left, yellow links right -->
+<!-- shared:header -->
 <header class="site-head">
   <div class="inner">
-    <a class="head-logo" href="#top" aria-label="Crazy Curry, back to top">
+    <a class="head-logo" href="index.html" aria-label="Crazy Curry, home page">
       <img src="img/logo-yellow-red.svg" width="1675" height="506" alt="">
     </a>
     <nav class="head-nav" aria-label="Main">
@@ -36,16 +39,18 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
       </button>
       <ul id="menu" data-menu>
-        <li><a href="#food">Food</a></li>
-        <li><a href="#story">Our story</a></li>
-        <li><a href="#branches">Branches</a></li>
-        <li><a href="#franchise">Franchise</a></li>
-        <li><a href="#careers">Careers</a></li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="branches.html">Branches</a></li>
+        <li><a href="franchise.html">Franchise</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="careers.html">Careers</a></li>
       </ul>
-      <a class="btn btn-yellow btn-sm" href="#branches"><span class="roll" data-t="Find a branch">Find a branch</span></a>
+      <a class="btn btn-yellow btn-sm" href="branches.html"><span class="roll">Find a branch</span></a>
     </nav>
   </div>
 </header>
+<!-- /shared:header -->
 
 <main id="main">
 
@@ -68,8 +73,8 @@
         </h1>
         <p class="hero-line">The first and original <span>curry-fried</span> chicken.</p>
         <div class="hero-actions">
-          <a class="btn btn-yellow" href="#branches"><span class="roll" data-t="Find a branch">Find a branch</span></a>
-          <a class="btn btn-ghost" href="#franchise"><span class="roll" data-t="Franchise with us">Franchise with us</span></a>
+          <a class="btn btn-yellow" href="branches.html"><span class="roll">Find a branch</span></a>
+          <a class="btn btn-ghost" href="franchise.html"><span class="roll">Franchise with us</span></a>
         </div>
       </div>
       <div class="hero-bucket">
@@ -88,7 +93,7 @@
         <h2>A modern flavor, made for the Filipino taste.</h2>
         <p class="lede">We were first in the market with curry-fried chicken. Creativity and value come first, without cutting corners on quality.</p>
         <div class="row">
-          <a class="btn btn-black" href="#branches"><span class="roll" data-t="Find a branch near you">Find a branch near you</span></a>
+          <a class="btn btn-black" href="branches.html"><span class="roll">Find a branch near you</span></a>
         </div>
         <div class="todos"><span class="todo">Full menu and prices: to confirm</span></div>
       </div>
@@ -119,7 +124,7 @@
         <div class="row">
           <button class="btn btn-yellow" type="button" data-video-open>
             <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
-            <span class="roll" data-t="Watch the video">Watch the video</span>
+            <span class="roll">Watch the video</span>
           </button>
         </div>
       </div>
@@ -135,6 +140,7 @@
       <div>
         <h2>From a weekend market stall to 14 branches.</h2>
         <p class="lede">We took our time. We studied our products, our operations and the market, so we could build a brand that lasts, not just sell a franchise.</p>
+        <div class="row"><a class="btn btn-red" href="about.html"><span class="roll">Read our story</span></a></div>
         <div class="todos"><span class="todo">Branch count (14 or 15, food truck included?): to confirm</span></div>
       </div>
       <figure class="card card-tilt-l" data-land>
@@ -142,16 +148,9 @@
         <svg class="bolt bolt-red bolt-card-br" aria-hidden="true"><use href="#bolt"/></svg>
       </figure>
     </div>
-    <div class="inner">
-      <ol class="trio timeline">
-        <li><b>Late 2023</b><p>A small weekend market stall, with one goal: test a bold new concept. The response was overwhelming.</p></li>
-        <li><b>Late 2024</b><p>Crazy Curry opens its first permanent stores, built on tested recipes and quality ingredients.</p></li>
-        <li><b>Today</b><p>14 branches across Metro Manila and beyond, plus a food truck. The goal: the world’s leading curry-fried chicken brand.</p></li>
-      </ol>
-    </div>
   </section>
 
-  <!-- 5 · BRANCHES (yellow: black heading, straight cards) -->
+  <!-- 5 · BRANCHES (yellow: four branches, the rest on the Branches page) -->
   <section class="sheet tile tile-yellow" id="branches">
     <div class="inner">
       <div class="branch-head">
@@ -159,17 +158,9 @@
           <h2>Find your nearest Crazy Curry.</h2>
           <p class="lede">Every branch serves the same bold curry flavor, fast and with heart.</p>
         </div>
-        <label class="search">
-          <span class="sr">Search branches</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <input type="search" placeholder="Search a mall or city" autocomplete="off" data-branch-search>
-        </label>
+        <a class="btn btn-black" href="branches.html"><span class="roll">See every branch</span></a>
       </div>
-      <div data-branch-list>
-        <noscript><p>Turn on JavaScript to see every branch.</p></noscript>
-      </div>
-      <p class="empty" data-branch-empty hidden>No branch matches that yet. Try a city, like “Makati” or “Cavite”.</p>
-      <div class="todos"><span class="todo">Opening hours per branch: to confirm</span><span class="todo">Branch count: to confirm</span></div>
+      <ul class="branch-grid" data-branch-teaser="n-domingo r-papa-feu legarda-place sm-nagtahan"></ul>
     </div>
   </section>
 
@@ -179,68 +170,33 @@
       <div>
         <h2>Yours could be next!</h2>
         <p class="lede">Join the family behind the first and original curry-fried chicken. We are not just another fried chicken brand. We are a category creator.</p>
+        <div class="row"><a class="btn btn-yellow" href="franchise.html"><span class="roll">See how to franchise</span></a></div>
       </div>
       <div class="mascot" data-land>
         <img src="img/mascot.webp" width="1062" height="1146" loading="lazy" alt="The inflatable Crazy Curry chicken mascot in sunglasses and a #ChickItOut cap">
         <svg class="bolt bolt-mascot" aria-hidden="true"><use href="#bolt"/></svg>
       </div>
     </div>
-    <div class="inner">
-      <ul class="trio">
-        <li><b>A flavor no one else owns</b><p>First in the market with curry-fried chicken, a new category in quick service, made for the Filipino taste.</p></li>
-        <li><b>A setup built to succeed</b><p>Product research and real-world operations, tested before we franchised. Our franchise manual was developed with Francorp.</p></li>
-        <li><b>A brand people notice</b><p>Young, creative and unique. A strong identity, backed by our campaign with Inigo Pascual.</p></li>
-      </ul>
-      <h3 class="steps-title">Four steps to your own branch</h3>
-      <ol class="steps">
-        <li><b>Discovery</b><p>Get to know Crazy Curry’s franchise.</p></li>
-        <li><b>Apply</b><p>Send your letter of intent, application form and a map of your proposed location.</p></li>
-        <li><b>Site evaluation</b><p>Pay the site evaluation fee. We check your location.</p></li>
-        <li><b>Contract signing</b><p>Sign the franchise agreement and start building.</p></li>
-      </ol>
-      <div class="row">
-        <a class="btn btn-yellow" href="mailto:franchise@crazycurryph.com?subject=Franchise%20inquiry"><span class="roll" data-t="Start your franchise inquiry">Start your franchise inquiry</span></a>
-        <p class="small">Or email <a href="mailto:expansion@crazycurryph.com">expansion@crazycurryph.com</a></p>
-      </div>
-    </div>
   </section>
 
-  <!-- 7 · CAREERS (cream: red heading, straight photo) -->
-  <section class="sheet tile tile-cream" id="careers">
-    <div class="split">
-      <div>
-        <h2>Join the Crazies!</h2>
-        <p class="lede">Behind everything we do is a team that truly cares. Open-minded, collaborative and ready to make something great. Think you’re crazy enough?</p>
-        <ul class="roles" aria-label="Open roles">
-          <li>Store Manager</li><li>Store Supervisor</li><li>Service Staff</li><li>Kitchen Staff</li><li>Logistics</li><li>Management</li>
-        </ul>
-        <div class="row">
-          <a class="btn btn-red" href="mailto:crazycurrycareers@gmail.com?subject=Application"><span class="roll" data-t="Send us your resume">Send us your resume</span></a>
-        </div>
-      </div>
-      <figure class="card card-wide" data-land>
-        <img src="img/team-store.webp" width="1600" height="1142" loading="lazy" alt="The Crazy Curry crew waving in front of a branch on opening day">
-      </figure>
-    </div>
-  </section>
-
-  <!-- 8 · Red closing card: big yellow CRAZY -->
-  <section class="sheet cta" aria-labelledby="cta-title">
+  <!-- shared:cta -->
+<section class="sheet cta" aria-labelledby="cta-title">
     <div class="inner">
       <img class="crazy" src="img/logo-crazy.svg" width="812" height="384" alt="">
       <h2 id="cta-title">Join the Curry Revolution!</h2>
       <p>New branches, new drops and deals. Follow us and tag your food buddy.</p>
       <ul class="row">
-        <li><a class="btn btn-yellow" href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="Facebook">Facebook</span></a></li>
-        <li><a class="btn btn-black" href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="Instagram">Instagram</span></a></li>
-        <li><a class="btn btn-black" href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener"><span class="roll" data-t="TikTok">TikTok</span></a></li>
+        <li><a class="btn btn-yellow" href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener"><span class="roll">Facebook</span></a></li>
+        <li><a class="btn btn-black" href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener"><span class="roll">Instagram</span></a></li>
+        <li><a class="btn btn-black" href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener"><span class="roll">TikTok</span></a></li>
       </ul>
     </div>
   </section>
+<!-- /shared:cta -->
 
 </main>
 
-<!-- 9 · Footer bar -->
+<!-- shared:footer -->
 <footer class="foot">
   <div class="inner">
     <div class="foot-grid">
@@ -258,11 +214,13 @@
       </div>
       <div>
         <h4>Explore</h4>
-        <ul>
-          <li><a href="#branches">Branches</a></li>
-          <li><a href="#franchise">Franchise</a></li>
-          <li><a href="#careers">Careers</a></li>
-          <li><a href="#story">Our story</a></li>
+        <ul class="foot-two">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="branches.html">Branches</a></li>
+          <li><a href="franchise.html">Franchise</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="careers.html">Careers</a></li>
         </ul>
       </div>
       <div>
@@ -280,6 +238,7 @@
     </div>
   </div>
 </footer>
+<!-- /shared:footer -->
 
 <dialog class="video" data-video>
   <form method="dialog"><button class="video-close" aria-label="Close video">
