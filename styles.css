@@ -238,7 +238,7 @@ main { padding-block: var(--gap); }
 
 /* ---------- 5 · Branches ---------- */
 .branch-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s5); margin-bottom: var(--s6); }
-.branch-head h2 { max-width: 15ch; }
+.branch-head h2 { max-width: 20ch; }
 .branch-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s5) var(--s4); }
 .branch figure { overflow: hidden; border-radius: var(--s4); background: rgb(0 0 0 / .1); }
 .branch img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: scale .7s var(--ease-out); }

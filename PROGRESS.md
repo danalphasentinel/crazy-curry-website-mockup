@@ -4,6 +4,23 @@
 
 Newest on top.
 
+## 2026-12-21 · The two builds are merged into V2
+
+🟢 Done on this PC · branch `feat/v2-seven-pages` · ⚪ not pushed, not online
+
+**First plan:** two websites looked alike. Dan said "merge but use the font of the other build". [Plan](../../plans/2026-12-21-merge-builds.md) · Previous: [Six of the 7 pages](#2026-12-21--six-of-the-7-pages-are-built)
+
+**What changed:**
+- Headings use the bouncy Crazy Curry font. Small text stays in Inter.
+- The home hero is yellow, with the black logo. [Before](../../progress/2026-12-21/v2-index-1440.webp) · After: [computer](../../progress/2026-12-21/v2-merge-index-1440.webp) · [phone](../../progress/2026-12-21/v2-merge-index-phone.webp)
+- Inigo now comes right after the hero, so two yellow cards never touch.
+- Other pages: About [computer](../../progress/2026-12-21/v2-merge-about-1440.webp) · [phone](../../progress/2026-12-21/v2-merge-about-phone.webp) · Branches [computer](../../progress/2026-12-21/v2-merge-branches-1440.webp) · [phone](../../progress/2026-12-21/v2-merge-branches-phone.webp) · Franchise [computer](../../progress/2026-12-21/v2-merge-franchise-1440.webp) · [phone](../../progress/2026-12-21/v2-merge-franchise-phone.webp) · FAQ [computer](../../progress/2026-12-21/v2-merge-faq-1440.webp) · [phone](../../progress/2026-12-21/v2-merge-faq-phone.webp) · Careers [computer](../../progress/2026-12-21/v2-merge-careers-1440.webp) · [phone](../../progress/2026-12-21/v2-merge-careers-phone.webp)
+- The [style board](style-reference.html) shows the new look: [picture](../../progress/2026-12-21/v2-merge-style-board-1440.webp)
+
+**Checked:** 24 click and keyboard tests, and 6 pages from 320 to 1920 px. Nothing cut off, no errors.
+
+**Next:** Dan's review, then push and update https://crazy-curry-v2.vercel.app after his OK.
+
 ## 2026-12-21 · Six of the 7 pages are built
 
 🟢 Done on this PC · branch `feat/v2-seven-pages` · ⚪ not pushed, not online
