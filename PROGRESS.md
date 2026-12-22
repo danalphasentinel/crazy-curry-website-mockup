@@ -4,6 +4,40 @@
 
 Newest on top.
 
+## 2026-12-22 · 11:50 · Crazy Curry Website V2 (saved copy)
+
+> **Quick update from Dan 💬**
+> The V2 website is online with 6 pages ✅
+> Yellow opening, the bouncy headline font, and Inigo's video now plays right in its card.
+> I also saved a copy that opens any day, even if the link changes.
+> The newest look (Home, About and Careers) is on the review link. That is the one going to Ms. Pau and Sir JC.
+> Still stuck 😅: the Menu page needs the real menu, and the Gmail connected here is the wrong account.
+> Next ⏭️ their answers, then the Menu page.
+
+**First plan:** save the work so nothing gets lost. The work itself: [Inigo video plan](../../plans/2026-12-21-inigo-video.md) · Previous: [The Inigo video plays in its card](#2026-12-21--the-inigo-video-plays-in-its-card)
+
+**Open it**
+- 🖥️ **Saved preview, works any day:** [START-PREVIEW.cmd](../../outputs-links/snapshots/2026-12-22-crazy-curry-website-v2/START-PREVIEW.cmd) (opens http://localhost:3107/ while it runs)
+  `C:\Users\User\Desktop\LCS\Crazy Curry\outputs-links\snapshots\2026-12-22-crazy-curry-website-v2\START-PREVIEW.cmd`
+- ✉️ **Gmail HTML (one file, frozen home page, buttons do not click):** [crazy-curry-website-v2-email.html](../../outputs-links/snapshots/2026-12-22-crazy-curry-website-v2/crazy-curry-website-v2-email.html)
+  `C:\Users\User\Desktop\LCS\Crazy Curry\outputs-links\snapshots\2026-12-22-crazy-curry-website-v2\crazy-curry-website-v2-email.html`
+- 📦 **Zip for the team (26 MB):** [2026-12-22-crazy-curry-website-v2.zip](../../outputs-links/snapshots/2026-12-22-crazy-curry-website-v2.zip)
+  `C:\Users\User\Desktop\LCS\Crazy Curry\outputs-links\snapshots\2026-12-22-crazy-curry-website-v2.zip`
+- 🌐 **Public link:** https://crazy-curry-v2.vercel.app
+
+| Time (Manila) | What happened | How long | Why |
+|---|---|---|---|
+| 03:28 | Merged V2 marked online | | Two builds became one |
+| 04:44 | Inigo video in its card, saved | | He was cut off at the edge of his photo |
+| 04:47 | Video online, notes updated | | Dan said "Push and update" |
+| 11:50 | Saved copy made | | Localhost links stop working |
+
+**Before → after:** [before](../../progress/2026-12-21/v2-inigo-video-before-1440.webp) · [after, computer](../../progress/2026-12-21/v2-inigo-video-after-1440.webp) · [after, phone](../../progress/2026-12-21/v2-inigo-video-after-phone.webp). The site has not changed since then, so there are no new pictures.
+
+**Waiting on the client:** the menu, 14 or 15 branches, the FAQ answers, opening hours, the headline font.
+
+**Next:** 1. Send the 4 PM email. 2. Build the Menu page when the menu arrives. 3. My suggestion: pick one look, because V2 and the review link are different again.
+
 ## 2026-12-21 · The Inigo video plays in its card
 
 🟢 Done and online: https://crazy-curry-v2.vercel.app · branch `feat/v2-seven-pages` · commits: [before](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/44059e6) · [after](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/2508460)
