@@ -4,6 +4,11 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-23 · Everything is safe on GitHub
+
+- 🟢 Done · **AI/team** · All our website versions are now on GitHub, so they cannot get lost. Each one has its own branch: V1 is `feat/ui-polish`, V2 is `feat/v2-hero-crunch`. The home-page-only copies are `review/v1-home-only` and `review/v2-home-only` (do not merge these two).
+- Nothing was merged and `main` did not change.
+
 ## 2026-12-23 · The V1 home page has its own link
 
 - 🟢 Done · **AI/team** · The V1 home page now lives alone on one link. [Open it](https://crazy-curry-v1-home.vercel.app). It has no menu, only the logo at the top left, and nothing on it opens another page. Plan and picture (on Dan's PC): `Crazy Curry/plans/2026-12-23-v1-home-only-link.md`
