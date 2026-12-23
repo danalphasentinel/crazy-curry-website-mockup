@@ -240,8 +240,19 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   cite { display: block; margin-top: .35rem; font: 500 .9rem/1.4 var(--body); }
   .flat .shot-l { --tilt: -6deg; }
   .shot-l img { aspect-ratio: 4 / 4.4; object-fit: cover; object-position: 30% 50%; }
-  .mascot { position: relative; justify-self: center; width: min(100%, 420px); }
-  .flat .mascot .bolt { top: 4%; right: -4%; rotate: 14deg; fill: var(--red); stroke: var(--white); stroke-width: 4; }
+  /* Franchise: headline and three reasons on the left, the moving mascot fills the right (mascot.js) */
+  .tile.next { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+  .next-say { align-self: center; padding: 3rem 1rem 3rem max(var(--pad-x) + var(--gap), (100vw - 1216px) / 2); }
+  .next h2 { font-size: clamp(2.7rem, 5.9vw, 5.4rem); line-height: .96; }
+  .next ul { list-style: none; margin: clamp(1.5rem, 2.6vw, 2.25rem) 0 0; padding: 0; display: grid; gap: .55rem; font-size: clamp(.96rem, 1.45vw, 1.3rem); line-height: 1.4; }
+  .next-guy { position: relative; align-self: end; justify-self: center; width: min(100%, 760px); aspect-ratio: 1; margin-top: clamp(1.5rem, 3.4vw, 3rem); translate: 0 .8%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .next-guy img { display: block; width: 100%; height: 100%; }
+  .next-guy canvas { position: absolute; left: -11.962%; top: -11.962%; width: 123.923%; height: 123.923%; pointer-events: none; opacity: 0; }
+  .next-guy.live canvas { opacity: 1; } .next-guy.live img { opacity: 0; }
+  @media (prefers-reduced-motion: no-preference) {   /* backup when the moving version cannot run */
+    .next-guy:not(.live):hover img { animation: wiggle .7s ease-in-out infinite; transform-origin: 50% 98%; }
+    @keyframes wiggle { 25% { rotate: -3deg; } 75% { rotate: 3deg; } }
+  }
 
   /* Branches */
   .branch-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 2rem; margin-bottom: 2.5rem; }
@@ -283,8 +294,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   @media (max-width: 900px) {
     .logo img { height: 36px; }
     .split, .faq, .foot { grid-template-columns: 1fr; }
-    .split > .shot, .split > .mascot { order: -1; }
-    .split > .mascot { width: min(62%, 300px); }
+    .split > .shot { order: -1; }
+    .tile.next { grid-template-columns: 1fr; }
+    .next-say { padding: 3.75rem calc(var(--pad-x) + var(--gap)) 0; }
+    .next h2 { font-size: clamp(2.4rem, 12.2vw, 5.5rem); }
+    .next ul { gap: .8rem; font-size: 1.08rem; }
+    .next-guy { width: min(100%, 520px); }
     .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
     .dock { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 30; padding: 8px; border-radius: 999px; background: rgb(21 17 26 / .94); backdrop-filter: blur(12px); box-shadow: 0 10px 30px -8px rgb(0 0 0 / .6); }
     .dock .btn { min-width: 0; padding: .85rem .5rem; font-size: .95rem; }
@@ -467,18 +482,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE. */
   </section>
 
   <!-- FRANCHISE: the steps and formats are on franchise.html -->
-  <section id="franchise" class="sheet tile tile-black">
-    <div class="wrap split">
-      <div>
-        <h2>Yours could be next!</h2>
-        <p class="lede">Join the family behind the first and original curry-fried chicken. We are not just another fried chicken brand. We are a category creator.</p>
-        <div class="row"><a class="btn btn-yellow" href="franchise.html">See how to franchise</a></div>
-      </div>
-      <div class="mascot" data-land>
-        <img src="img/mascot.webp" width="840" height="906" loading="lazy" alt="The inflatable Crazy Curry chicken mascot in sunglasses and a #ChickItOut cap">
-        <svg class="bolt" viewBox="-7 -9 158 166" aria-hidden="true"><path d="M0 0 43 28 55 -2 72 49 121 32 103 81 144 94 117 108 138 149 90 113 109 99 69 90 83 64 54 77 44 44 35 55Z"/></svg>
-      </div>
+  <section id="franchise" class="sheet tile tile-black next">
+    <div class="next-say">
+      <h2>Yours could <br>be next!</h2>
+      <ul>
+        <li>A flavor no one else owns: curry-fried chicken.</li>
+        <li>A setup built to succeed, tested before we franchised.</li>
+        <li>A young, creative brand that people notice.</li>
+      </ul>
+      <div class="row"><a class="btn btn-yellow" href="franchise.html">See how to franchise</a></div>
     </div>
+    <div class="next-guy" data-mascot><img src="img/mascot-3d.webp" width="1254" height="1254" loading="lazy" alt="The Crazy Curry chicken mascot in sunglasses, a #ChickItOut cap and a red apron"></div>
   </section>
 
   <!-- SOCIAL -->
@@ -679,5 +693,6 @@ https://opengameart.org/content/7-eating-crunches
 })();
 </script>
 <script src="site.js"></script>
+<script src="mascot.js"></script>
 </body>
 </html>
