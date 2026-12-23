@@ -4,6 +4,51 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-23 · The V1 home page has its own link
+
+- 🟢 Done · **AI/team** · The V1 home page now lives alone on one link. [Open it](https://crazy-curry-v1-home.vercel.app). It has no menu, only the logo at the top left, and nothing on it opens another page. Plan and picture (on Dan's PC): `Crazy Curry/plans/2026-12-23-v1-home-only-link.md`
+
+## 2026-12-22 · The home page starts with a video
+
+- 🟢 Done · **AI/team** · The contract signing video with Inigo plays behind the Crazy Curry logo and the chicken bucket. It is dark, so the yellow words are easy to read. No sound.
+- 🟢 Done · **AI/team** · It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app). Plan and pictures (on Dan's PC): `Crazy Curry/plans/2026-12-22-video-behind-hero.md`
+- 🟢 Done · **AI/team** · Then Dan drew a calmer first screen: a small logo in the middle, one line under it, and the video behind. No buttons, no bucket. It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app). Plan (on Dan's PC): `Crazy Curry/plans/2026-12-22-centered-hero.md`
+- 🟢 Done · **AI/team** · Dan drew the whole home page. Now it is big color blocks, one after another: video, food, our story, four branches, questions, franchise, red ending. Careers has its own page. It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app). Plan (on Dan's PC): `Crazy Curry/plans/2026-12-22-new-home-format.md`
+- 🟢 Done · **AI/team** · Dan drew the About page too. Yellow on top with the video, then a black part where a yellow line grows while you scroll, then the red ending. It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app). Plan (on Dan's PC): `Crazy Curry/plans/2026-12-22-about-page-format.md`
+
+## 2026-12-21 · The site has the new V2 look
+
+- 🟢 Done · **AI/team** · The home page opens with a yellow card: the big black logo with the red rooster, black words with red "Curry-fried", faded store photos and the chicken bucket. (It was black first; Dan chose yellow.)
+- 🟢 Done · **AI/team** · Every page is now made of rounded color cards: yellow, cream, black and red. The bouncy headline letters stayed the same.
+- 🟢 Done · **AI/team** · It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app). Plan and before/after pictures (on Dan's PC): `Crazy Curry/plans/2026-12-21-v2-look-on-review-build.md`
+
+## 2026-12-21 · The whole site looks tidier
+
+- 🟢 Done · **AI/team** · Phones now have a menu button on every page, and nothing is cut off.
+- 🟢 Done · **AI/team** · The Franchise page matches the other pages and shows all five shop types.
+- 🟢 Done · **AI/team** · It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app). Plan and before/after pictures (on Dan's PC): `Crazy Curry/plans/2026-12-21-ui-polish.md`
+
+## 2026-12-21 · The FAQ button works
+
+- 🟢 Done · **AI/team** · Click FAQ on any page and you land on five questions with answers. The answers use only what the site already says.
+- 🟢 Done · **AI/team** · It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app/#faq)
+- ⚪ Planned · The client checks the answers. Plan (on Dan's PC): `Crazy Curry/plans/2026-12-21-faq-section-and-link.md`
+
+## 2026-12-21 · Clean letters: no outlines, no hard shadows
+
+- 🟢 Done · **AI/team** · Big words, the search box, photos and the chicken bucket are now flat and clean. "14 branches." is plain red.
+- 🟢 Done · **AI/team** · It is on the review link. [Open it](https://homepage-latest-build-12-17.vercel.app). Plan (on Dan's PC): `Crazy Curry/plans/2026-12-21-no-outlines-no-hard-shadows.md`
+
+## 2026-12-21 · Newest build is on the review link
+
+- 🟢 Done · **AI/team** · The review link now shows the 21 Dec build: new home top, new Franchise page, black header. [Open it](https://homepage-latest-build-12-17.vercel.app)
+- 🟡 Working · On phones, the home logo and one Franchise line are cut off. The FAQ link goes nowhere yet.
+- Commit: 0130194 (before: ec3c4f2). Plan (on Dan's PC): `Crazy Curry/plans/2026-12-21-mack-build-to-review-link.md`
+
+## 2026-12-18 · Figma brand check (no site changes)
+
+- 🟢 Done · **AI/team** · Read Dan's Figma file. Colors match the draft (red #CC3727, yellow #FAD108, Night, cream). Dan's notes for the branch page are listed for the next build. Notes (on Dan's PC): `Crazy Curry/outputs/branding/2026-12-18-figma-brand-notes.md`
+
 ## 2026-12-15 · 17:30 · Branch page demo: photos that grow, story lines, blooming button (branch feat/branch-page-motion)
 
 > **Quick update from Dan 💬**
