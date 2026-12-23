@@ -4,6 +4,14 @@
 
 Newest on top.
 
+## 2026-12-23 · The mascot waves at you
+
+🟢 Online on the homepage link: https://crazy-curry-v2-home.vercel.app · ⚪ not on the full V2 site yet
+
+**What changed:** the "Yours could be next!" part has a big headline and three short reasons on the left, and a new fluffy mascot on the right. Point at it or tap it, and it hops and waves. AI made it from the real mascot, so the client must say OK. [Plan](../../plans/2026-12-23-mascot-on-both-home-links.md)
+
+**Picture:** [live page](../../progress/2026-12-23/v2-home-mascot-live.webp)
+
 ## 2026-12-23 · The franchise button is red now
 
 🟢 Done on this PC · ⚪ not online yet

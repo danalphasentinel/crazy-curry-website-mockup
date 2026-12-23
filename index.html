@@ -174,19 +174,19 @@
     </div>
   </section>
 
-  <!-- 6 · FRANCHISE (black: yellow heading, reasons in a row, numbered steps) -->
-  <section class="sheet tile tile-black" id="franchise">
-    <div class="split">
-      <div>
-        <h2>Yours could be next!</h2>
-        <p class="lede">Join the family behind the first and original curry-fried chicken. We are not just another fried chicken brand. We are a category creator.</p>
-        <div class="row"><a class="btn btn-yellow" href="franchise.html"><span class="roll">See how to franchise</span></a></div>
-      </div>
-      <div class="mascot" data-land>
-        <img src="img/mascot.webp" width="1062" height="1146" loading="lazy" alt="The inflatable Crazy Curry chicken mascot in sunglasses and a #ChickItOut cap">
-        <svg class="bolt bolt-mascot" aria-hidden="true"><use href="#bolt"/></svg>
-      </div>
+  <!-- 6 · FRANCHISE (black: heading and three reasons on the left, moving mascot on the right) -->
+  <section class="sheet tile tile-black next" id="franchise">
+    <div class="next-say">
+      <h2>Yours could <br>be next!</h2>
+      <ul>
+        <li>A flavor no one else owns: curry-fried chicken.</li>
+        <li>A setup built to succeed, tested before we franchised.</li>
+        <li>A young, creative brand that people notice.</li>
+      </ul>
+      <div class="row"><a class="btn btn-yellow" href="franchise.html"><span class="roll">See how to franchise</span></a></div>
     </div>
+    <!-- The mascot moves (mascot.js). AI-made from the client's real mascot: CLIENT TO CONFIRM. -->
+    <div class="next-guy" data-mascot><img src="img/mascot-3d.webp" width="1254" height="1254" loading="lazy" alt="The Crazy Curry chicken mascot in sunglasses, a #ChickItOut cap and a red apron"></div>
   </section>
 
   <!-- shared:cta -->
@@ -249,5 +249,6 @@
 
 <script src="data/branches.js"></script>
 <script src="main.js"></script>
+<script src="mascot.js"></script>
 </body>
 </html>
