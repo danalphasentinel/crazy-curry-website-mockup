@@ -4,6 +4,14 @@
 
 Newest on top.
 
+## 2026-12-23 · The franchise button is red now
+
+🟢 Done on this PC · ⚪ not online yet
+
+**What changed:** in the "The crazy doesn't stop here." part, the "Franchise With Us" button is now solid red, so people see it first. The rest stays the same. It is on Home, About, Branches, Careers and FAQ. [Plan](../../plans/2026-12-23-v2-menu-and-final-cta.md) · Previous: [Menu section and final CTA](#2026-12-23--menu-section-and-final-cta)
+
+**Before → after:** [before](../../progress/2026-12-23/v2-final-cta-cream-1440.webp) · [after, computer](../../progress/2026-12-23/v2-final-cta-after-1440.webp) · [after, phone](../../progress/2026-12-23/v2-final-cta-after-phone.webp)
+
 ## 2026-12-23 · Menu section and final CTA
 
 🟢 Done and online: https://crazy-curry-v2.vercel.app (branch `feat/v2-hero-crunch`, [6578bc0](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/6578bc0))
