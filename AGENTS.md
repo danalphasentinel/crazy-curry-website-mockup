@@ -223,6 +223,7 @@ Add one line at the end of every session: date · who · what changed · branch/
 - 2026-12-18 · Mack + Codex · Set both video controls to use the muted icon by default, switch to the volume icon while audible, and toggle their expanded labels between Play with sound and Mute. Verified locally.
 - 2026-12-18 · Mack + Codex · Kept both video controls Curry Red on hover so only the white icon and label interaction changes. Verified locally.
 - 2026-12-18 · Mack + Codex · Removed the homepage video card’s forced-open label so both video controls stay circular until hovered, including after full scroll. Verified locally.
+- 2026-12-18 · Dan + Claude · Figma notes on branch pages: word pop on the franchise headline ("NEXT!" on branch pages, "CRAZINESS" on Pick a branch) and the "Own a piece" card without its red shadow, wider (1100 px) with a bigger headline. Rolling buttons kept as Mack built them. Checked at 1280 and 390 px. Branch `feat/branch-figma-notes` (from ec3c4f2), pushed 2026-12-23; next: Dan reviews.
 
 ### Open questions
 - Hero gallery reference: Dan to send it (needed for Job 1).

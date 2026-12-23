@@ -4,6 +4,14 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-18 · Branch pages: Figma notes (branch feat/branch-figma-notes)
+
+- 🟢 Done · **AI/team** · The franchise headline now pops one word: "NEXT!" on each branch page, "CRAZINESS" on Pick a branch. The word grows while the rest dims.
+- 🟢 Done · **AI/team** · The "Own a piece" card on Pick a branch lost its red shadow and got wider with a bigger headline.
+- Rolling buttons were already done by Mack (ec3c4f2), so they stay as he built them.
+- Before/after: [branch before](progress/2026-12-18/figma-notes-before-branch-cta.jpg) → [after](progress/2026-12-18/figma-notes-after-branch-cta.jpg) · [card before](progress/2026-12-18/figma-notes-before-directory-card.jpg) → [after](progress/2026-12-18/figma-notes-after-directory-card.jpg) · [phone](progress/2026-12-18/figma-notes-after-directory-phone.jpg)
+- Plan (on Dan's PC): `Crazy Curry/plans/2026-12-18-branch-page-figma-notes.md`
+
 ## 2026-12-16 · 16:55 · Hero Option 2 Live
 
 > **Quick update from Dan 💬**
