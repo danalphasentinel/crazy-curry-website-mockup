@@ -4,6 +4,12 @@
 
 Shared by Dan and Mack. Newest entry on top. Say **"save progress"** in Claude Code to add one (skill: [.claude/skills/save-progress](.claude/skills/save-progress/SKILL.md)). Always `git pull` first.
 
+## 2026-12-23 · Four new ideas for "Yours could be next!"
+
+- 🟢 Done · **AI/team** · We drew that part of the V1 home page in four new ways: a big mascot, a busy shop, pick your shop, and a wall of shops with an open spot.
+- 🟢 Done · **AI/team** · The mascot got a fresh new 3D look. Point at it and it hops and waves. Plan (on Dan's PC): `Crazy Curry/plans/2026-12-23-mascot-3d-hover.md`
+- 🟢 Done · **AI/team** · Then Dan drew his own layout: big words and three short reasons on the left, the fluffy mascot on the right. It is online on both home-page links: [V1](https://crazy-curry-v1-home.vercel.app) and [V2](https://crazy-curry-v2-home.vercel.app). Plan (on Dan's PC): `Crazy Curry/plans/2026-12-23-franchise-two-columns.md`
+
 ## 2026-12-23 · Everything is safe on GitHub
 
 - 🟢 Done · **AI/team** · All our website versions are now on GitHub, so they cannot get lost. Each one has its own branch: V1 is `feat/ui-polish`, V2 is `feat/v2-hero-crunch`. The home-page-only copies are `review/v1-home-only` and `review/v2-home-only` (do not merge these two).
