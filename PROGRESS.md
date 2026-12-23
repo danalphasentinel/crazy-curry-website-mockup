@@ -4,6 +4,35 @@
 
 Newest on top.
 
+## 2026-12-23 · Menu section and final CTA
+
+🟢 Done on this PC · ⚪ not online yet (branch `feat/v2-hero-crunch`, not committed)
+
+**First plan:** Dan sent a drawing of how the menu part and the ending should be laid out. [Plan](../../plans/2026-12-23-v2-menu-and-final-cta.md) · Previous: [New home hero](#2026-12-23--new-home-hero-from-one-crazy-idea)
+
+**What changed:** right after the opening there is now a red "Our Menu" part with three leaning cards: Crazy Meals, Crazy Bundles and Crazy Brews. The page ends with "The crazy doesn't stop here.", two buttons, and yellow checkers at both sides. At the top there is one big crunch symbol, our original one. Dan placed it himself, right beside the chicken, with the spikes shooting outward. Small ones sit next to the card titles.
+
+- The photos are the client's own, from their menu page. Only the stickers on the wall behind the bucket were removed.
+- The "View Full Menu" button is hidden until the Menu page is made.
+- The yellow food part is still there, lower down.
+- About, Branches, Careers and FAQ have the new ending too. Franchise keeps its own.
+
+**See it:** [menu, computer](../../progress/2026-12-23/v2-home-menu-after-1440.webp) · [menu, phone](../../progress/2026-12-23/v2-home-menu-after-phone.webp) · ending [before](../../progress/2026-12-23/v2-final-cta-before-1440.webp) → [after](../../progress/2026-12-23/v2-final-cta-after-1440.webp) · [phone](../../progress/2026-12-23/v2-final-cta-after-phone.webp)
+
+## 2026-12-23 · New home hero: "From one crazy idea"
+
+🟢 Done on this PC · ⚪ not online yet (branch `feat/v2-hero-crunch`, not committed)
+
+**First plan:** Dan sent a picture he liked and asked for its words, the hand, the tray with curry sauce and the checkered strip, in our own font. [Plan](../../plans/2026-12-23-v2-hero-crazy-idea.md) · Previous: [Saved copy, 22 Dec](#2026-12-22--1150--crazy-curry-website-v2-saved-copy)
+
+**What changed:** the first thing you see is now a hand picking up a crunchy piece from the red bucket. The words are big and bouncy. One lightning bolt points at the chicken bucket (Dan asked for one only, not by the heading).
+
+- The picture is new. AI made it from the client's real bucket, chicken and paper, because Dan's example was too small. 🔴 The client needs to say OK.
+- "Explore the Menu" goes to the food part of the home page, because the Menu page is not made yet.
+- The faded photos and the "Find a branch" and "Franchise with us" buttons left the hero. Both pages are still in the top menu.
+
+**Before → after:** [before](../../progress/2026-12-23/v2-hero-crunch-before-1440.webp) · [after, computer](../../progress/2026-12-23/v2-hero-crunch-after-1440.webp) · [after, phone](../../progress/2026-12-23/v2-hero-crunch-after-phone.webp)
+
 ## 2026-12-22 · 11:50 · Crazy Curry Website V2 (saved copy)
 
 > **Quick update from Dan 💬**

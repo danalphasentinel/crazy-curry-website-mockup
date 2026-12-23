@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <link rel="preload" as="image" href="img/bucket-cutout.webp">
+  <link rel="preload" as="image" href="img/hero-crunch.webp" imagesrcset="img/hero-crunch-800.webp 800w, img/hero-crunch.webp 1254w" imagesizes="(max-width: 860px) 100vw, 56vw">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -54,34 +54,47 @@
 
 <main id="main">
 
-  <!-- 1 · HERO card: big logo over faded Crazy Curry photos -->
-  <section class="sheet hero" id="top">
-    <div class="hero-photos" aria-hidden="true">
-      <img src="img/team-store.webp" alt="">
-      <img src="img/food-spread.webp" alt="" style="object-position: 50% 40%">
-      <img src="img/branches/legarda-place.webp" alt="">
-      <img src="img/inigo-neon.webp" alt="" style="object-position: 20% 30%">
-      <img src="img/grand-opening-team.webp" alt="">
-      <img src="img/branches/sm-nagtahan.webp" alt="">
-      <img src="img/branches/robinsons-manila.webp" alt="">
-      <img src="img/branches/n-domingo.webp" alt="">
+  <!-- 1 · HERO card (cream): Dan's copy, the hand and bucket on a tray, checkered strip.
+       The picture is AI-made from the client's real bucket and food photos: CLIENT TO CONFIRM. -->
+  <section class="sheet idea" id="top">
+    <div class="idea-pic">
+      <img src="img/hero-crunch.webp" srcset="img/hero-crunch-800.webp 800w, img/hero-crunch.webp 1254w" sizes="(max-width: 860px) 100vw, 56vw" width="1254" height="1254" alt="A hand lifting a crispy piece from a red Crazy Curry bucket, on a yellow tray with a cup of curry sauce" fetchpriority="high">
+      <svg class="bolt bolt-pic" aria-hidden="true"><use href="#bolt"/></svg>
     </div>
-    <div class="hero-inner">
-      <div class="hero-words">
-        <h1 class="hero-logo">
-          <img src="img/logo-black-red.svg" width="1675" height="506" alt="Crazy Curry">
-        </h1>
-        <p class="hero-line"><span>The first and original</span> <span><em>curry-fried</em> chicken.</span></p>
-        <div class="hero-actions">
-          <a class="btn btn-black" href="branches.html"><span class="roll">Find a branch</span></a>
-          <a class="btn btn-ghost" href="franchise.html"><span class="roll">Franchise with us</span></a>
-        </div>
+    <div class="inner idea-words">
+      <h1 class="idea-title">
+        <span>From one</span> <span>crazy idea.</span>
+        <span class="red">To your</span> <span class="red">favorite crunch.</span>
+      </h1>
+      <p class="idea-sub">Proudly Filipino curry fried chicken.</p>
+      <a class="btn btn-red" href="#our-menu"><span class="roll">Explore the Menu</span><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="idea-check" aria-hidden="true"></div>
+  </section>
+
+  <!-- MENU (red, 23 Dec 2026): Dan's wireframe, real photos from the client's own menu page.
+       Turn on "View Full Menu" when the Menu page exists: remove hidden and set the link. -->
+  <section class="sheet menu" id="our-menu">
+    <div class="inner">
+      <div class="menu-head">
+        <h2>Our Menu</h2>
+        <p>Curry fried chicken, meals for every craving, <br>bundles for every crew, and drinks to complete the experience.</p>
       </div>
-      <div class="hero-bucket">
-        <img src="img/bucket-cutout.webp" width="900" height="1132" alt="A red Crazy Curry bucket full of curry-fried chicken, with one piece flying above it" fetchpriority="high">
-        <svg class="bolt bolt-hero-a" aria-hidden="true"><use href="#bolt"/></svg>
-        <svg class="bolt bolt-hero-b" aria-hidden="true"><use href="#bolt"/></svg>
-      </div>
+      <ul class="menu-cards">
+        <li class="menu-card"><div>
+          <h3>Crazy Meals<svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg></h3>
+          <img class="menu-meals" src="img/menu-meals.webp" width="712" height="676" loading="lazy" alt="Curry-fried chicken with spaghetti and a drink on Crazy Curry paper">
+        </div></li>
+        <li class="menu-card"><div>
+          <h3>Crazy Bundles<svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg></h3>
+          <img src="img/menu-bundles.webp" width="1400" height="902" loading="lazy" alt="A bucket of curry-fried chicken with a burger, rice, chicken skin, dips and iced tea on a red table">
+        </div></li>
+        <li class="menu-card"><div>
+          <h3>Crazy Brews<svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg></h3>
+          <img class="menu-brews" src="img/menu-brews.webp" width="996" height="520" loading="lazy" alt="Three Crazy Brews iced coffees on ice: strawberry, ube and melon">
+        </div></li>
+      </ul>
+      <a class="btn btn-yellow menu-all" href="#our-menu" hidden><span class="roll">View Full Menu</span><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
     </div>
   </section>
 
@@ -177,15 +190,12 @@
   </section>
 
   <!-- shared:cta -->
-<section class="sheet cta" aria-labelledby="cta-title">
+<section class="sheet cta-band" aria-labelledby="cta-title">
     <div class="inner">
-      <img class="crazy" src="img/logo-crazy.svg" width="812" height="384" alt="">
-      <h2 id="cta-title">Join the Curry Revolution!</h2>
-      <p>New branches, new drops and deals. Follow us and tag your food buddy.</p>
-      <ul class="row">
-        <li><a class="btn btn-yellow" href="https://www.facebook.com/crazycurryph" target="_blank" rel="noopener"><span class="roll">Facebook</span></a></li>
-        <li><a class="btn btn-black" href="https://www.instagram.com/crazycurryph" target="_blank" rel="noopener"><span class="roll">Instagram</span></a></li>
-        <li><a class="btn btn-black" href="https://www.tiktok.com/@crazycurryph" target="_blank" rel="noopener"><span class="roll">TikTok</span></a></li>
+      <h2 id="cta-title"><span>The crazy</span> <span>doesn’t stop here.</span><svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg></h2>
+      <ul class="cta-links">
+        <li><a class="btn btn-line" href="branches.html"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.500 15 12 22 12 22s7.500-7 7.500-12.500A7.500 7.500 0 0 0 12 2Zm0 10.300a2.800 2.800 0 1 1 0-5.600 2.800 2.800 0 0 1 0 5.600Z"/></svg><span class="roll">Find a Store</span><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
+        <li><a class="btn btn-line" href="franchise.html"><svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16l2 6a3 3 0 0 1-2 2.800V21H4v-9.200A3 3 0 0 1 2 9Zm2.500 9.500V18H12v-5.500Zm8 0V21H18v-8.500Z" fill-rule="evenodd"/></svg><span class="roll">Franchise With Us</span><svg class="btn-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a></li>
       </ul>
     </div>
   </section>
