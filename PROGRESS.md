@@ -6,7 +6,7 @@ Newest on top.
 
 ## 2026-12-23 · Menu section and final CTA
 
-🟢 Done on this PC · ⚪ not online yet (branch `feat/v2-hero-crunch`, not committed)
+🟢 Done and online: https://crazy-curry-v2.vercel.app (branch `feat/v2-hero-crunch`, [6578bc0](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/6578bc0))
 
 **First plan:** Dan sent a drawing of how the menu part and the ending should be laid out. [Plan](../../plans/2026-12-23-v2-menu-and-final-cta.md) · Previous: [New home hero](#2026-12-23--new-home-hero-from-one-crazy-idea)
 
@@ -21,11 +21,11 @@ Newest on top.
 
 ## 2026-12-23 · New home hero: "From one crazy idea"
 
-🟢 Done on this PC · ⚪ not online yet (branch `feat/v2-hero-crunch`, not committed)
+🟢 Done and online: https://crazy-curry-v2.vercel.app (branch `feat/v2-hero-crunch`, [6578bc0](https://github.com/danalphasentinel/crazy-curry-website-mockup/commit/6578bc0))
 
 **First plan:** Dan sent a picture he liked and asked for its words, the hand, the tray with curry sauce and the checkered strip, in our own font. [Plan](../../plans/2026-12-23-v2-hero-crazy-idea.md) · Previous: [Saved copy, 22 Dec](#2026-12-22--1150--crazy-curry-website-v2-saved-copy)
 
-**What changed:** the first thing you see is now a hand picking up a crunchy piece from the red bucket. The words are big and bouncy. One lightning bolt points at the chicken bucket (Dan asked for one only, not by the heading).
+**What changed:** the first thing you see is now a hand picking up a crunchy piece from the red bucket. The words are big and bouncy. One crunch symbol sits beside the chicken, where Dan placed it (he asked for one only, not by the heading).
 
 - The picture is new. AI made it from the client's real bucket, chicken and paper, because Dan's example was too small. 🔴 The client needs to say OK.
 - "Explore the Menu" goes to the food part of the home page, because the Menu page is not made yet.
