@@ -327,6 +327,27 @@ main { padding-block: var(--gap); }
 #franchise .trio b { color: var(--yellow); }
 .mascot { position: relative; justify-self: center; width: min(100%, 420px); }
 .bolt-mascot { top: 4%; right: -2%; rotate: 14deg; }
+
+/* Franchise: headline and three reasons on the left, the moving mascot fills the right (mascot.js) */
+.tile.next { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
+.next-say { align-self: center; padding: 3rem 1rem 3rem calc(max(0px, (100vw - 2 * var(--gap) - var(--inner)) / 2) + var(--pad-x)); }
+.next h2 { font-size: clamp(2.7rem, 5.9vw, 5.4rem); line-height: .96; }
+.next ul { color: var(--cream); list-style: none; margin: clamp(1.5rem, 2.6vw, 2.25rem) 0 0; padding: 0; display: grid; gap: .55rem; font-size: clamp(.96rem, 1.45vw, 1.3rem); line-height: 1.4; }
+.next-guy { position: relative; align-self: end; justify-self: center; width: min(100%, 760px); aspect-ratio: 1; margin-top: clamp(1.5rem, 3.4vw, 3rem); translate: 0 .8%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.next-guy img { display: block; width: 100%; height: 100%; }
+.next-guy canvas { position: absolute; left: -11.962%; top: -11.962%; width: 123.923%; height: 123.923%; pointer-events: none; opacity: 0; }
+.next-guy.live canvas { opacity: 1; } .next-guy.live img { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {   /* backup when the moving version cannot run */
+  .next-guy:not(.live):hover img { animation: wiggle .7s ease-in-out infinite; transform-origin: 50% 98%; }
+  @keyframes wiggle { 25% { rotate: -3deg; } 75% { rotate: 3deg; } }
+}
+@media (max-width: 860px) {
+  .tile.next { grid-template-columns: 1fr; }
+  .next-say { padding: 3.75rem var(--pad-x) 0; }
+  .next h2 { font-size: clamp(2rem, 11.4vw, 5.5rem); }
+  .next ul { gap: .8rem; font-size: 1.05rem; }
+  .next-guy { width: min(100%, 520px); }
+}
 .steps-title { margin-top: var(--s8); color: var(--yellow); }
 /* Four numbered steps joined by a line, easy to read on black */
 .steps {

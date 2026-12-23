@@ -24,6 +24,6 @@ a[aria-disabled] { pointer-events: none; }
 const left=(html+js).match(/href="[^"]*(?:about|branches|careers|faq|franchise)\.html|crazy-curry-v2\.vercel/g);if(left)throw Error('still leaves the homepage: '+left);
 mkdirSync(out,{recursive:true});for(const f of readdirSync(out))if(f!=='.vercel')rmSync(join(out,f),{recursive:true});
 W(join(out,'index.html'),html);W(join(out,'main.js'),js);W(join(out,'styles.css'),css);
-const used=new Set(['data/branches.js',...[html,js,css,data].join('\n').match(/(?:img|media|fonts)\/[\w./-]+\.\w+/g)]);
+const used=new Set(['data/branches.js','mascot.js',...[html,js,css,data].join('\n').match(/(?:img|media|fonts)\/[\w./-]+\.\w+/g)]);
 for(const f of used){if(!existsSync(join(v2,f))){console.log('MISSING',f);continue}cpSync(join(v2,f),join(out,f),{recursive:true})}
 console.log(used.size,'files copied');
