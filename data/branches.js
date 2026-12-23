@@ -33,7 +33,7 @@ window.BRANCHES = [
 
 /* Franchise CTA, shared by every branch page. {count} becomes the number of branches. */
 window.FRANCHISE_CTA = {
-  eyebrow: "🔥 {count} branches and counting. Yours could be next!",
+  eyebrow: "{count} branches and counting. Yours could be next!",
   header: "Own a piece of the craziness",
   subline: "Join the family behind the first and original curry fried chicken.",
   perks: [

@@ -91,10 +91,10 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 ## 5. Rules (don't break these)
 
 - **Colors:** the brand is Curry Red `#CC3727`, Turmeric `#FAD108` and White `#FFFFFF`. You may also use the dark and neutral variables already in the pages' CSS (`--ink`, `--deep`, `--night`, `--muted`, cream and the rest). Don't add new colors. All of them are still *draft* until official brand files arrive.
-- **Fonts:** headlines in **Crazy Curry Bounce** (`fonts/CrazyCurryBounce-Regular.otf`, CSS name `CCB`), body in Montserrat. Chewy is only a backup if CCB fails to load. Great Vibes is only for the Inigo Pascual signature line. Still *to confirm*.
-- **No white text outlines or outline rings.** Use color contrast instead (Dan's feedback). The red stamp in `#story` is the only outline allowed.
+- **Fonts:** headlines in **Crazy Curry Bounce** (`fonts/CrazyCurryBounce-Regular.otf`, CSS name `CCB`), body in Inter (Dan, 21 Dec 2026, from the V2 style board). Chewy is only a backup if CCB fails to load. Great Vibes is only for the Inigo Pascual signature line. Still *to confirm*.
+- **No outlines on text, ever, and no hard drop shadows** (a solid colored copy offset behind text, buttons, boxes or images). Use flat color contrast instead. No exceptions (Dan, 21 Dec 2026).
 - **Never invent** facts, prices, opening hours, reviews or numbers. Use "To confirm".
-- **Plain static HTML.** No framework, no build step. CSS goes inline in each page's `<style>`, like the existing pages. Links point to real files (`branch.html`, not `/branch`).
+- **Plain static HTML.** No framework, no build step. The shared look (colors, cards, buttons, header, footer) is in `site.css` and the shared phone menu in `site.js`. CSS for one page only stays in that page's `<style>`. Links point to real files (`branch.html`, not `/branch`).
 - **Phone first.** Most visitors are on phones.
 - **One task = one branch = one pull request.** Keep each change small.
 
@@ -113,6 +113,12 @@ Menu links on every page: Menu (`#food` on home), Branches (`branch.html`), Fran
 
 ## 8. Handoff log (newest first)
 
+- 2026-12-23 · Dan + Claude · Pushed `feat/ui-polish` to GitHub with all the 21 and 22 Dec work below. The home page alone, with no menu, is on branch `review/v1-home-only` (https://crazy-curry-v1-home.vercel.app); do not merge that branch. No pull request yet. Next: client review.
+- 2026-12-22 · Dan + Claude · New About page format from Dan's picture: yellow intro with the milestone video, black timeline with a line that fills on scroll (`.path`), red closing. The full-width block style (`<main class="flat">`) moved from index.html to site.css and is shared by both pages. Live on https://homepage-latest-build-12-17.vercel.app. Local branch `feat/ui-polish`, not pushed. Next: client review.
+- 2026-12-22 · Dan + Claude · New home page format from Dan's picture: full-width color blocks (`.flat`), video hero with the logo and the line "The first and original CURRY-FRIED chicken." under it (Dan wants this line kept), food, story, four branches, FAQ, franchise, red closing. Story timeline stays on about.html, the full branch list on branch.html. Careers moved to the new `careers.html`; menu links updated on every page. Live on https://homepage-latest-build-12-17.vercel.app. Local branch `feat/ui-polish`, not pushed. Next: client review.
+- 2026-12-22 · Dan + Claude · Home hero is now a small centered logo with one line under it (`.hero-copy`), over the darkened video. Buttons, bucket and bolts removed from the hero (Dan's picture). Live on https://homepage-latest-build-12-17.vercel.app. Local branch `feat/ui-polish`, not pushed. Next: client review.
+- 2026-12-22 · Dan + Claude · The silent contract signing video now plays, darkened, behind the home hero (`.hero-video`), with the yellow logo and text on top. The Inigo card is removed. Live on https://homepage-latest-build-12-17.vercel.app. Local branch `feat/ui-polish`, not pushed. Next: client review.
+- 2026-12-21 · Dan + Claude · Moved all pages to the V2 style board look: yellow photo hero with black text and red highlights, rounded color cards, red closing card, shared `site.css` and `site.js`. Headline font unchanged, sunburst rays removed. Live on the review link https://homepage-latest-build-12-17.vercel.app. Local branch `feat/ui-polish`, not pushed. Next: client review.
 - 2026-12-21 · Mack + Codex · Standardized the global header across index.html, branch.html, and about.html with one shared navigation treatment, logo sizing, colors, and alignment. No push or PR yet; next: review header consistency across pages.
 - 2026-12-21 · Mack + Codex · Slowed only the Metro Manila branch-card carousel to 40 seconds; other regional carousels remain unchanged. No push or PR yet; next: review the top carousel speed.
 - 2026-12-21 · Mack + Codex · Updated the global header navigation to Home, Menu, Branches, Franchise, About, FAQ, and Careers across the homepage, branch directory, and About page. No push or PR yet; next: add or confirm the FAQ destination.
